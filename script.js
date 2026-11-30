@@ -3073,13 +3073,131 @@ function setupLanguageToggle() {
 
 function setupFilterHelpToggle() {
   const btn = document.querySelector("[data-filter-help-toggle]");
-  const help = document.getElementById("filterHelpText");
-  if (!btn || !help) return;
-  btn.addEventListener("click", () => {
-    const expanded = btn.getAttribute("aria-expanded") === "true";
-    btn.setAttribute("aria-expanded", expanded ? "false" : "true");
-    help.classList.toggle("site-tagline--open", !expanded);
-  });
+  const tour = document.getElementById("filterTour");
+  if (!btn || !tour) return;
+  const steps = [
+    { target: ".field-btn[data-field='Editado']", field: "Editado", es: ["Editado", "Busca la escritura editada del náhuatl. Este será el campo de nuestro ejemplo."], en: ["Edition", "Search the edited Nahuatl spelling. This will be the field for our example."] },
+    { target: ".field-btn[data-field='Original']", field: "Original", es: ["Original", "Busca la escritura tal como aparece en la fuente histórica."], en: ["Original", "Search the spelling as it appears in the historical source."] },
+    { target: ".field-btn[data-field='Traducción']", field: "Traducción", es: ["Traducción", "Busca palabras en la traducción, por ejemplo, un significado en español."], en: ["Translation", "Search words in the translation, such as a meaning in Spanish."] },
+    { target: ".field-btn[data-field='Fuente']", field: "Fuente", es: ["Fuente", "Elige qué obras incluir en los resultados. Aquí aparece una lista de fuentes en lugar de las casillas de texto."], en: ["Source", "Choose which works to include in results. A source list appears instead of text boxes."] },
+    { target: ".field-btn[data-field='Comentario']", field: "Comentario", es: ["Comentario", "Busca en las notas y explicaciones de las entradas."], en: ["Comment", "Search the notes and explanations attached to entries."] },
+    { target: ".scope-btn[data-scope='wordPhrase']", field: "Editado", scope: "wordPhrase", es: ["Palabra/Frase", "Con una palabra busca dentro de cada palabra; con varias, busca la frase en ese orden. Volvemos a Editado para el ejemplo."], en: ["Word/Phrase", "With one word, search within each word; with several, search the phrase in order. We return to Edition for the example."] },
+    { target: ".scope-btn[data-scope='whole']", scope: "whole", es: ["Casilla", "Compara el texto escrito con el contenido completo de una casilla."], en: ["Cell", "Compare the entered text with the complete contents of a cell."] },
+    { target: ".filter-grid .grid-row.header > span:nth-child(2)", scope: "wordPhrase", side: "include", es: ["Incluye", "Las casillas de Incluye buscan resultados que sí coinciden. En teléfono, esta pestaña muestra esas casillas."], en: ["Include", "Include boxes find results that match. On a phone, this tab shows those boxes."] },
+    { target: ".filter-grid .grid-row.header > span:nth-child(3)", side: "exclude", es: ["Excluye", "Las casillas de Excluye quitan resultados que coinciden. En teléfono, cambia de pestaña para usarlas."], en: ["Exclude", "Exclude boxes remove matching results. On a phone, switch tabs to use them."] },
+    { target: ".filter-input[data-mode='exact'][data-negate='false']", side: "include", mode: "exact", es: ["Exacto", "Exige coincidencia exacta con la palabra o frase. Probamos nahuatl en Incluye → Exacto."], en: ["Exact", "Require an exact word or phrase match. We try nahuatl in Include → Exact."] },
+    { target: ".filter-input[data-mode='starts'][data-negate='false']", mode: "starts", es: ["Empieza", "Encuentra palabras o frases que empiezan con el texto escrito."], en: ["Starts with", "Find words or phrases that start with the entered text."] },
+    { target: ".filter-input[data-mode='any'][data-negate='false']", mode: "any", es: ["Contiene", "Encuentra el texto en cualquier posición de la palabra o frase."], en: ["Contains", "Find the text anywhere within a word or phrase."] },
+    { target: ".filter-input[data-mode='ends'][data-negate='false']", mode: "ends", es: ["Termina", "Encuentra palabras o frases que terminan con el texto escrito."], en: ["Ends with", "Find words or phrases that end with the entered text."] },
+    { target: ".search-layer-toggle", field: "Comentario", layer: "both", es: ["Capa de texto", "En Traducción y Comentario, Ambas busca en las dos capas; Revisada usa el texto corregido y Transcrita el texto de la fuente."], en: ["Text layer", "For Translation and Comment, Both searches both layers; Revised uses corrected text and Transcribed uses source text."] },
+    { target: ".accent-toggle", field: "Editado", accent: "loose", mode: "exact", es: ["Acento", "Libre no exige los mismos acentos; Exacto sí los distingue. Volvemos a Editado → Exacto: nahuatl y usamos Libre."], en: ["Accent", "Free does not require matching accents; Exact distinguishes them. We return to Edition → Exact: nahuatl and use Free."] },
+    { target: ".logic-toggle", logic: "AND", es: ["Combinar", "Y exige que se cumplan todos los filtros; O acepta cualquiera. Usaremos Y para este ejemplo."], en: ["Combine", "AND requires every filter to match; OR accepts any. We use AND for this example."] },
+    { target: ".filter-actions-btns .add-btn", add: true, es: ["Añadir", "Pulsamos Añadir para aplicar el filtro Exacto: nahuatl. Ahora aparecerá como etiqueta y se actualizarán los resultados."], en: ["Add", "We press Add to apply the Exact: nahuatl filter. It now appears as a label and the results update."] },
+    { target: ".filter-actions-btns .clear-btn", mode: "exact", clear: true, es: ["Vaciar", "Vaciar limpia las casillas del formulario. Lo probamos después de Añadir: la etiqueta aplicada permanece."], en: ["Clear", "Clear empties the form boxes. We try it after Add: the applied label remains."] },
+    { target: "#activeFiltersBar", label: true, es: ["Etiqueta y resultados", "La etiqueta muestra el filtro aplicado. Púlsala para editarlo o usa × para quitarlo. Los resultados aparecen debajo."], en: ["Label and results", "The label shows the applied filter. Select it to edit or use × to remove it. Results appear below."] }
+  ];
+  const count = document.getElementById("filterTourCount");
+  const title = document.getElementById("filterTourTitle");
+  const body = document.getElementById("filterTourBody");
+  const back = document.getElementById("filterTourBack");
+  const next = document.getElementById("filterTourNext");
+  const close = document.getElementById("filterTourClose");
+  let step = 0;
+  let highlighted = null;
+  let demoGroupId = null;
+  let draftValues = null;
+  const card = document.querySelector(".filter-card[data-owner='f1']");
+  const chipBar = document.getElementById("activeFiltersBar");
+  const exactInput = card?.querySelector(".filter-input[data-mode='exact'][data-negate='false']");
+  const saveDraft = () => {
+    draftValues = Array.from(card.querySelectorAll(".filter-input"), input => [input, input.value]);
+  };
+  const restoreDraft = () => {
+    if (!draftValues) return;
+    draftValues.forEach(([input, value]) => { input.value = value; });
+    draftValues = null;
+  };
+  const demonstrate = () => {
+    const item = steps[step];
+    if (item.field) card.querySelector(`.field-btn[data-field="${item.field}"]`)?.click();
+    if (item.scope) card.querySelector(`.scope-btn[data-scope="${item.scope}"]`)?.click();
+    if (item.side) setFilterGridSide(card, item.side);
+    if (item.layer) card.querySelector(`[data-search-layer="${item.layer}"]`)?.click();
+    if (item.accent) card.querySelector(`[data-accent="${item.accent}"]`)?.click();
+    if (item.logic) card.querySelector(`[data-logic="${item.logic}"]`)?.click();
+    if (item.mode) {
+      card.querySelectorAll(".filter-input").forEach(input => { input.value = ""; });
+      const input = card.querySelector(`.filter-input[data-mode="${item.mode}"][data-negate="false"]`);
+      if (input) {
+        input.value = "nahuatl";
+        input.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+    }
+    if (item.clear) card.querySelector(".clear-btn")?.click();
+    if (item.add && !demoGroupId) {
+      // Commit only the example, even if the visitor had an unfinished draft.
+      card.querySelectorAll(".filter-input").forEach(input => { input.value = ""; });
+      exactInput.value = "nahuatl";
+      if (editingGroupId) cancelEdit();
+      const before = new Set(groupOrder.map(group => group.id));
+      card.querySelector(".add-btn")?.click();
+      demoGroupId = groupOrder.find(group => !before.has(group.id))?.id || null;
+      if (demoGroupId && !document.querySelector(`#activeFiltersBar [data-group-id="${demoGroupId}"]`)) renderActiveFilterChips();
+    }
+  };
+  const render = () => {
+    highlighted?.classList.remove("filter-tour-highlight");
+    chipBar?.classList.remove("filter-tour-bar-active");
+    demonstrate();
+    if (steps[step].label && window.matchMedia("(max-width: 640px), (orientation: landscape) and (max-width: 980px) and (max-height: 520px)").matches) showScreen("chips");
+    else if (window.matchMedia("(max-width: 640px), (orientation: landscape) and (max-width: 980px) and (max-height: 520px)").matches) showScreen("filters");
+    const mobile = window.matchMedia("(max-width: 640px), (orientation: landscape) and (max-width: 980px) and (max-height: 520px)").matches;
+    const sideTarget = steps[step].side && !steps[step].mode && mobile
+      ? `.filter-side-choice[data-filter-side-choice="${steps[step].side}"]`
+      : steps[step].target;
+    highlighted = steps[step].label && demoGroupId
+      ? document.querySelector(`#activeFiltersBar [data-group-id="${demoGroupId}"]`)
+      : document.querySelector(sideTarget);
+    if (steps[step].label) {
+      chipBar?.classList.add("filter-tour-bar-active");
+      const panel = chipBar?.closest(".data-panel");
+      if (panel) panel.scrollTop = 0;
+      if (highlighted && chipBar) {
+        const chipRect = highlighted.getBoundingClientRect();
+        const barRect = chipBar.getBoundingClientRect();
+        chipBar.scrollTop += chipRect.top - barRect.top - 14;
+      }
+      if (!window.matchMedia("(max-width: 640px), (orientation: landscape) and (max-width: 980px) and (max-height: 520px)").matches && panel) {
+        window.scrollTo({ top: window.scrollY + panel.getBoundingClientRect().top - 16, behavior: "smooth" });
+      }
+    }
+    highlighted?.classList.add("filter-tour-highlight");
+    if (!steps[step].label) highlighted?.scrollIntoView({ block: "center", behavior: "smooth" });
+    const copy = steps[step][currentLang === "en" ? "en" : "es"];
+    count.textContent = `${step + 1} / ${steps.length}`;
+    title.textContent = copy[0];
+    body.textContent = copy[1];
+    back.hidden = step === 0;
+    back.textContent = currentLang === "en" ? "Back" : "Atrás";
+    next.textContent = step === steps.length - 1 ? (currentLang === "en" ? "Done" : "Listo") : (currentLang === "en" ? "Next" : "Siguiente");
+    close.setAttribute("aria-label", currentLang === "en" ? "Close guide" : "Cerrar guía");
+  };
+  const finish = () => {
+    highlighted?.classList.remove("filter-tour-highlight");
+    chipBar?.classList.remove("filter-tour-bar-active");
+    highlighted = null;
+    tour.hidden = true;
+    restoreDraft();
+    localStorage.setItem("nahuatl-filter-tour-seen", "1");
+    if (btn.getClientRects().length) btn.focus({ preventScroll: true });
+  };
+  btn.addEventListener("click", () => { step = 0; demoGroupId = null; saveDraft(); tour.hidden = false; render(); });
+  close.addEventListener("click", finish);
+  back.addEventListener("click", () => { if (step > 0) { step--; render(); } });
+  next.addEventListener("click", () => { if (step === steps.length - 1) finish(); else { step++; render(); } });
+  document.addEventListener("keydown", event => { if (event.key === "Escape" && !tour.hidden) finish(); });
+  document.querySelector("[data-i18n='site.tagline']")?.remove();
+  if (!localStorage.getItem("nahuatl-filter-tour-seen")) { saveDraft(); tour.hidden = false; render(); }
 }
 
 function setupAboutHelp() {

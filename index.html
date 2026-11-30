@@ -20,7 +20,7 @@
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="icon.svg" />
   <title data-i18n="title">Base de datos náhuatl</title>
-  <link rel="stylesheet" href="style.css?v=publish-ready-173" />
+  <link rel="stylesheet" href="style.css?v=filter-tour-4" />
 </head>
 <body>
   <svg class="icon-sprite" aria-hidden="true" focusable="false">
@@ -388,7 +388,7 @@
         <div class="filter-card" data-owner="f1" data-filter-side="include">
           <div class="filter-card-head">
             <h2 data-i18n="filter.title">Filtro</h2>
-            <button type="button" class="filter-help-toggle mobile-icon-btn" data-filter-help-toggle aria-expanded="false" aria-controls="filterHelpText" data-i18n-aria-label="filter.help" data-i18n-title="filter.help" aria-label="Ayuda de filtros" title="Ayuda de filtros">
+            <button type="button" class="filter-help-toggle mobile-icon-btn" data-filter-help-toggle aria-label="Guía de filtros" title="Guía de filtros">
               <svg class="mobile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-question"></use></svg>
               <span class="btn-label mobile-icon-label" data-i18n="filter.help">Ayuda</span>
             </button>
@@ -912,10 +912,17 @@
     </nav>
   </main> <!-- .app-shell -->
 
+  <aside id="filterTour" class="filter-tour" role="dialog" aria-modal="false" aria-labelledby="filterTourTitle" aria-describedby="filterTourBody" hidden>
+    <div class="filter-tour-top"><span id="filterTourCount"></span><button type="button" id="filterTourClose" class="filter-tour-close" aria-label="Cerrar guía">×</button></div>
+    <h2 id="filterTourTitle"></h2>
+    <p id="filterTourBody"></p>
+    <div class="filter-tour-actions"><button type="button" id="filterTourBack"></button><button type="button" id="filterTourNext"></button></div>
+  </aside>
+
   <script src="data.js?v=publish-ready-112"></script>
   <script src="filters.js?v=publish-ready-106"></script>
   <script src="data/bootstrap.js?v=publish-ready-439"></script>
   <script src="study-core.js?v=publish-ready-187"></script>
-  <script src="script.js?v=publish-ready-195"></script>
+  <script src="script.js?v=filter-tour-9"></script>
 </body>
 </html>
