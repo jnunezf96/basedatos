@@ -20,7 +20,7 @@
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="icon.svg" />
   <title data-i18n="title">Base de datos náhuatl</title>
-  <link rel="stylesheet" href="style.css?v=filter-tour-10" />
+  <link rel="stylesheet" href="style.css?v=results-header-2" />
 </head>
 <body>
   <svg class="icon-sprite" aria-hidden="true" focusable="false">
@@ -746,7 +746,7 @@
         <div class="table-toolbar">
 <div class="toolbar-controls results-controls">
 <div id="tableStatus" class="result-info" data-i18n="table.status.loading">Cargando datos…</div>
-<div class="results-dimension-picker"><label class="sr-only" for="resultsDimensionSelect" data-i18n="table.controls">Controles de resultados</label><select id="resultsDimensionSelect" aria-controls="resultsActiveControls"><option value="pagination" data-i18n="table.dimension.pagination">Paginación</option><option value="view" data-i18n="table.dimension.view">Vista</option><option value="display" data-i18n="table.dimension.display">Presentación</option><option value="sort" data-i18n="table.dimension.sort">Ordenar</option></select></div>
+<div class="results-dimension-picker"><label class="sr-only" for="resultsDimensionSelect" data-i18n="table.controls">Controles de resultados</label><select id="resultsDimensionSelect" aria-controls="resultsActiveControls"><option value="pagination" data-i18n="table.dimension.pagination">Páginas</option><option value="view" data-i18n="table.dimension.view">Vista</option><option value="display" data-i18n="table.dimension.display">Columnas</option><option value="sort" data-i18n="table.dimension.sort">Orden</option></select></div>
 <div id="resultsActiveControls" class="results-active-slot"><div id="resultsPanelpagination" class="results-dimension-panel" role="group" aria-label="pagination" data-i18n-aria-label="table.dimension.pagination"><div class="page-group results-pagination">
               <div class="page-size">
                 <label for="pageSizeSelect" data-i18n="table.pagesize.label">Registros por página:</label>
@@ -779,8 +779,8 @@
                 </button>
               </div>
             </div><div class="orthography-layer-group">
-              <span class="orthography-layer-label" data-i18n="orth.layer.label">Mostrar capa</span>
-              <div class="orthography-layer-toggle" role="group" aria-label="Mostrar capa de traducción/comentario: Revisada / Transcrita" data-i18n-aria-label="orth.layer.title">
+              <span class="orthography-layer-label" data-i18n="orth.layer.label">Texto mostrado</span>
+              <div class="orthography-layer-toggle" role="group" aria-label="Texto mostrado en traducción/comentario: Revisada / Transcrita" data-i18n-aria-label="orth.layer.title">
                 <button type="button" class="orthography-layer-btn active" data-orth-layer="normalized" aria-pressed="true" data-i18n="orth.layer.normalized" data-i18n-title="orth.layer.normalized">Revisada</button>
                 <button type="button" class="orthography-layer-btn" data-orth-layer="source" aria-pressed="false" data-i18n="orth.layer.source" data-i18n-title="orth.layer.source">Transcrita</button>
               </div>
@@ -793,13 +793,13 @@
               </div>
             </div></div><div id="resultsPanelsort" class="results-dimension-panel" role="group" data-i18n-aria-label="table.dimension.sort" hidden><div class="sort-group">
 <label class="sr-only" for="sortFieldSelect" data-i18n="sort.by">Ordenar por</label>
-<select id="sortFieldSelect"><option value="" data-i18n="sort.none">Sin ordenar</option><option value="Editado" data-i18n="field.grafia">Editado</option><option value="Original" data-i18n="field.paleografia">Original</option><option value="Traducción" data-i18n="field.traduccion">Traducción</option><option value="Fuente" data-i18n="field.fuente">Fuente</option><option value="Comentario" data-i18n="field.comentario">Comentario</option></select>
+<select id="sortFieldSelect"><option value="" data-i18n="sort.none">Orden automático</option><option value="Editado" data-i18n="field.grafia">Editado</option><option value="Original" data-i18n="field.paleografia">Original</option><option value="Traducción" data-i18n="field.traduccion">Traducción</option><option value="Fuente" data-i18n="field.fuente">Fuente</option><option value="Comentario" data-i18n="field.comentario">Comentario</option></select>
 <button type="button" class="arrow-btn" id="sortDirectionBtn" disabled></button>
               <div class="sort-scope">
-                <label for="sortScopeSelect" data-i18n="table.sort.label">Orden:</label>
+                <label for="sortScopeSelect" data-i18n="table.sort.label">Aplicar a:</label>
                 <select id="sortScopeSelect">
-                  <option value="all" data-i18n="table.sort.all">Todos</option>
-                  <option value="page" data-i18n="table.sort.page">Página</option>
+                  <option value="all" data-i18n="table.sort.all">Todos los resultados</option>
+                  <option value="page" data-i18n="table.sort.page">Página actual</option>
                 </select>
               </div>
             </div></div></div>
@@ -832,8 +832,8 @@
           </div>
         </div>
       </div><!-- /.sticky-band -->
-      <div class="table-scroll">
-        <table id="dataTable">
+      <div class="table-header-scroll">
+        <table id="dataTableHeader">
           <caption class="sr-only" data-i18n="table.caption">Resultados de la base de datos náhuatl</caption>
           <colgroup></colgroup>
           <thead class="col-headers">
@@ -888,6 +888,11 @@
               </th>
             </tr>
           </thead>
+        </table>
+      </div>
+      <div class="table-scroll">
+        <table id="dataTable">
+          <colgroup></colgroup>
           <tbody></tbody>
         </table>
       </div>
@@ -924,6 +929,6 @@
   <script src="filters.js?v=publish-ready-106"></script>
   <script src="data/bootstrap.js?v=publish-ready-439"></script>
   <script src="study-core.js?v=publish-ready-187"></script>
-  <script src="script.js?v=filter-tour-10"></script>
+  <script src="script.js?v=results-header-2"></script>
 </body>
 </html>

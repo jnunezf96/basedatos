@@ -620,6 +620,12 @@ div.table-toolbar {
   scrollbar-width: thin;
   scrollbar-color: #c7cffa transparent;
 }
+.table-header-scroll {
+  flex: 0 0 auto;
+  overflow: hidden;
+  border: 1px solid #dde2ff;
+  border-bottom: 0;
+}
 .table-scroll::-webkit-scrollbar {
   width: 10px;
   height: 10px;
@@ -639,21 +645,18 @@ div.table-toolbar {
   background-clip: padding-box;
 }
 
-#dataTable thead th {
-  position: sticky;
-  top: 0;
-  z-index: 5;
-}
-
 table {
   width: 100%;
   border-collapse: collapse;
   background: #fff;
 }
 
-#dataTable {
+#dataTable,
+#dataTableHeader {
   min-width: 780px;
   table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
 }
 
 th {
@@ -3950,6 +3953,7 @@ tr.lemma-group-row .lemma-group-summary-cell {
   .app-shell[data-screen="filters"] .data-panel,
   .app-shell[data-screen="chips"] .panel-shell,
   .app-shell[data-screen="chips"] .sticky-band,
+  .app-shell[data-screen="chips"] .table-header-scroll,
   .app-shell[data-screen="chips"] .table-scroll,
   .app-shell[data-screen="results"] .panel-shell,
   .app-shell[data-screen="results"] .active-filters-bar {
@@ -5440,11 +5444,13 @@ tr.lemma-group-row .lemma-group-summary-cell {
   /* ── Responsive table: only the anchor cell shows in each row.
         The +/- toggle reveals the rest in the detail row, so no
         horizontal scroll and no duplicated content. ── */
-  #dataTable {
+  #dataTable,
+  #dataTableHeader {
     min-width: 0 !important;
     table-layout: auto;
   }
-  #dataTable colgroup { display: none; }
+  #dataTable colgroup,
+  #dataTableHeader colgroup { display: none; }
   .table-scroll { overflow-x: hidden; }
   #dataTable th[data-field="Comentario"],
   #dataTable td[data-field="Comentario"] {
@@ -5453,13 +5459,13 @@ tr.lemma-group-row .lemma-group-summary-cell {
     max-width: none;
   }
 
-  #dataTable thead th { display: none !important; }
-  #dataTable thead th.mobile-th-anchor { display: table-cell !important; width: auto; }
-  #dataTable thead th.mobile-th-anchor .header-actions {
+  #dataTableHeader thead th { display: none !important; }
+  #dataTableHeader thead th.mobile-th-anchor { display: table-cell !important; width: auto; }
+  #dataTableHeader thead th.mobile-th-anchor .header-actions {
     align-items: center;
     gap: 4px;
   }
-  #dataTable thead th.mobile-th-anchor .table-toggle-all {
+  #dataTableHeader thead th.mobile-th-anchor .table-toggle-all {
     min-width: 26px;
     min-height: 24px;
     padding: 0 6px;
@@ -6034,6 +6040,7 @@ tr.lemma-group-row .lemma-group-summary-cell {
 .session-tab--active::after { display: none; }
 #resultsPanelsort .sort-group { display: flex; flex-wrap: wrap; gap: 6px; }
 #sortFieldSelect { max-width: 150px; }
+#sortScopeSelect { width: 175px; max-width: calc(100vw - 48px); }
 
 /* The fallback must escape the mobile shell's clipped viewport. */
 body.study-fullscreen-active .app-shell,

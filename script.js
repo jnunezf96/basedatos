@@ -424,8 +424,9 @@ const I18N = {
     "site.tagline": "Usa los filtros para encontrar palabras por escritura, traducción o fuente; los resultados aparecen en la tabla de abajo.",
     "about.short": "Acerca de",
     "action.close": "Cerrar",
-    "table.dimension.sort": "Ordenar",
-    "sort.none": "Sin ordenar",
+    "table.dimension.sort": "Orden",
+    "sort.none": "Orden automático",
+    "sort.direction": "Dirección",
     "about.title": "Acerca de esta base y sus fuentes",
     "about.purpose": "Consulta entradas de náhuatl por escritura, traducción o fuente y compara los resultados.",
     "about.start": "Para empezar, elige una columna, escribe una condición y pulsa Añadir. Selecciona las fuentes que quieres consultar y usa Compartir para guardar el enlace de la búsqueda.",
@@ -442,9 +443,9 @@ const I18N = {
     "table.header.comentario": "Comentario",
     "table.rowDetail.open": "Mostrar registro",
     "table.rowDetail.close": "Ocultar registro",
-    "table.sort.label": "Orden:",
-    "table.sort.all": "Todos",
-    "table.sort.page": "Página",
+    "table.sort.label": "Aplicar a:",
+    "table.sort.all": "Todos los resultados",
+    "table.sort.page": "Página actual",
     "table.caption": "Resultados de la base de datos náhuatl",
     "table.status.loading": "Cargando datos…",
     "table.status.error": "No se pudieron cargar los datos. Revisa la conexión y vuelve a intentar.",
@@ -541,17 +542,17 @@ const I18N = {
     "search.layer.normalized": "Revisada",
     "search.layer.source": "Transcrita",
     "search.layer.both": "Ambas",
-    "orth.layer.label": "Mostrar capa",
-    "orth.layer.title": "Mostrar capa de traducción/comentario: Revisada / Transcrita",
+    "orth.layer.label": "Texto mostrado",
+    "orth.layer.title": "Texto mostrado en traducción/comentario: Revisada / Transcrita",
     "orth.layer.normalized": "Revisada",
     "orth.layer.source": "Transcrita",
     "list.expandAll": "Expandir/Colapsar registros",
     "lemma.expandAll": "Expandir/Colapsar lemas",
     "comentario.expandAll": "Expandir/Colapsar comentarios",
     "table.controls": "Controles de resultados",
-    "table.dimension.pagination": "Paginación",
+    "table.dimension.pagination": "Páginas",
     "table.dimension.view": "Vista",
-    "table.dimension.display": "Presentación",
+    "table.dimension.display": "Columnas",
     "table.pagesize.label": "Registros por página:",
     "table.pagesize.lemmasLabel": "Lemas por página:",
     "table.columns": "Columnas",
@@ -964,8 +965,9 @@ const I18N = {
     "site.tagline": "Use the filters to find words by spelling, translation, or source; results appear in the table below.",
     "about.short": "About",
     "action.close": "Close",
-    "table.dimension.sort": "Sort",
-    "sort.none": "Unsorted",
+    "table.dimension.sort": "Order",
+    "sort.none": "Automatic order",
+    "sort.direction": "Direction",
     "about.title": "About this database and its sources",
     "about.purpose": "Look up Nahuatl entries by spelling, translation, or source and compare the results.",
     "about.start": "To begin, choose a column, enter a condition, and press Add. Select the sources you want to consult, then use Share to save the search link.",
@@ -982,9 +984,9 @@ const I18N = {
     "table.header.comentario": "Comment",
     "table.rowDetail.open": "Show record",
     "table.rowDetail.close": "Hide record",
-    "table.sort.label": "Sort:",
-    "table.sort.all": "All",
-    "table.sort.page": "Page",
+    "table.sort.label": "Apply to:",
+    "table.sort.all": "All results",
+    "table.sort.page": "Current page",
     "table.caption": "Nahuatl database results",
     "table.status.loading": "Loading data…",
     "table.status.error": "Couldn't load the data. Check the connection and try again.",
@@ -1080,17 +1082,17 @@ const I18N = {
     "search.layer.normalized": "Revised",
     "search.layer.source": "Transcribed",
     "search.layer.both": "Both",
-    "orth.layer.label": "Show layer",
-    "orth.layer.title": "Show translation/comment layer: Revised / Transcribed",
+    "orth.layer.label": "Displayed text",
+    "orth.layer.title": "Displayed translation/comment text: Revised / Transcribed",
     "orth.layer.normalized": "Revised",
     "orth.layer.source": "Transcribed",
     "list.expandAll": "Expand/Collapse records",
     "lemma.expandAll": "Expand/Collapse lemmas",
     "comentario.expandAll": "Expand/Collapse comments",
     "table.controls": "Result controls",
-    "table.dimension.pagination": "Pagination",
+    "table.dimension.pagination": "Pages",
     "table.dimension.view": "View",
-    "table.dimension.display": "Display",
+    "table.dimension.display": "Columns",
     "table.pagesize.label": "Records per page:",
     "table.pagesize.lemmasLabel": "Lemmas per page:",
     "table.columns": "Columns",
@@ -3420,6 +3422,7 @@ function showScreen(key) {
   const shell = document.querySelector(".app-shell");
   if (!shell) return;
   shell.dataset.screen = key;
+  if (key === "results") requestAnimationFrame(syncTableHeaderViewport);
   document.querySelectorAll(".scroll-nav-btn").forEach(b => {
     b.classList.toggle("active", b.dataset.scroll === key);
   });
@@ -5530,7 +5533,7 @@ function restoreScroll(options) {
 }
 
 function getHeaderTable() {
-  return document.getElementById("dataTable");
+  return document.getElementById("dataTableHeader");
 }
 
 function getBodyTable() {
@@ -5646,7 +5649,7 @@ function loadColumnState() {
 }
 
 function syncHeaderOrderToTableFields() {
-  const headerRow = document.querySelector("#dataTable thead.col-headers tr");
+  const headerRow = document.querySelector("#dataTableHeader thead.col-headers tr");
   if (!headerRow) return;
 
   const headerByKey = new Map(
@@ -5659,7 +5662,7 @@ function syncHeaderOrderToTableFields() {
 }
 
 function getColumnHeaderOrder() {
-  const headerFields = Array.from(document.querySelectorAll("#dataTable thead.col-headers th[data-field]"))
+  const headerFields = Array.from(document.querySelectorAll("#dataTableHeader thead.col-headers th[data-field]"))
     .map(th => th.dataset.field)
     .filter(Boolean);
   return headerFields.length ? headerFields : TABLE_FIELDS.map(field => field.key);
@@ -5689,8 +5692,8 @@ function ensureColumnHiddenStyles() {
   style.textContent = "";
   TABLE_FIELDS.forEach((field, idx) => {
     const fieldSelector = JSON.stringify(field.key);
-    style.textContent += `#dataTable.col-hidden-${idx} col[data-field=${fieldSelector}],` +
-      `#dataTable.col-hidden-${idx} th[data-field=${fieldSelector}],` +
+    style.textContent += `#dataTableHeader.col-hidden-${idx} col[data-field=${fieldSelector}],` +
+      `#dataTableHeader.col-hidden-${idx} th[data-field=${fieldSelector}],` +
       `#dataTable.col-hidden-${idx} tbody td[data-field=${fieldSelector}] { display: none; }\n`;
   });
 }
@@ -5904,6 +5907,7 @@ function syncColumnLayout() {
   const isPhone = isPhoneViewport();
   const firstVisibleIdx = TABLE_FIELDS.findIndex(f => !hiddenColumns.has(f.key));
   const table = getBodyTable();
+  const headerTable = getHeaderTable();
   if (table) {
     const hasFlexibleVisibleColumns = TABLE_FIELDS.some(field => (
       !hiddenColumns.has(field.key) && !isFixedControlColumn(field.key)
@@ -5913,35 +5917,46 @@ function syncColumnLayout() {
       ? visibleWidth
       : Math.max(TABLE_MIN_WIDTH, visibleWidth, wrapperWidth);
     const layoutWidths = getLayoutColumnWidths(layoutWidth, visibleWidth);
-    let colgroup = table.querySelector("colgroup");
-    if (!colgroup) {
-      colgroup = document.createElement("colgroup");
-      table.insertBefore(colgroup, table.firstChild);
-    }
-    colgroup.innerHTML = "";
-    TABLE_FIELDS.forEach((field, idx) => {
-      const col = document.createElement("col");
-      col.dataset.field = field.key;
-      const width = layoutWidths.get(field.key) || getColumnWidth(field.key);
-      col.style.width = `${width}px`;
-      col.style.minWidth = `${width}px`;
-      colgroup.appendChild(col);
-      table.classList.toggle(`col-hidden-${idx}`, hiddenColumns.has(field.key));
+    [table, headerTable].filter(Boolean).forEach(layoutTable => {
+      let colgroup = layoutTable.querySelector("colgroup");
+      if (!colgroup) {
+        colgroup = document.createElement("colgroup");
+        layoutTable.insertBefore(colgroup, layoutTable.firstChild);
+      }
+      colgroup.innerHTML = "";
+      TABLE_FIELDS.forEach((field, idx) => {
+        const col = document.createElement("col");
+        col.dataset.field = field.key;
+        const width = layoutWidths.get(field.key) || getColumnWidth(field.key);
+        col.style.width = `${width}px`;
+        col.style.minWidth = `${width}px`;
+        colgroup.appendChild(col);
+        layoutTable.classList.toggle(`col-hidden-${idx}`, hiddenColumns.has(field.key));
+      });
+      layoutTable.style.width = isPhone ? "100%" : `${layoutWidth}px`;
+      layoutTable.style.minWidth = isPhone ? "" : `${layoutWidth}px`;
     });
-    table.style.width = isPhone ? "100%" : `${layoutWidth}px`;
-    table.style.minWidth = isPhone ? "" : `${layoutWidth}px`;
-    table.querySelectorAll("thead th.mobile-th-anchor")
+    headerTable?.querySelectorAll("thead th.mobile-th-anchor")
       .forEach(th => th.classList.remove("mobile-th-anchor"));
     let mobileAnchorTh = null;
     if (isPhone && firstVisibleIdx >= 0) {
-      const th = table.querySelector(`thead th:nth-child(${firstVisibleIdx + 1})`);
+      const th = headerTable?.querySelector(`thead th:nth-child(${firstVisibleIdx + 1})`);
       if (th) {
         mobileAnchorTh = th;
         th.classList.add("mobile-th-anchor");
       }
     }
-    syncTableHeaderActionSlots(table, mobileAnchorTh, isPhone);
+    syncTableHeaderActionSlots(headerTable, mobileAnchorTh, isPhone);
+    syncTableHeaderViewport();
   }
+}
+
+function syncTableHeaderViewport() {
+  const scroll = getTableScrollElement();
+  const header = document.querySelector(".table-header-scroll");
+  if (!scroll || !header) return;
+  header.style.width = `${scroll.clientWidth + header.clientLeft + header.clientLeft}px`;
+  header.scrollLeft = scroll.scrollLeft;
 }
 
 function getLayoutColumnWidths(layoutWidth, visibleWidth) {
@@ -6021,6 +6036,11 @@ function placeHeaderAction(btn, th, options = {}) {
 }
 
 function setupStickyHeaderTable() {
+  const scroll = getTableScrollElement();
+  const header = document.querySelector(".table-header-scroll");
+  scroll?.addEventListener("scroll", () => {
+    if (header) header.scrollLeft = scroll.scrollLeft;
+  }, { passive: true });
   let raf = 0;
   window.addEventListener("resize", () => {
     if (raf) return;
@@ -6411,7 +6431,7 @@ function setupSortControls() {
     applyFilters(false, getTableRestoreOptions());
     updateSortIndicators();
   });
-  const buttons = document.querySelectorAll("#dataTable .sort-btn");
+  const buttons = document.querySelectorAll("#dataTableHeader .sort-btn");
   buttons.forEach(btn => {
     btn.addEventListener("click", e => {
       e.stopPropagation();
@@ -6554,10 +6574,11 @@ function updateSortIndicators() {
     const descending = sortKeys[0]?.dir === "desc";
     direction.disabled = !sortKeys.length;
     direction.innerHTML = spriteIconMarkup(descending ? "icon-sort-down" : "icon-sort-up", "sort-icon");
-    direction.setAttribute("aria-label", t(descending ? "sort.desc" : "sort.asc"));
-    direction.title = t(descending ? "sort.desc" : "sort.asc");
+    const directionLabel = `${t("sort.direction")}: ${t(descending ? "sort.desc" : "sort.asc")}`;
+    direction.setAttribute("aria-label", directionLabel);
+    direction.title = directionLabel;
   }
-  const buttons = document.querySelectorAll("#dataTable .sort-btn");
+  const buttons = document.querySelectorAll("#dataTableHeader .sort-btn");
   const inLemmasView = tableViewMode === "lemmas";
   buttons.forEach(btn => {
     const field = btn.dataset.sortField;
@@ -10274,7 +10295,7 @@ function moveColumn(srcKey, dstKey) {
   const [moved] = TABLE_FIELDS.splice(srcIdx, 1);
   TABLE_FIELDS.splice(dstIdx, 0, moved);
 
-  const headerRow = document.querySelector("#dataTable thead tr");
+  const headerRow = document.querySelector("#dataTableHeader thead tr");
   if (headerRow) {
     const srcTh = headerRow.querySelector(`th[data-field="${CSS.escape(srcKey)}"]`);
     const dstTh = headerRow.querySelector(`th[data-field="${CSS.escape(dstKey)}"]`);
