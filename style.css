@@ -91,7 +91,15 @@ body {
 .filter-tour-actions button { border: 1px solid #cbd4f8; border-radius: 8px; background: #fff; color: #243f9e; padding: 8px 12px; }
 .filter-tour-actions #filterTourNext { margin-left: auto; background: #3155c9; color: #fff; border-color: #3155c9; }
 .filter-tour-highlight { position: relative; z-index: 999; outline: 3px solid #ef9d31 !important; outline-offset: 4px; border-radius: 5px; }
-.active-filters-bar.filter-tour-bar-active { padding: 12px !important; }
+.filter-tour-spotlight[hidden] { display: none; }
+.filter-tour-spotlight {
+  position: fixed;
+  z-index: 999;
+  pointer-events: none;
+  border: 3px solid #ef9d31;
+  border-radius: 999px;
+  box-shadow: 0 0 0 2px #fff;
+}
 @media (max-width: 700px) { .filter-tour { left: 16px; right: 16px; bottom: calc(12px + env(safe-area-inset-bottom)); width: auto; } }
 
 .top-bar {

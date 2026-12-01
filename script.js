@@ -3108,7 +3108,30 @@ function setupFilterHelpToggle() {
   let draftValues = null;
   const card = document.querySelector(".filter-card[data-owner='f1']");
   const chipBar = document.getElementById("activeFiltersBar");
+  const spotlight = document.getElementById("filterTourSpotlight");
   const exactInput = card?.querySelector(".filter-input[data-mode='exact'][data-negate='false']");
+  const updateSpotlight = () => {
+    if (!spotlight || tour.hidden || !steps[step].label || !demoGroupId || !chipBar) {
+      if (spotlight) spotlight.hidden = true;
+      return;
+    }
+    const chip = chipBar.querySelector(`[data-group-id="${demoGroupId}"]`);
+    if (!chip) { spotlight.hidden = true; return; }
+    const rect = chip.getBoundingClientRect();
+    const barRect = chipBar.getBoundingClientRect();
+    if (rect.bottom <= barRect.top || rect.top >= barRect.bottom || rect.right <= 0 || rect.left >= window.innerWidth) {
+      spotlight.hidden = true;
+      return;
+    }
+    const gap = 7;
+    spotlight.style.left = `${rect.left - gap}px`;
+    spotlight.style.top = `${rect.top - gap}px`;
+    spotlight.style.width = `${rect.width + gap * 2}px`;
+    spotlight.style.height = `${rect.height + gap * 2}px`;
+    spotlight.hidden = false;
+  };
+  document.addEventListener("scroll", updateSpotlight, true);
+  window.addEventListener("resize", updateSpotlight);
   const saveDraft = () => {
     draftValues = Array.from(card.querySelectorAll(".filter-input"), input => [input, input.value]);
   };
@@ -3147,7 +3170,7 @@ function setupFilterHelpToggle() {
   };
   const render = () => {
     highlighted?.classList.remove("filter-tour-highlight");
-    chipBar?.classList.remove("filter-tour-bar-active");
+    if (spotlight) spotlight.hidden = true;
     demonstrate();
     if (steps[step].label && window.matchMedia("(max-width: 640px), (orientation: landscape) and (max-width: 980px) and (max-height: 520px)").matches) showScreen("chips");
     else if (window.matchMedia("(max-width: 640px), (orientation: landscape) and (max-width: 980px) and (max-height: 520px)").matches) showScreen("filters");
@@ -3159,7 +3182,6 @@ function setupFilterHelpToggle() {
       ? document.querySelector(`#activeFiltersBar [data-group-id="${demoGroupId}"]`)
       : document.querySelector(sideTarget);
     if (steps[step].label) {
-      chipBar?.classList.add("filter-tour-bar-active");
       const panel = chipBar?.closest(".data-panel");
       if (panel) panel.scrollTop = 0;
       if (highlighted && chipBar) {
@@ -3170,8 +3192,9 @@ function setupFilterHelpToggle() {
       if (!window.matchMedia("(max-width: 640px), (orientation: landscape) and (max-width: 980px) and (max-height: 520px)").matches && panel) {
         window.scrollTo({ top: window.scrollY + panel.getBoundingClientRect().top - 16, behavior: "smooth" });
       }
+      requestAnimationFrame(updateSpotlight);
     }
-    highlighted?.classList.add("filter-tour-highlight");
+    if (!steps[step].label) highlighted?.classList.add("filter-tour-highlight");
     if (!steps[step].label) highlighted?.scrollIntoView({ block: "center", behavior: "smooth" });
     const copy = steps[step][currentLang === "en" ? "en" : "es"];
     count.textContent = `${step + 1} / ${steps.length}`;
@@ -3184,7 +3207,7 @@ function setupFilterHelpToggle() {
   };
   const finish = () => {
     highlighted?.classList.remove("filter-tour-highlight");
-    chipBar?.classList.remove("filter-tour-bar-active");
+    if (spotlight) spotlight.hidden = true;
     highlighted = null;
     tour.hidden = true;
     restoreDraft();
