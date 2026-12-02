@@ -279,8 +279,9 @@ function realApplyDraft() {
     innerLogic: realDraft.innerLogic, logic,
     conditions: realCopy(realDraft.conditions),
   };
-  activeFilters = activeFilters.filter(filter => filter.owner !== owner);
-  activeFilters.push(group);
+  const existingIndex = activeFilters.findIndex(filter => filter.owner === owner);
+  if (existingIndex >= 0) activeFilters.splice(existingIndex, 1, group);
+  else activeFilters.push(group);
   const entry = groupOrder.find(item => item.id === owner);
   if (entry) entry.logic = logic;
   else groupOrder.push({ id: owner, logic, scopeChoice: realDraft.scope });
