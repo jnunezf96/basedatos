@@ -6369,45 +6369,43 @@ body.study-fullscreen-active .study-stage--fullscreen {
   .app-shell {
     width: min(1100px, calc(100% - 32px));
     --shell-side-gutter: 16px;
-    --shell-inline-pad: 12px;
-    padding-top: 10px;
     gap: 4px;
   }
 
   .panel-tabs { gap: 2px; }
   .panel-tabs .tab-btn,
-  .top-bar .btn.action,
-  .session-tab,
-  .session-tab-add {
-    min-height: 28px;
-    padding: 5px 10px 6px;
+  .top-bar .btn.action {
+    min-height: 34px;
     font-size: 11px;
   }
+  .session-tab,
+  .session-tab-add { min-height: 22px; }
 
   #filtersPanel .filter-card {
-    padding: 12px 14px;
+    gap: 4px;
     border-radius: 0 10px 10px 10px;
     box-shadow: 0 4px 14px rgba(36, 60, 145, .06);
   }
   #filtersPanel .filter-card h2,
-  #filtersPanel .filter-help-toggle { font-size: 12px; }
-  .real-filter-editor { gap: 7px; margin-top: 6px; }
-  .real-filter-top { gap: 8px 14px; }
+  #filtersPanel .filter-help-toggle { font-size: 11px; }
+  .real-filter-editor { gap: 4px; margin-top: 3px; }
+  .real-filter-top { gap: 5px 10px; }
   .real-choice,
   .real-filter-editor label,
   .real-search-labels > span { font-size: 11px; }
-  .real-choice-group { padding: 2px; }
-  .real-choice-group .pill,
-  .real-filter-editor select,
-  .real-filter-editor input,
-  #realAddCondition,
-  #realApply,
-  .real-search-labels > button,
-  .real-search-tab { min-height: 30px; padding-top: 5px; padding-bottom: 5px; font-size: 11px; }
-  .real-filter-build { padding: 7px 9px; }
-  .real-search-labels { min-height: 40px; padding: 5px 9px 7px; margin-top: 5px; }
+  #filtersPanel .real-choice-group .pill,
+  #filtersPanel .real-filter-editor select,
+  #filtersPanel .real-filter-editor input,
+  #filtersPanel #realAddCondition,
+  #filtersPanel #realApply,
+  #filtersPanel .real-search-labels > button,
+  #filtersPanel .real-search-tab { min-height: 24px; font-size: 11px; }
+  #filtersPanel .real-filter-build { min-height: 0; }
+  #filtersPanel .search-layer-btn,
+  #filtersPanel .accent-btn { min-height: 24px; }
+  .real-search-labels { min-height: 30px; margin-top: 3px; }
 
-  div.table-toolbar { --toolbar-control-height: 22px; --toolbar-group-height: 26px; padding: 1px 0; }
+  div.table-toolbar { --toolbar-control-height: 22px; --toolbar-group-height: 26px; }
   .table-toolbar .results-controls,
   .table-toolbar .results-controls .result-info,
   .table-toolbar .results-controls #resultsDimensionSelect,
@@ -6418,7 +6416,7 @@ body.study-fullscreen-active .study-stage--fullscreen {
   .table-toolbar .toolbar-controls .page-input,
   .table-toolbar .toolbar-controls .page-total { font-size: 11px; }
   .table-toolbar .results-controls { --toolbar-control-height: 26px; --toolbar-group-height: 30px; }
-  .table-toolbar .toolbar-controls { gap: 4px; padding: 1px; border-radius: 8px; }
+  .table-toolbar .toolbar-controls { gap: 4px; border-radius: 8px; }
   .table-toolbar .toolbar-controls .view-toggle,
   .table-toolbar .toolbar-controls .orthography-layer-toggle,
   .table-toolbar .toolbar-controls .column-group,
@@ -6427,8 +6425,8 @@ body.study-fullscreen-active .study-stage--fullscreen {
   .table-toolbar .toolbar-controls .page-size,
   .table-toolbar .toolbar-controls .pager { min-height: 26px; height: 26px; }
 
-  th { font-size: 10px; padding: 2px 4px; }
-  td { font-size: 12px; line-height: 1.22; padding: 4px 6px; }
+  th { font-size: 10px; }
+  td { font-size: 12px; line-height: 1.18; }
   td[data-field="Fuente"] { font-size: 10px; }
   .table-scroll { border-radius: 0 0 8px 8px; }
 }
