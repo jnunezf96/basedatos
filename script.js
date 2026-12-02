@@ -3080,7 +3080,10 @@ function setupLanguageToggle() {
 }
 
 function setupFilterHelpToggle() {
-  if (document.getElementById("realFilterEditor")) { setupRealFilterTour(); return; }
+  if (document.getElementById("realFilterEditor")) {
+    if (typeof setupRealFilterTour === "function") setupRealFilterTour();
+    return;
+  }
   const btn = document.querySelector("[data-filter-help-toggle]");
   const tour = document.getElementById("filterTour");
   if (!btn || !tour) return;
