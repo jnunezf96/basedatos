@@ -6266,7 +6266,7 @@ body.study-fullscreen-active .study-stage--fullscreen {
 .real-logic-control button:focus-visible { outline: 2px solid #5975db; outline-offset: 2px; }
 .real-logic-inner { padding: 2px; }
 .real-logic-inner button { min-width: 22px; min-height: 22px; padding: 2px 5px; font-size: 13px; }
-.real-search-actions button { min-height: 35px; }
+.real-search-actions button { min-height: 32px; padding: 3px 9px; font-size: 12px; }
 #realRemoveSearch { margin-left: auto; border: 0; background: none; color: #7180a3; }
 #realRemoveSearch:hover { background: #f2f5ff; color: #3151b6; }
 .real-search-labels:has(#realSearchTabs:empty) { display: none; }
