@@ -533,6 +533,8 @@ const I18N = {
     "session.close": "Cerrar búsqueda",
     "sort.childHint": "Orden dentro de cada lema",
     "toggle.expandCollapse": "Expandir/Colapsar",
+    "card.minimize": "Minimizar",
+    "card.maximize": "Maximizar",
     "page.current": "Página actual",
     "page.total": "de {{total}} pág.",
     "comentario.lang": "Idioma del comentario",
@@ -1074,6 +1076,8 @@ const I18N = {
     "session.close": "Close search",
     "sort.childHint": "Order within each lemma",
     "toggle.expandCollapse": "Expand/Collapse",
+    "card.minimize": "Minimize",
+    "card.maximize": "Maximize",
     "page.current": "Current page",
     "page.total": "of {{total}} pg.",
     "comentario.lang": "Comment language",
@@ -1547,6 +1551,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   syncFieldPillOrder();
   setupLanguageToggle();
   setupFilterHelpToggle();
+  setupCardCollapseControls();
   setupAboutHelp();
   setupAccentToggle();
   setupLogicToggle();
@@ -3041,6 +3046,23 @@ function applyTranslations() {
   updateStudyThemeLabels();
   updatePageSizeLabel();
   syncMobileViewportMetrics();
+}
+
+function setupCardCollapseControls() {
+  document.querySelectorAll("[data-card-collapse]").forEach(button => {
+    button.addEventListener("click", () => {
+      const card = button.dataset.cardCollapse === "filter"
+        ? button.closest(".filter-card")
+        : button.closest(".results-controls");
+      if (!card) return;
+      const collapsed = card.classList.toggle("is-collapsed");
+      const key = collapsed ? "card.maximize" : "card.minimize";
+      button.setAttribute("aria-expanded", String(!collapsed));
+      button.setAttribute("aria-label", t(key));
+      button.setAttribute("title", t(key));
+      button.textContent = collapsed ? "+" : "−";
+    });
+  });
 }
 
 function refreshLanguageDependentUI() {
