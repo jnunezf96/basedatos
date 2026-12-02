@@ -188,7 +188,9 @@ function renderRealSearchLabels() {
     realDraft = { field: "Editado", scope: "word", innerLogic: "AND", conditions: [] };
   }
   rail.replaceChildren();
-  const visible = groups.slice();
+  const visible = groups.map(group => group.owner === realActiveId
+    ? { ...group, ...realDraft, owner: group.owner }
+    : group);
   if (!realActiveId && realDraft.conditions.length) visible.push({ ...realDraft, owner: "draft" });
   visible.forEach((group, index) => {
     if (index) {
