@@ -328,7 +328,7 @@
       <div class="about-help-head"><h2 id="aboutTitle" data-i18n="about.title">Acerca de esta base y sus fuentes</h2><button type="button" class="btn ghost" id="aboutCloseBtn" data-i18n-aria-label="action.close" aria-label="Cerrar">×</button></div>
       <div class="about-help-content">
         <p data-i18n="about.purpose">Consulta entradas de náhuatl por escritura, traducción o fuente y compara los resultados.</p>
-        <p data-i18n="about.start">Para empezar, elige una columna, escribe una condición y pulsa Añadir. Selecciona las fuentes que quieres consultar y usa Compartir para guardar el enlace de la búsqueda.</p>
+        <p data-i18n="about.start">Para empezar, elige una columna, escribe una condición, pulsa Condicionar y después Buscar. Selecciona las fuentes que quieres consultar y usa Compartir para guardar el enlace de la búsqueda.</p>
         <dl>
           <dt data-i18n="field.paleografia">Original</dt>
           <dd data-i18n="about.original">Escritura original registrada en la entrada.</dd>
@@ -399,10 +399,10 @@
               <div class="real-editor-main"><div class="real-choice"><span data-real-text="scope">Buscar en</span><div class="pill-group real-choice-group" id="realScopeChoices" role="group" aria-label="Buscar en"><button type="button" class="pill" data-real-scope="word">Palabra</button><button type="button" class="pill" data-real-scope="phrase">Frase</button><button type="button" class="pill" data-real-scope="whole">Casilla</button></div><select id="realScope" class="sr-only" tabindex="-1" aria-hidden="true"><option value="word">Palabra</option><option value="phrase">Frase</option><option value="whole">Casilla</option></select></div></div>
             </div>
             <div class="real-editor-main real-filter-build">
-              <label><span data-real-text="match">Coincide</span> <select id="realMode"><option value="exact">Exacto</option><option value="starts">Empieza</option><option value="any">Contiene</option><option value="ends">Termina</option></select></label>
+              <label><span data-real-text="match">Condición</span> <select id="realMode"><option value="exact">Exacto</option><option value="starts">Empieza</option><option value="any">Contiene</option><option value="ends">Termina</option></select></label>
               <select id="realNegate" aria-label="Incluye o excluye"><option value="include">Incluye</option><option value="exclude">Excluye</option></select>
               <input id="realValue" type="text" aria-label="Texto de la condición" placeholder="Escribe aquí" autocomplete="off">
-              <button id="realAddCondition" type="button" aria-label="Añadir condición">Añadir</button>
+              <button id="realAddCondition" type="button" aria-label="Condicionar">Condicionar</button>
               <button id="realApply" type="button">Buscar</button>
             </div>
             <select id="realInner" class="sr-only" tabindex="-1" aria-hidden="true"><option value="AND">Y</option><option value="OR">O</option></select>

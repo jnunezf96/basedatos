@@ -8,8 +8,8 @@ const realGroups = () => activeFilters.filter(filter => filter.type === "conditi
 const realEl = id => document.getElementById(id);
 const realCopy = value => JSON.parse(JSON.stringify(value));
 const realWords = {
-  es: { column: "Columna", scope: "Buscar en", match: "Coincide", searches: "Búsquedas", fields: ["Editado", "Original", "Traducción", "Comentario", "Fuente"], scopes: ["Palabra", "Frase", "Casilla"], modes: ["Exacto", "Empieza por", "Contiene", "Termina en"], include: "Incluye", exclude: "Excluye", value: "Escribe aquí", add: "Añadir", save: "Guardar cambio", search: "Buscar", newSearch: "+ Otra búsqueda", removeSearch: "Quitar búsqueda", and: "Y", or: "O", edit: "Editar condición", remove: "Quitar condición", conditionGroup: "Condiciones de esta búsqueda", searchGroup: "Búsquedas aplicadas", innerGroup: "Combinar condiciones", outerGroup: "Combinar búsquedas", oneWord: "Escribe una palabra o elige Frase.", severalWords: "Escribe dos o más palabras para Frase.", sourceNewSearch: "Para buscar en Fuente, añade otra búsqueda." },
-  en: { column: "Column", scope: "Search in", match: "Match", searches: "Searches", fields: ["Revised", "Original", "Translation", "Comment", "Source"], scopes: ["Word", "Phrase", "Cell"], modes: ["Exact", "Starts with", "Contains", "Ends with"], include: "Include", exclude: "Exclude", value: "Type here", add: "Add", save: "Save change", search: "Search", newSearch: "+ Another search", removeSearch: "Remove search", and: "AND", or: "OR", edit: "Edit condition", remove: "Remove condition", conditionGroup: "Conditions in this search", searchGroup: "Applied searches", innerGroup: "Combine conditions", outerGroup: "Combine searches", oneWord: "Enter one word or choose Phrase.", severalWords: "Enter two or more words for Phrase.", sourceNewSearch: "To search Source, add another search." }
+  es: { column: "Columna", scope: "Buscar en", match: "Condición", searches: "Búsquedas", fields: ["Editado", "Original", "Traducción", "Comentario", "Fuente"], scopes: ["Palabra", "Frase", "Casilla"], modes: ["Exacto", "Empieza por", "Contiene", "Termina en"], include: "Incluye", exclude: "Excluye", value: "Escribe aquí", add: "Condicionar", save: "Guardar cambio", search: "Buscar", newSearch: "+ Otra búsqueda", removeSearch: "Quitar búsqueda", and: "Y", or: "O", edit: "Editar condición", remove: "Quitar condición", conditionGroup: "Condiciones de esta búsqueda", searchGroup: "Búsquedas aplicadas", innerGroup: "Combinar condiciones", outerGroup: "Combinar búsquedas", oneWord: "Escribe una palabra o elige Frase.", severalWords: "Escribe dos o más palabras para Frase.", sourceNewSearch: "Para buscar en Fuente, añade otra búsqueda." },
+  en: { column: "Column", scope: "Search in", match: "Condition", searches: "Searches", fields: ["Revised", "Original", "Translation", "Comment", "Source"], scopes: ["Word", "Phrase", "Cell"], modes: ["Exact", "Starts with", "Contains", "Ends with"], include: "Include", exclude: "Exclude", value: "Type here", add: "Condition", save: "Save change", search: "Search", newSearch: "+ Another search", removeSearch: "Remove search", and: "AND", or: "OR", edit: "Edit condition", remove: "Remove condition", conditionGroup: "Conditions in this search", searchGroup: "Applied searches", innerGroup: "Combine conditions", outerGroup: "Combine searches", oneWord: "Enter one word or choose Phrase.", severalWords: "Enter two or more words for Phrase.", sourceNewSearch: "To search Source, add another search." }
 };
 const realLanguage = () => realWords[document.documentElement.lang] || realWords.es;
 const realFieldName = field => realLanguage().fields[["Editado", "Original", "Traducción", "Comentario", "Fuente"].indexOf(field)] || field;
@@ -32,7 +32,7 @@ function realTranslateUI() {
   realEl("realValue").placeholder = words.value;
   realEl("realValue").setAttribute("aria-label", words.value);
   realEl("realAddCondition").textContent = realEditingCondition < 0 ? words.add : words.save;
-  realEl("realAddCondition").setAttribute("aria-label", realEditingCondition < 0 ? (document.documentElement.lang === "en" ? "Add condition" : "Añadir condición") : words.save);
+  realEl("realAddCondition").setAttribute("aria-label", realEditingCondition < 0 ? words.add : words.save);
   realEl("realApply").textContent = words.search;
   realEl("realNewSearch").textContent = words.newSearch;
   realEl("realRemoveSearch").textContent = words.removeSearch;
@@ -99,7 +99,7 @@ function realSyncEditor() {
   realEl("realNewSearch").disabled = realDraft.conditions.length > 0 && !realActiveId;
   realEl("realRemoveSearch").hidden = !realActiveId;
   realEl("realAddCondition").textContent = realEditingCondition < 0 ? realLanguage().add : realLanguage().save;
-  realEl("realAddCondition").setAttribute("aria-label", realEditingCondition < 0 ? (document.documentElement.lang === "en" ? "Add condition" : "Añadir condición") : realLanguage().save);
+  realEl("realAddCondition").setAttribute("aria-label", realEditingCondition < 0 ? realLanguage().add : realLanguage().save);
   [...realEl("realMode").options].forEach(option => {
     option.disabled = !allowedModes.includes(option.value);
   });
@@ -129,7 +129,7 @@ function setupRealFilterTour() {
     { target: "realMode", title: "Cómo coincide", body: "Elige si el texto debe ser exacto, empezar, contener o terminar con lo que escribas.", enTitle: "Match type", enBody: "Choose whether the text must match exactly, start with, contain, or end with what you type.", action: () => { realEl("realMode").value = "exact"; } },
     { target: "realNegate", title: "Incluir o excluir", body: "Incluye muestra coincidencias. Excluye las quita de los resultados.", enTitle: "Include or exclude", enBody: "Include shows matches. Exclude removes them from the results.", action: () => { realEl("realNegate").value = "include"; } },
     { target: "realValue", title: "Texto", body: "Escribe nahuatl para buscar esa palabra exacta en Editado.", enTitle: "Text", enBody: "Type nahuatl to find that exact word in Revised.", action: () => { realEl("realValue").value = "nahuatl"; } },
-    { target: "realAddCondition", title: "Añadir condición", body: "Añade esta condición. Puedes añadir otras y unirlas con Y u O.", enTitle: "Add condition", enBody: "Add this condition. You can add more and join them with AND or OR.", action: () => { if (!realDraft.conditions.some(c => c.value === "nahuatl" && c.mode === "exact")) realEl("realAddCondition").click(); } },
+    { target: "realAddCondition", title: "Condicionar", body: "Añade esta condición a la búsqueda. Puedes añadir otras y unirlas con Y u O.", enTitle: "Add condition", enBody: "Add this condition to the search. You can add more and join them with AND or OR.", action: () => { if (!realDraft.conditions.some(c => c.value === "nahuatl" && c.mode === "exact")) realEl("realAddCondition").click(); } },
     { target: "realApply", title: "Buscar", body: "Muestra los resultados de esta búsqueda.", enTitle: "Search", enBody: "Show the results for this search.", action: () => {
       const example = realGroups().find(group => group.field === "Editado" && group.scope === "word" &&
         group.conditions.some(condition => condition.mode === "exact" && !condition.negate && condition.value === "nahuatl"));
@@ -337,7 +337,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (realEditingCondition < 0) realDraft.conditions.push(condition);
     else realDraft.conditions[realEditingCondition] = condition;
     realResetInput();
-    realApplyDraft();
+    renderRealSearchLabels();
   };
   realEl("realValue").oninput = () => realEl("realValue").setCustomValidity("");
   realEl("realValue").onkeydown = event => {
