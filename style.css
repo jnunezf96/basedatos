@@ -1686,9 +1686,10 @@ th[data-field="Comentario"] .header-actions {
   overflow-wrap: anywhere;
   user-select: text;
 }
-/* Corpus comments often encode paragraph spacing as repeated <br> tags.
-   Keep the prose continuous instead of making short Wimmer notes look choppy. */
-.comentario-card-body br + br { display: none; }
+.comentario-paragraph-gap {
+  display: block;
+  height: 0.4em;
+}
 .comentario-card-body > :first-child { margin-top: 0; }
 .comentario-card-body > :last-child { margin-bottom: 0; }
 #dataTable tbody tr.comentario-row-selected > td { background: #eef2ff; }

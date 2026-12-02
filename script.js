@@ -5312,6 +5312,13 @@ function closeComentarioCard() {
   syncComentarioButtons();
 }
 
+function compactComentarioParagraphBreaks(markup) {
+  return String(markup || "").replace(
+    /(?:\s*<br\s*\/?>\s*){2,}/gi,
+    "<br><span class=\"comentario-paragraph-gap\" aria-hidden=\"true\"></span>"
+  );
+}
+
 function syncComentarioCard(rows = lastRenderRows) {
   const card = document.getElementById("comentarioCard");
   if (!card) return;
@@ -5327,7 +5334,9 @@ function syncComentarioCard(rows = lastRenderRows) {
   const changedRow = card.dataset.rowId !== String(selectedId);
   document.getElementById("comentarioCardSource").textContent = [entry, source].filter(Boolean).join(" · ");
   const body = document.getElementById("comentarioCardBody");
-  body.innerHTML = applyHighlights(getDisplayValue(row, "Comentario"), "Comentario");
+  body.innerHTML = compactComentarioParagraphBreaks(
+    applyHighlights(getDisplayValue(row, "Comentario"), "Comentario")
+  );
   if (changedRow) body.scrollTop = 0;
   card.dataset.rowId = String(selectedId);
   card.hidden = false;
