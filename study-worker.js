@@ -1,5 +1,5 @@
 // One isolated worker per Study scope/deck request; table and Pair state stay separate.
-importScripts(`search-worker.js${self.location.search}`, `study-core.js${self.location.search}`);
+importScripts(`search-worker.js${self.location.search}`, `study-sampler.js${self.location.search}`, `study-core.js${self.location.search}`);
 let studyDisplayLayer = "normalized";
 let studyDisplayOverrides = new Map();
 let studyDecodedEntities = new Map();
@@ -33,7 +33,7 @@ async function runStudyQuery(payload, progress) {
     ["Editado::normalized", { field: "Editado", layer: "normalized" }],
     [`Traducción::${studyDisplayLayer}`, { field: "Traducción", layer: studyDisplayLayer }],
   ]);
-  const allowedTypes = new Set(["filter", "fuenteSet", "wordGroup", "reverse", "reversePreset"]);
+  const allowedTypes = new Set(["filter", "fuenteSet", "wordGroup", "conditionGroup", "reverse", "reversePreset"]);
   for (const filter of activeFilters) {
     if (!allowedTypes.has(filter.type || "filter")) throw new Error("Unsupported Study filter");
     if (filter.type === "fuenteSet") continue;
@@ -54,6 +54,7 @@ async function runStudyQuery(payload, progress) {
   }
   buildEvalContext();
   let rows = lazyMetaRows.filter(row => selectedSources.has(row.Fuente) &&
+    (normalizeMaxPrio(payload.maxPrio) === null || normalizePrio(row.prio) <= normalizeMaxPrio(payload.maxPrio)) &&
     (!activeFilters.length || evaluateTextFilters(row)));
   let rawProjection = null;
   if (studyDisplayLayer === "source") {
@@ -97,7 +98,9 @@ async function runStudyQuery(payload, progress) {
   if (payload.themeTerms?.length) rows = getStudyRowsForThemeByLemma(rows, { _normalizedTerms: payload.themeTerms });
   const direction = payload.direction;
   const possibleCards = countStudyPossibleCardsFromRows(rows, { direction });
-  const cards = payload.scopeOnly ? [] : buildStudyCardsFromRows(rows, { direction, limit: payload.limit });
+  const cards = payload.scopeOnly ? [] : buildStudyCardsFromRows(rows, {
+    direction, limit: payload.limit, seed: payload.seed, alpha: payload.alpha, smoothing: payload.smoothing
+  });
   progress({ phase: "scan", done: rows.length, total: rows.length });
   return { cards, rowCount: rows.length, possibleCards, cache: {
     metaRows: lazyMetaRows.length, indexesLoaded: [...lazyLoadedIndexKeys],

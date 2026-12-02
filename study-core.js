@@ -382,27 +382,23 @@ function getStudyCardInfo(row, direction, cache) {
   return info;
 }
 
-function selectStudyDeckLemmaKeys(rows, direction, limit, cache) {
-  const seen = new Set();
-  const sample = [];
+function selectStudyDeckLemmaKeys(rows, direction, limit, cache, options = {}) {
   if (!limit) return new Set();
+  const groups = new Map();
   rows.forEach(row => {
     const info = getStudyCardInfo(row, direction, cache);
-    if (!info || seen.has(info.key)) return;
-    seen.add(info.key);
-    if (sample.length < limit) sample.push(info.key);
-    else {
-      const slot = Math.floor(Math.random() * seen.size);
-      if (slot < limit) sample[slot] = info.key;
-    }
+    if (!info) return;
+    const group = groups.get(info.key) || { id: info.key, freq: 0 };
+    group.freq += 1;
+    groups.set(info.key, group);
   });
-  return new Set(sample);
+  return new Set(sampleStudyItems([...groups.values()], limit, options).map(item => item.id));
 }
 
 function buildStudyCardsFromRows(rows, options = {}) {
   const direction = options.direction || "nahuatlToSpanish";
   const limit = Number.isFinite(options.limit) && options.limit > 0 ? Math.floor(options.limit) : 0;
-  const selectedKeys = limit ? selectStudyDeckLemmaKeys(rows, direction, limit, studyCardInfoCache) : null;
+  const selectedKeys = limit ? selectStudyDeckLemmaKeys(rows, direction, limit, studyCardInfoCache, options) : null;
   const byLemma = new Map();
 
   rows.forEach(row => {

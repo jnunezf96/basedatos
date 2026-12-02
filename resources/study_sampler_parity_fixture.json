@@ -1,0 +1,16 @@
+{
+  "items": [
+    {"id": "a", "freq": 1},
+    {"id": "b", "freq": 2},
+    {"id": "c", "freq": 3},
+    {"id": "d", "freq": 5},
+    {"id": "e", "freq": 8},
+    {"id": "f", "freq": 13},
+    {"id": "g", "freq": 21},
+    {"id": "h", "freq": 34}
+  ],
+  "k": 100,
+  "seed": 42,
+  "alpha": 0.5,
+  "smoothing": 5
+}

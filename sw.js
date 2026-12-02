@@ -1,6 +1,6 @@
 // Service worker for Base de datos náhuatl.
 // Bump CACHE_VERSION whenever shipped HTML/CSS/JS changes.
-const CACHE_VERSION = "v562";
+const CACHE_VERSION = "v589";
 const CACHE_NAME = `nahuatl-db-${CACHE_VERSION}`;
 
 // Large static search assets are intentionally not precached or runtime-cached.
@@ -11,6 +11,7 @@ const CORE_ASSETS = [
   "./index.html",
   "./style.css",
   "./script.js",
+  "./real-filter.js",
   "./data.js",
   "./filters.js",
   "./study-core.js",

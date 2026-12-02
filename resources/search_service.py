@@ -10,23 +10,111 @@ requested page rows.
 from __future__ import annotations
 
 import argparse
+import bisect
 import csv
 import gzip
 import heapq
 import html
 import io
 import json
-import random
+import math
 import re
 import sqlite3
 import sys
 import unicodedata
+from dataclasses import dataclass
+from functools import lru_cache
 from functools import cmp_to_key
 from http import HTTPStatus
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
 from urllib.parse import parse_qs, unquote, urlparse
+
+
+@dataclass(frozen=True, slots=True)
+class RowProjection:
+    layers: dict[tuple[str, str], tuple[str, ...]]
+    display: dict[str, str]
+
+
+_ROW_PROJECTION_CACHE: dict[tuple[Any, int], RowProjection] = {}
+
+
+def mulberry32(seed: int):
+    state = int(seed) & 0xFFFFFFFF
+
+    def signed(value: int) -> int:
+        value &= 0xFFFFFFFF
+        return value - 0x100000000 if value & 0x80000000 else value
+
+    def next_random() -> float:
+        nonlocal state
+        state = signed(state + 0x6D2B79F5)
+        t = signed((signed(state) ^ ((state & 0xFFFFFFFF) >> 15)) * (1 | state))
+        t = signed((t + signed((signed(t) ^ ((t & 0xFFFFFFFF) >> 7)) * (61 | t))) ^ t)
+        t = signed(t ^ ((t & 0xFFFFFFFF) >> 14))
+        return (t & 0xFFFFFFFF) / 4294967296.0
+
+    return next_random
+
+
+def sample_study_items(items: list[dict[str, Any]], k: int, *, seed: int = 42,
+                       alpha: float = 0.5, smoothing: float = 5.0) -> list[dict[str, Any]]:
+    count = max(0, int(k or 0))
+    if not count or not items:
+        return []
+    alpha = min(1.0, max(0.0, float(alpha)))
+    smoothing = max(1.0, float(smoothing))
+    sorted_items = sorted(items, key=lambda item: str(item.get("id", "")))
+    cumulative: list[float] = []
+    total = 0.0
+    for item in sorted_items:
+        try:
+            frequency = max(1.0, float(item.get("freq", 1)))
+        except (TypeError, ValueError):
+            frequency = 1.0
+        total += 1.0 / ((frequency + smoothing) ** alpha)
+        cumulative.append(total)
+    rng = mulberry32(seed)
+    result = []
+    for _ in range(count):
+        target = rng() * total
+        index = bisect.bisect_left(cumulative, target)
+        result.append(sorted_items[min(index, len(sorted_items) - 1)])
+    return result
+
+
+def normalize_prio(raw_prio: Any) -> float:
+    if raw_prio is None or isinstance(raw_prio, bool) or raw_prio == "":
+        return math.inf
+    try:
+        value = float(raw_prio)
+        return value if math.isfinite(value) else math.inf
+    except (TypeError, ValueError):
+        return math.inf
+
+
+def normalize_max_prio(raw_max_prio: Any) -> float | None:
+    if raw_max_prio is None or isinstance(raw_max_prio, bool) or raw_max_prio == "":
+        return None
+    try:
+        value = float(raw_max_prio)
+        return value if math.isfinite(value) else None
+    except (TypeError, ValueError):
+        return None
+
+
+def filter_study_records(records: list[dict[str, Any]], fuentes: list[str] | None = None,
+                         max_prio: Any = None) -> list[dict[str, Any]]:
+    fuente_set = {
+        str(value).strip() for value in (fuentes or [])
+        if value is not None and str(value).strip()
+    } or None
+    cutoff = normalize_max_prio(max_prio)
+    return [record for record in records
+            if (not fuente_set or str(record.get("Fuente") or "").strip() in fuente_set)
+            and (cutoff is None or normalize_prio(record.get("prio")) <= cutoff)]
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -144,8 +232,12 @@ def strip_html_tags(value: str) -> str:
     return re.sub(r"<[^>]*>", " ", html.unescape(str(value or "")))
 
 
+@lru_cache(maxsize=65536)
 def normalize_string(value: str) -> str:
-    decomposed = unicodedata.normalize("NFD", strip_html_tags(value).lower())
+    text = strip_html_tags(value).lower()
+    if text.isascii():
+        return text
+    decomposed = unicodedata.normalize("NFD", text)
     return "".join(ch for ch in decomposed if not unicodedata.combining(ch))
 
 
@@ -315,6 +407,48 @@ def layer_values(row: dict[str, Any], field: str, layer: str = "both") -> list[s
     if layer in ("both", "source"):
         values.append(source_display_value(row, field))
     return values or [normalized_display_value(row, field)]
+
+
+def get_row_projection(db_cache_key: Any, rowid: int, row: dict[str, Any],
+                       fields: set[str], layer: str) -> RowProjection:
+    requested_fields = tuple(sorted(fields))
+    cache_key = (db_cache_key, int(rowid), requested_fields, layer)
+    cached = _ROW_PROJECTION_CACHE.get(cache_key)
+    if cached is not None:
+        return cached
+    requested_layers = ("normalized", "source") if layer == "both" else (layer,)
+    layers = {
+        (field, layer): tuple(layer_values(row, field, layer))
+        for field in requested_fields
+        for layer in requested_layers
+    }
+    display = {field: normalized_display_value(row, field) for field in requested_fields}
+    projection = RowProjection(layers=layers, display=display)
+    _ROW_PROJECTION_CACHE[cache_key] = projection
+    return projection
+
+
+def projection_fields(filters: list[dict[str, Any]]) -> set[str]:
+    fields: set[str] = set()
+    for item in filters:
+        field = str(item.get("field", ""))
+        if field in SEARCH_FIELDS:
+            fields.add(field)
+        for child_key in ("conditions", "children"):
+            children = item.get(child_key)
+            if isinstance(children, list):
+                fields.update(projection_fields([child for child in children if isinstance(child, dict)]))
+    return fields or {"Editado"}
+
+
+def projected_layer_values(row: dict[str, Any], field: str, layer: str,
+                           projection: RowProjection | None = None) -> tuple[str, ...]:
+    if projection is None:
+        return tuple(layer_values(row, field, layer))
+    cached = projection.layers.get((field, layer))
+    return cached if cached is not None else tuple(layer_values(row, field, layer))
+
+
 
 
 def first_public_raw_key(row: dict[str, Any], prefixes: tuple[str, ...]) -> str | None:
@@ -1404,6 +1538,16 @@ def compile_filter_items(filters: list[dict[str, Any]], accent_sensitive: bool =
         cloned["oldSpanish"] = bool(cloned.get("oldSpanish", old_spanish)) and not cloned["accentSensitive"]
         if cloned.get("type") == "wordGroup":
             cloned["_expression"] = compile_word_group_expression(cloned, cloned["accentSensitive"], cloned["oldSpanish"])
+        elif cloned.get("type") == "conditionGroup":
+            cloned["_conditions"] = [
+                compile_filter_items([{
+                    **condition,
+                    "type": "filter",
+                    "field": cloned.get("field"),
+                    "scope": cloned.get("scope"),
+                }], cloned["accentSensitive"], cloned["oldSpanish"])[0]
+                for condition in cloned.get("conditions") or []
+            ]
         else:
             cloned["_query"] = build_filter_query(cloned)
         compiled.append(cloned)
@@ -1431,7 +1575,7 @@ def fts_columns_for_filter(field: str, layer: str) -> list[str]:
 def fts_match_for_filter(filter_item: dict[str, Any], layer: str) -> str:
     if filter_item.get("negate"):
         return ""
-    if filter_item.get("type") in {"reversePreset", "wordGroup"}:
+    if filter_item.get("type") in {"reversePreset", "wordGroup", "conditionGroup"}:
         return ""
     query = filter_item.get("_query") or build_filter_query(filter_item)
     if query.get("kind") == "unsupported":
@@ -1548,7 +1692,8 @@ def context_matches_text(text: str, query: dict[str, Any], scope: str) -> bool:
     return any(context_matches_candidate(candidate, query) for candidate in targets)
 
 
-def match_text(text: str, query_text: str, mode: str, scope: str, compiled_query: dict[str, Any] | None = None) -> bool:
+def match_text(text: str, query_text: str, mode: str, scope: str,
+               compiled_query: dict[str, Any] | None = None) -> bool:
     compiled_query = compiled_query or build_filter_query({"value": query_text, "mode": mode})
     if compiled_query.get("kind") == "unsupported":
         return False
@@ -1720,7 +1865,7 @@ def word_matches_group_segments(token: str, filters: list[dict[str, Any]]) -> bo
     return True
 
 
-def row_matches_word_group(row: dict[str, Any], filters: list[dict[str, Any]], layer: str) -> bool:
+def row_matches_word_group(row: dict[str, Any], filters: list[dict[str, Any]], layer: str, projection: RowProjection | None = None) -> bool:
     if not filters:
         return True
     field = str(filters[0].get("field", ""))
@@ -1730,7 +1875,7 @@ def row_matches_word_group(row: dict[str, Any], filters: list[dict[str, Any]], l
     accent_sensitive = any(bool((item.get("_query") or {}).get("accentSensitive")) for item in filters)
     old_spanish = any(bool((item.get("_query") or {}).get("oldSpanish")) for item in filters) and not accent_sensitive
     tokens: list[str] = []
-    for text in layer_values(row, field, layer):
+    for text in projected_layer_values(row, field, layer, projection):
         tokens.extend(word_tokens(text, accent_sensitive, old_spanish))
     if not has_include:
         return all(not word_candidate_matches_filter(token, item) for token in tokens for item in filters)
@@ -1749,7 +1894,7 @@ def word_group_expression_matches_token(token: str, node: dict[str, Any]) -> boo
     return all(word_group_expression_matches_token(token, child) for child in children)
 
 
-def row_matches_word_group_expression(row: dict[str, Any], filter_item: dict[str, Any], layer: str) -> bool:
+def row_matches_word_group_expression(row: dict[str, Any], filter_item: dict[str, Any], layer: str, projection: RowProjection | None = None) -> bool:
     field = str(filter_item.get("field", ""))
     if field not in SEARCH_FIELDS:
         return False
@@ -1761,12 +1906,12 @@ def row_matches_word_group_expression(row: dict[str, Any], filter_item: dict[str
     accent_sensitive = bool(filter_item.get("accentSensitive"))
     old_spanish = bool(filter_item.get("oldSpanish")) and not accent_sensitive
     tokens: list[str] = []
-    for text in layer_values(row, field, layer):
+    for text in projected_layer_values(row, field, layer, projection):
         tokens.extend(word_tokens(text, accent_sensitive, old_spanish))
     return any(word_group_expression_matches_token(token, expression) for token in tokens)
 
 
-def row_matches_reverse_preset(row: dict[str, Any], filter_item: dict[str, Any], layer: str) -> bool:
+def row_matches_reverse_preset(row: dict[str, Any], filter_item: dict[str, Any], layer: str, projection: RowProjection | None = None) -> bool:
     raw_fields = filter_item.get("fields")
     fields = [str(item) for item in raw_fields if str(item) in SEARCH_FIELDS] if isinstance(raw_fields, list) else []
     if not fields:
@@ -1780,16 +1925,43 @@ def row_matches_reverse_preset(row: dict[str, Any], filter_item: dict[str, Any],
         field_filter["negate"] = False
         field_filter.pop("_query", None)
         field_filter["_query"] = build_filter_query(field_filter)
-        if row_matches_filter(row, field_filter, layer):
+        if row_matches_filter(row, field_filter, layer, projection):
             ok = True
             break
     return not ok if filter_item.get("negate") else ok
 
 
-def row_matches_filter(row: dict[str, Any], filter_item: dict[str, Any], layer: str) -> bool:
+def row_matches_filter(row: dict[str, Any], filter_item: dict[str, Any], layer: str, projection: RowProjection | None = None) -> bool:
     filter_type = str(filter_item.get("type") or "filter")
     if filter_type == "wordGroup":
-        return row_matches_word_group_expression(row, filter_item, layer)
+        return row_matches_word_group_expression(row, filter_item, layer, projection)
+    if filter_type == "conditionGroup":
+        conditions = filter_item.get("_conditions") or []
+        if not conditions:
+            return False
+        inner_or = str(filter_item.get("innerLogic", "AND")).upper() == "OR"
+        if normalize_scope(str(filter_item.get("scope", "whole"))) == "word":
+            def same_token_matches(subset: list[dict[str, Any]]) -> bool:
+                expression = {
+                    "type": "group", "logic": "AND",
+                    "children": [{**condition, "type": "condition", "negate": False} for condition in subset],
+                }
+                word_filter = {**filter_item, "type": "wordGroup", "expression": expression}
+                return row_matches_word_group_expression(row, word_filter, layer, projection)
+
+            if inner_or:
+                return any(
+                    (not same_token_matches([condition])) if condition.get("negate")
+                    else same_token_matches([condition])
+                    for condition in conditions
+                )
+            include = [condition for condition in conditions if not condition.get("negate")]
+            exclude = [condition for condition in conditions if condition.get("negate")]
+            return (not include or same_token_matches(include)) and all(
+                not same_token_matches([condition]) for condition in exclude
+            )
+        results = [row_matches_filter(row, condition, layer, projection) for condition in conditions]
+        return any(results) if inner_or else all(results)
     if filter_type == "reversePreset":
         return row_matches_reverse_preset(row, filter_item, layer)
     if filter_type not in {"filter", "compare"}:
@@ -1801,18 +1973,19 @@ def row_matches_filter(row: dict[str, Any], filter_item: dict[str, Any], layer: 
     scope = normalize_scope(str(filter_item.get("scope", "whole")))
     value = str(filter_item.get("value", ""))
     compiled_query = filter_item.get("_query") or build_filter_query(filter_item)
-    matches = any(match_text(text, value, mode, scope, compiled_query) for text in layer_values(row, field, layer))
+    matches = any(match_text(text, value, mode, scope, compiled_query)
+                  for text in projected_layer_values(row, field, layer, projection))
     return not matches if filter_item.get("negate") else matches
 
 
-def row_matches_filters(row: dict[str, Any], filters: list[dict[str, Any]], layer: str) -> bool:
+def row_matches_filters(row: dict[str, Any], filters: list[dict[str, Any]], layer: str, projection: RowProjection | None = None) -> bool:
     remaining_filters, word_groups = split_word_quick_groups(filters)
     and_filters = [item for item in remaining_filters if str(item.get("logic", "AND")).upper() != "OR"]
     or_filters = [item for item in remaining_filters if str(item.get("logic", "AND")).upper() == "OR"]
-    and_ok = all(row_matches_filter(row, item, layer) for item in and_filters) and all(
-        row_matches_word_group(row, group, layer) for group in word_groups
+    and_ok = all(row_matches_filter(row, item, layer, projection) for item in and_filters) and all(
+        row_matches_word_group(row, group, layer, projection) for group in word_groups
     )
-    or_ok = any(row_matches_filter(row, item, layer) for item in or_filters) if or_filters else True
+    or_ok = any(row_matches_filter(row, item, layer, projection) for item in or_filters) if or_filters else True
     return and_ok and or_ok
 
 
@@ -1938,6 +2111,8 @@ def streamed_ordered_page(
     sort_scope: str,
     randomize_browse: bool,
     browse_seed: int,
+    projection_cache_key: Any = None,
+    projection_fields_set: set[str] | None = None,
 ) -> tuple[int, int, list[dict[str, Any]], dict[str, int] | None]:
     limit = offset + page_size
     dominant = get_dominant_lemma_filter(filters)
@@ -1949,7 +2124,10 @@ def streamed_ordered_page(
     for item in candidates:
         scanned += 1
         row = json.loads(item["row_json"])
-        if not row_matches_filters(row, filters, layer):
+        projection = get_row_projection(
+            projection_cache_key, int(item["id"]), row, projection_fields_set or projection_fields(filters), layer
+        ) if projection_cache_key is not None else None
+        if not row_matches_filters(row, filters, layer, projection):
             continue
         total += 1
         tier = 2
@@ -2320,6 +2498,8 @@ def search_database(
     con = sqlite3.connect(db_path)
     con.row_factory = sqlite3.Row
     sql, args, can_limit_in_sql = candidate_sql(filters, fuentes, layer)
+    stat = db_path.stat()
+    projection_cache_key = (str(db_path), stat.st_mtime_ns, stat.st_size)
     fuente_values = source_filter_values(fuentes)
     if view_mode == "rows" and can_limit_in_sql and not sort_keys and not randomize_browse:
         if fuente_values:
@@ -2345,6 +2525,8 @@ def search_database(
             sort_scope=sort_scope,
             randomize_browse=randomize_browse,
             browse_seed=browse_seed,
+            projection_cache_key=projection_cache_key,
+            projection_fields_set=projection_fields(filters),
         )
         con.close()
         payload = response_payload(total, offset, page_size, page_rows, "streamed-page")
@@ -2703,7 +2885,10 @@ def run_study_sampler(
     sample_limit: int = 300,
     max_rows: int = 2500,
     rows_per_group: int = 8,
-    seed: int = 0,
+    seed: int = 42,
+    alpha: float = 0.5,
+    smoothing: float = 5.0,
+    max_prio: float | None = None,
     scope_only: bool = False,
 ) -> dict[str, Any]:
     layer = layer if layer in {"both", "normalized", "source"} else "both"
@@ -2725,6 +2910,8 @@ def run_study_sampler(
         scanned += 1
         row = json.loads(item["row_json"])
         if filters and not row_matches_filters(row, filters, layer):
+            continue
+        if normalize_max_prio(max_prio) is not None and normalize_prio(row.get("prio")) > normalize_max_prio(max_prio):
             continue
         info = study_row_card_info(row, direction)
         lemma = study_clean_text(normalized_display_value(row, "Editado"))
@@ -2750,10 +2937,17 @@ def run_study_sampler(
     possible_cards = len(eligible_groups)
     selected_rows: list[dict[str, Any]] = []
     if not scope_only and max_rows > 0 and eligible_groups:
-        rng = random.Random(seed or None)
-        selectable = eligible_groups[:]
-        rng.shuffle(selectable)
-        for group in selectable[:sample_limit]:
+        sampled_groups = sample_study_items(
+            [{"id": group["key"], "freq": len(group["rows"])} for group in eligible_groups],
+            sample_limit, seed=seed, alpha=alpha, smoothing=smoothing,
+        )
+        groups_by_key = {group["key"]: group for group in eligible_groups}
+        seen_keys: set[str] = set()
+        for item in sampled_groups:
+            group = groups_by_key[item["id"]]
+            if group["key"] in seen_keys:
+                continue
+            seen_keys.add(group["key"])
             group_rows = sorted(group["rows"], key=priority_sort_key)
             selected_rows.extend(group_rows[:rows_per_group])
             if len(selected_rows) >= max_rows:
@@ -2769,6 +2963,7 @@ def run_study_sampler(
         "possibleCards": possible_cards,
         "rows": [] if scope_only else public_rows_payload(selected_rows),
         "limit": limit,
+        "sampling": {"seed": int(seed), "alpha": float(alpha), "smoothing": float(smoothing)},
     }
 
 
@@ -2893,6 +3088,12 @@ def request_to_study_payload(body: dict[str, Any] | None = None) -> dict[str, An
         except (TypeError, ValueError):
             return default
 
+    def float_value(key: str, default: float) -> float:
+        try:
+            return float(body.get(key) if body.get(key) is not None else default)
+        except (TypeError, ValueError):
+            return default
+
     return {
         "filters": filters,
         "fuentes": [str(item) for item in fuentes if item],
@@ -2905,7 +3106,10 @@ def request_to_study_payload(body: dict[str, Any] | None = None) -> dict[str, An
         "sample_limit": int_value("sampleLimit", 300),
         "max_rows": int_value("maxRows", 2500),
         "rows_per_group": int_value("rowsPerGroup", 8),
-        "seed": int_value("seed", 0),
+        "seed": int_value("seed", 42),
+        "alpha": float_value("alpha", 0.5),
+        "smoothing": float_value("smoothing", 5.0),
+        "max_prio": float_value("maxPrio", None),
         "scope_only": bool(body.get("scopeOnly")),
     }
 

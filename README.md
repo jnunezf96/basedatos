@@ -74,8 +74,10 @@ the current-filters checkbox adds the current text filters. It loads thin lemma,
 display-translation, and required filter indexes, with a sparse source-display
 override only when needed. It does not load full row chunks into the page. Theme
 matching and direction-specific card eligibility share the page's Study logic.
-Cards sample eligible distinct lemmas uniformly and aggregate their matching
-entries. Reset cancels a pending build; changed scope cancels stale work.
+Cards sample eligible distinct lemmas with deterministic, seeded power-law
+weighting (`seed=42`, `alpha=0.5`, `smoothing=5`) and aggregate their matching
+entries. Set `alpha=0` for the uniform A/B baseline. Reset cancels a pending
+build; changed scope cancels stale work.
 
 The normal lazy build includes the source-display projection. For an existing
 matching lazy dataset, refresh just that projection with:

@@ -761,7 +761,7 @@ async function buildLazyCandidateInfo(filters = activeFilters) {
   let usedShortTokens = false;
   let usedWordEdges = false;
   for (const filter of filters || []) {
-    if (!filter || filter.negate || filter.type === "fuenteSet" || filter.type === "wordGroup") continue;
+    if (!filter || filter.negate || filter.type === "fuenteSet" || filter.type === "wordGroup" || filter.type === "conditionGroup") continue;
     const field = normalizeFieldKey(filter.field);
     if (!field || !FIELDS_WITH_LAZY_INDEX.has(field)) continue;
     const fieldCandidates = await getLazyCandidatesForFilter(filter);

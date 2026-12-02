@@ -20,7 +20,7 @@
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="icon.svg" />
   <title data-i18n="title">Base de datos náhuatl</title>
-  <link rel="stylesheet" href="style.css?v=results-header-2" />
+  <link rel="stylesheet" href="style.css?v=single-results-panel-1" />
 </head>
 <body>
   <svg class="icon-sprite" aria-hidden="true" focusable="false">
@@ -393,6 +393,20 @@
               <span class="btn-label mobile-icon-label" data-i18n="filter.help">Ayuda</span>
             </button>
           </div>
+          <div class="real-filter-editor" id="realFilterEditor">
+            <div class="real-filter-top">
+              <div class="real-choice"><span data-real-text="column">Columna</span><div class="pill-group real-choice-group" id="realFieldChoices" role="group" aria-label="Columna"><button type="button" class="pill" data-real-field="Editado">Editado</button><button type="button" class="pill" data-real-field="Original">Original</button><button type="button" class="pill" data-real-field="Traducción">Traducción</button><button type="button" class="pill" data-real-field="Comentario">Comentario</button><button type="button" class="pill" data-real-field="Fuente">Fuente</button></div><select id="realField" class="sr-only" tabindex="-1" aria-hidden="true"><option>Editado</option><option>Original</option><option>Traducción</option><option>Comentario</option><option>Fuente</option></select></div>
+              <div class="real-editor-main"><div class="real-choice"><span data-real-text="scope">Buscar en</span><div class="pill-group real-choice-group" id="realScopeChoices" role="group" aria-label="Buscar en"><button type="button" class="pill" data-real-scope="word">Palabra</button><button type="button" class="pill" data-real-scope="phrase">Frase</button><button type="button" class="pill" data-real-scope="whole">Casilla</button></div><select id="realScope" class="sr-only" tabindex="-1" aria-hidden="true"><option value="word">Palabra</option><option value="phrase">Frase</option><option value="whole">Casilla</option></select></div></div>
+            </div>
+            <div class="real-editor-main real-filter-build">
+              <label><span data-real-text="match">Coincide</span> <select id="realMode"><option value="exact">Exacto</option><option value="starts">Empieza</option><option value="any">Contiene</option><option value="ends">Termina</option></select></label>
+              <select id="realNegate" aria-label="Incluye o excluye"><option value="include">Incluye</option><option value="exclude">Excluye</option></select>
+              <input id="realValue" type="text" aria-label="Texto de la condición" placeholder="Escribe aquí" autocomplete="off">
+              <button id="realAddCondition" type="button" aria-label="Añadir condición">Añadir</button>
+              <button id="realApply" type="button">Buscar</button>
+            </div>
+            <select id="realInner" class="sr-only" tabindex="-1" aria-hidden="true"><option value="AND">Y</option><option value="OR">O</option></select>
+          </div>
           <p id="filterHelpText" class="site-tagline" data-i18n="site.tagline">Usa los filtros para encontrar palabras por escritura, traducción o fuente; los resultados aparecen en la tabla de abajo.</p>
         <div class="filter-row fields">
           <span class="label" data-i18n="label.column">Columna</span>
@@ -514,6 +528,7 @@
           <div id="fuenteList" class="fuente-list" role="group" aria-label="Fuentes" data-i18n-aria-label="sources.title" tabindex="-1"></div>
         </div>
         </div>
+        <nav class="real-search-labels" id="realSearchLabels" aria-label="Búsquedas aplicadas"><span data-real-text="searches">Búsquedas</span><div id="realSearchTabs"></div><button id="realNewSearch" type="button">+ Otra búsqueda</button><button id="realRemoveSearch" type="button">Quitar búsqueda</button><select id="realOuter" class="sr-only" tabindex="-1" aria-hidden="true"><option value="AND">Y</option><option value="OR">O</option></select></nav>
       </section>
 
       <!-- ── Panel: Patrones ── -->
@@ -628,6 +643,7 @@
             <span class="pair-separator">/</span>
             <input type="text" id="pairSuffixFourth" inputmode="text" autocapitalize="off" spellcheck="false" value="" aria-label="Sufijo 4" />
           </div>
+          <span id="pairSuffixHint" class="pair-suffix-hint" role="status" hidden></span>
           <label class="pair-control">
             <input type="checkbox" id="pairUseFilters" checked />
             <svg class="mobile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-filter"></use></svg>
@@ -677,6 +693,17 @@
               <select id="studyTheme">
                 <option value="" data-i18n="study.theme.all">Todos</option>
               </select>
+            </label>
+            <label class="study-control">
+              <span>Prioridad</span>
+              <select id="studyMaxPrio" aria-label="Prioridad máxima">
+                <option value="">Todas</option>
+                <option value="10">≤10</option>
+                <option value="50">≤50</option>
+                <option value="100">≤100</option>
+              </select>
+              <input id="studyMaxPrioCustom" type="number" min="0" step="1" placeholder="≤N" aria-label="Prioridad máxima personalizada" />
+              <span id="studyFilterCount" class="study-filter-count" aria-live="polite">— tarjetas</span>
             </label>
             <div class="study-control" role="group" aria-label="Cartas" data-i18n-aria-label="study.limit">
               <span data-i18n="study.limit">Cartas</span>
@@ -793,7 +820,7 @@
               </div>
             </div></div><div id="resultsPanelsort" class="results-dimension-panel" role="group" data-i18n-aria-label="table.dimension.sort" hidden><div class="sort-group">
 <label class="sr-only" for="sortFieldSelect" data-i18n="sort.by">Ordenar por</label>
-<select id="sortFieldSelect"><option value="" data-i18n="sort.none">Orden automático</option><option value="Editado" data-i18n="field.grafia">Editado</option><option value="Original" data-i18n="field.paleografia">Original</option><option value="Traducción" data-i18n="field.traduccion">Traducción</option><option value="Fuente" data-i18n="field.fuente">Fuente</option><option value="Comentario" data-i18n="field.comentario">Comentario</option></select>
+<select id="sortFieldSelect"><option value="" data-i18n="sort.none">Orden automático</option><option value="Editado" data-i18n="field.grafia">Editado</option><option value="Original" data-i18n="field.paleografia">Original</option><option value="Traducción" data-i18n="field.traduccion">Traducción</option><option value="Fuente" data-i18n="field.fuente">Fuente</option></select>
 <button type="button" class="arrow-btn" id="sortDirectionBtn" disabled></button>
               <div class="sort-scope">
                 <label for="sortScopeSelect" data-i18n="table.sort.label">Aplicar a:</label>
@@ -880,8 +907,6 @@
                   <span data-i18n="table.header.comentario">Comentario</span>
                   <span class="mobile-record-heading" data-i18n="table.header.entry">Entrada</span>
                   <div class="header-actions">
-                    <button type="button" class="arrow-btn sort-btn" data-sort-field="Comentario" aria-label="Ordenar por comentario" title="Ordenar por comentario"><svg class="sort-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-sort"></use></svg></button>
-                    <button type="button" class="arrow-btn comentario-toggle-all table-control-desktop-only" id="comentarioExpandAll" data-i18n-title="comentario.expandAll" data-i18n-aria-label="comentario.expandAll" title="Expandir/Colapsar comentarios" aria-label="Expandir/Colapsar comentarios">+</button>
                     <button type="button" class="arrow-btn lemma-toggle-all table-control-desktop-only" id="lemmaExpandAll" data-i18n-title="lemma.expandAll" data-i18n-aria-label="lemma.expandAll" title="Expandir/Colapsar lemas" aria-label="Expandir/Colapsar lemas" hidden>+</button>
                   </div>
                 </div>
@@ -889,6 +914,7 @@
             </tr>
           </thead>
         </table>
+        <button type="button" class="arrow-btn sort-btn table-gutter-sort" aria-label="Ordenar por la última columna" title="Ordenar por la última columna" hidden><svg class="sort-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-sort"></use></svg></button>
       </div>
       <div class="table-scroll">
         <table id="dataTable">
@@ -896,6 +922,16 @@
           <tbody></tbody>
         </table>
       </div>
+      <section id="comentarioCard" class="comentario-card" aria-labelledby="comentarioCardHeading" hidden>
+        <div class="comentario-card-header">
+          <div>
+            <h3 id="comentarioCardHeading" data-i18n="field.comentario">Comentario</h3>
+            <p id="comentarioCardSource" class="comentario-card-source"></p>
+          </div>
+          <button type="button" id="comentarioCardClose" class="comentario-card-close" data-i18n-aria-label="comentario.collapseRow" aria-label="Cerrar comentario">×</button>
+        </div>
+        <div id="comentarioCardBody" class="comentario-card-body"></div>
+      </section>
     </section>
 
     <!-- ── Sticky bottom nav: switch between filter/chips/results screens (phone only) ── -->
@@ -928,7 +964,9 @@
   <script src="data.js?v=publish-ready-112"></script>
   <script src="filters.js?v=publish-ready-106"></script>
   <script src="data/bootstrap.js?v=publish-ready-439"></script>
+  <script src="study-sampler.js?v=publish-ready-187"></script>
   <script src="study-core.js?v=publish-ready-187"></script>
-  <script src="script.js?v=results-header-2"></script>
+  <script src="script.js?v=single-results-panel-1"></script>
+  <script src="real-filter.js?v=add-search-label-1"></script>
 </body>
 </html>

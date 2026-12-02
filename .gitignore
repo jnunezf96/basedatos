@@ -8,6 +8,9 @@ resources/dictionaries/
 .claude/
 tools/
 scripts/
+!scripts/
+!scripts/benchmark_sampler.py
+!scripts/profile_search.py
 scripts/spanish_*_inventory.jsonl
 scripts/spanish_*_report.jsonl
 scripts/spanish_*_review.tsv
@@ -21,6 +24,8 @@ scripts/spanish_*_tokens.txt
 # Local Codex analysis artifacts. Existing tracked files remain tracked;
 # new generated scripts/reports stay local unless force-added deliberately.
 scripts/*.py
+!scripts/benchmark_sampler.py
+!scripts/profile_search.py
 scripts/*.swift
 scripts/*.jsonl
 scripts/*.tsv

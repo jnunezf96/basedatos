@@ -151,7 +151,11 @@ Additional request fields:
 
 - `direction`: `nahuatlToSpanish` or `spanishToNahuatl`.
 - `themeTerms`: optional study theme terms.
-- `limit`, `sampleLimit`, `maxRows`, `rowsPerGroup`, `seed`.
+- `limit`, `sampleLimit`, `maxRows`, `rowsPerGroup`, `seed`, `alpha`, and
+  `smoothing`.
+- Defaults are `seed=42`, `alpha=0.5`, and `smoothing=5`; sampling sorts lemma
+  IDs and uses replacement with Mulberry32 and weights
+  `1 / ((frequency + smoothing) ** alpha)`.
 - `scopeOnly`: when true, return counts without sampled rows.
 
 Response:

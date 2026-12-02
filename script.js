@@ -1469,7 +1469,6 @@ let filterCards = [];
 let activeCardIndex = 0;
 const expandedComments = new Set();
 const expandableComments = new Set();
-const commentAnchors = new Map();
 let currentLang = "es";
 let dataLoadFailed = false;
 let dataRowsComplete = false;
@@ -1582,7 +1581,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   setupSearchLayerToggle();
   setupOrthographyLayerToggle();
   setupStickyHeaderTable();
-  setupComentarioToggleAll();
+  setupComentarioCard();
   setupTableToggleAll();
   setupLemmaToggleAll();
   setupExportButtons();
@@ -1912,7 +1911,7 @@ function isLazySupportedFilter(filter) {
   if (!filter) return false;
   if (filter.type === "fuenteSet") return true;
   if (filter.type === "reverse" || filter.type === "reversePreset") return false;
-  if (filter.type && filter.type !== "filter" && filter.type !== "wordGroup") return false;
+  if (filter.type && filter.type !== "filter" && filter.type !== "wordGroup" && filter.type !== "conditionGroup") return false;
   const field = normalizeFieldKey(filter.field);
   if (!field || field === "Fuente") return true;
   return FIELDS_WITH_LAZY_INDEX.has(field);
@@ -1960,6 +1959,7 @@ function getLazyQuerySignature() {
       fields: Array.isArray(filter.fields) ? filter.fields.map(normalizeFieldKey).filter(Boolean) : null,
       expression: filter.expression || null,
       conditions: filter.conditions || null,
+      innerLogic: filter.innerLogic || null,
     })),
     fuentes: [...selectedFuentes].sort(),
     searchLayerMode,
@@ -2247,6 +2247,7 @@ function getApiFilterPayload(filters = activeFilters) {
       fields: Array.isArray(filter.fields) ? filter.fields.map(normalizeFieldKey).filter(Boolean) : null,
       expression: filter.expression || null,
       conditions: filter.conditions || null,
+      innerLogic: filter.innerLogic || null,
     }));
 }
 
@@ -2270,10 +2271,13 @@ function getStudyApiPayload({ useCurrent, limit, scopeOnly = false }) {
     direction: getStudyDirection(),
     themeTerms: getStudyThemeApiTerms(),
     limit: safeLimit,
-    sampleLimit: Math.min(Math.max(safeLimit * 4, safeLimit), 800),
+    sampleLimit: safeLimit,
     maxRows: Math.min(Math.max(safeLimit * 12, 400), 2500),
     rowsPerGroup: 8,
-    seed: Math.floor(Math.random() * 2147483647),
+    seed: 42,
+    alpha: 0.5,
+    smoothing: 5,
+    maxPrio: getStudyMaxPrio(),
     scopeOnly,
   };
 }
@@ -3032,6 +3036,8 @@ function applyTranslations() {
   });
 
   document.title = t("title");
+  if (typeof realTranslateUI === "function" && document.getElementById("realFilterEditor")) realTranslateUI();
+  syncPairFinderAvailability();
   updateStudyThemeLabels();
   updatePageSizeLabel();
   syncMobileViewportMetrics();
@@ -3074,6 +3080,7 @@ function setupLanguageToggle() {
 }
 
 function setupFilterHelpToggle() {
+  if (document.getElementById("realFilterEditor")) { setupRealFilterTour(); return; }
   const btn = document.querySelector("[data-filter-help-toggle]");
   const tour = document.getElementById("filterTour");
   if (!btn || !tour) return;
@@ -3486,6 +3493,7 @@ function setupLiveSearch() {
 function renderActiveFilterChips() {
   const bar = document.getElementById("activeFiltersBar");
   if (!bar) return;
+  if (typeof renderRealSearchLabels === "function") renderRealSearchLabels();
   const chipCount = countActiveFilterChips();
   updateScrollNavBadges({ chipCount });
 
@@ -3496,7 +3504,7 @@ function renderActiveFilterChips() {
   // Collect committed groups (not f1 preview or fuente)
   const groups = new Map();
   activeFilters.forEach(f => {
-    if (f.type === "fuenteSet" || f.owner === FUENTE_OWNER || f.owner === "f1") return;
+    if (f.type === "fuenteSet" || f.type === "conditionGroup" || f.owner === FUENTE_OWNER || f.owner === "f1") return;
     if (!groups.has(f.owner)) groups.set(f.owner, []);
     groups.get(f.owner).push(f);
   });
@@ -3700,12 +3708,12 @@ function loadSession(sessionId) {
     groupCounter = session.groupCounter;
     selectedFuentes = session.fuentes;
     displayOffset = session.displayOffset ?? 0;
-    sortKeys = (session.sortKeys ?? []).slice();
+    sortKeys = (session.sortKeys ?? []).filter(key => key.field !== "Comentario");
     sortScope = session.sortScope ?? "all";
     tableViewMode = session.viewMode ?? "rows";
     accentSensitiveMode = !!session.accentSensitive;
     expandedComments.clear();
-    (session.expandedComments ?? []).forEach(id => expandedComments.add(id));
+    (session.expandedComments ?? []).slice(0, 1).forEach(id => expandedComments.add(id));
     expandedLemmas.clear();
     (session.expandedLemmas ?? []).forEach(id => expandedLemmas.add(id));
     expandedMobileRows.clear();
@@ -3796,12 +3804,12 @@ function closeSession(sessionId) {
     groupCounter = nextSession.groupCounter;
     selectedFuentes = nextSession.fuentes;
     displayOffset = nextSession.displayOffset ?? 0;
-    sortKeys = (nextSession.sortKeys ?? []).slice();
+    sortKeys = (nextSession.sortKeys ?? []).filter(key => key.field !== "Comentario");
     sortScope = nextSession.sortScope ?? "all";
     tableViewMode = nextSession.viewMode ?? "rows";
     accentSensitiveMode = !!nextSession.accentSensitive;
     expandedComments.clear();
-    (nextSession.expandedComments ?? []).forEach(eid => expandedComments.add(eid));
+    (nextSession.expandedComments ?? []).slice(0, 1).forEach(eid => expandedComments.add(eid));
     expandedLemmas.clear();
     (nextSession.expandedLemmas ?? []).forEach(eid => expandedLemmas.add(eid));
     expandedMobileRows.clear();
@@ -3938,6 +3946,9 @@ function setupTabs() {
     document.querySelectorAll(".tab-panel").forEach(panel => {
       panel.classList.toggle("active", panel.id === tabId);
     });
+    const workspaceOnly = tabId !== "filtersPanel";
+    document.querySelector(".app-shell")?.classList.toggle("work-panel-active", workspaceOnly);
+    if (workspaceOnly) showScreen("filters");
     if (tabId === "studyPanel" && studyScopeDirty) updateStudyScope({ force: true });
     requestAnimationFrame(syncSessionFolderNotch);
     if (focus) btn.focus();
@@ -5001,10 +5012,10 @@ function renderTable(rows, totalCount) {
   syncDataPanelViewAttribute();
 
   if (tableViewMode === "lemmas") {
+    closeComentarioCard();
     renderLemmasIntoTbody(tbody, totalCount);
     updateTableStatusForLemmas(totalCount);
     updatePaginationControls(totalCount);
-    updateComentarioToggleButton([]);
     updateTableToggleButton();
     updateLemmaToggleButton();
     if (scroller) scroller.scrollTop = savedScroll;
@@ -5027,16 +5038,14 @@ function renderTable(rows, totalCount) {
       if (stripeIdx % 2 === 0) tr.classList.add("stripe-alt");
       stripeIdx++;
       tbody.appendChild(tr);
-      const anchor = appendMobileDetailRowAfter(tr, row);
-      if (comentarioMeta && syncComentarioCell(comentarioMeta)) {
-        appendComentarioDetailRowAfter(anchor, row);
-      }
+      appendMobileDetailRowAfter(tr, row);
+      if (comentarioMeta) syncComentarioCell(comentarioMeta);
     });
   }
 
   updateTableStatus(rows.length, totalCount);
   updatePaginationControls(totalCount);
-  updateComentarioToggleButton(rows);
+  syncComentarioCard(rows);
   updateTableToggleButton();
   updateLemmaToggleButton();
 
@@ -5097,7 +5106,21 @@ function buildDataRow(row) {
     tr.appendChild(td);
   });
 
-  if (comentarioMeta) attachComentarioRowPress(tr, row, comentarioMeta);
+  if (comentarioMeta) {
+    const anchorCell = tr.querySelector("td.mobile-row-anchor-cell");
+    if (anchorCell) {
+      const mobileBtn = document.createElement("button");
+      mobileBtn.type = "button";
+      mobileBtn.className = "mobile-comentario-open";
+      mobileBtn.textContent = t("field.comentario");
+      mobileBtn.addEventListener("click", event => {
+        event.stopPropagation();
+        toggleComentarioForRow(row, tr, comentarioMeta.content, comentarioMeta.btn, mobileBtn);
+      });
+      anchorCell.appendChild(mobileBtn);
+    }
+    attachComentarioRowPress(tr, row, comentarioMeta);
+  }
 
   return { tr, comentarioMeta };
 }
@@ -5107,9 +5130,7 @@ function getMobileRowId(row) {
   return rawId === undefined || rawId === null ? "" : String(rawId);
 }
 
-// Phone preview: short fields show inline under the primary so each row
-// stands on its own. Comentario is the only one we keep behind the +/-
-// toggle because it's often a long paragraph.
+// Phone preview: short fields show inline; Comentario opens in the shared card.
 const MOBILE_PREVIEW_ORDER = [
   "Editado",
   "Original",
@@ -5125,7 +5146,7 @@ function getMobilePreviewFields() {
 function rowHasDetailContent(row) {
   const previewFields = new Set(getMobilePreviewFields());
   for (const field of TABLE_FIELDS) {
-    if (hiddenColumns.has(field.key)) continue;
+    if (hiddenColumns.has(field.key) || field.key === "Comentario") continue;
     if (previewFields.has(field.key)) continue;
     const raw = getDisplayValue(row, field.key);
     if (raw != null && String(raw).trim()) return true;
@@ -5201,7 +5222,7 @@ function buildMobileDetailRow(row) {
   // stay hidden here too so column controls behave like desktop.
   const previewFields = new Set(getMobilePreviewFields());
   TABLE_FIELDS.forEach(field => {
-    if (hiddenColumns.has(field.key)) return;
+    if (hiddenColumns.has(field.key) || field.key === "Comentario") return;
     if (previewFields.has(field.key)) return;
     const raw = getDisplayValue(row, field.key);
     const safe = raw == null ? "" : String(raw);
@@ -5250,91 +5271,75 @@ function appendMobileDetailRowAfter(anchorRow, row) {
   return detailRow;
 }
 
-function buildComentarioDetailRow(row) {
-  const tr = document.createElement("tr");
-  tr.className = "comentario-detail-row";
-  if (row.record_id) tr.dataset.recordId = row.record_id;
-  tr.dataset.commentRowId = String(row._rid ?? "");
-
-  const td = document.createElement("td");
-  td.className = "comentario-detail-cell";
-  td.colSpan = getVisibleTableColumnCount();
-
-  const detail = document.createElement("div");
-  detail.className = "comentario-detail";
-  detail.innerHTML = applyHighlights(getDisplayValue(row, "Comentario"), "Comentario");
-
-  td.appendChild(detail);
-  tr.appendChild(td);
-  return tr;
-}
-
-function removeComentarioDetailRow(rowId) {
-  const key = String(rowId ?? "");
-  document.querySelectorAll("#dataTable tbody tr.comentario-detail-row").forEach(row => {
-    if (row.dataset.commentRowId === key) row.remove();
-  });
-}
-
-function appendComentarioDetailRowAfter(anchorRow, row) {
-  if (!anchorRow || !row || !expandedComments.has(row._rid)) return anchorRow;
-  removeComentarioDetailRow(row._rid);
-  const detailRow = buildComentarioDetailRow(row);
-  if (anchorRow.classList.contains("lemma-detail-row")) {
-    detailRow.classList.add("lemma-detail-row");
-    if (anchorRow.dataset.lemma) detailRow.dataset.lemma = anchorRow.dataset.lemma;
-  }
-  if (anchorRow.classList.contains("stripe-alt")) {
-    detailRow.classList.add("stripe-alt");
-  }
-  anchorRow.after(detailRow);
-  return detailRow;
-}
-
-function getComentarioDetailAnchor(rowTr, row) {
-  const rowId = getMobileRowId(row);
-  const next = rowTr?.nextElementSibling;
-  if (next?.classList.contains("mobile-row-detail-row") && next.dataset.mobileRowId === rowId) {
-    return next;
-  }
-  return rowTr;
-}
-
 function toggleComentarioForRow(row, rowTr, content, btn, originEl = rowTr) {
   if (!row || !rowTr || !content || !btn || !expandableComments.has(row._rid)) return;
   const isExpanded = expandedComments.has(row._rid);
   if (isExpanded) {
-    const anchor = commentAnchors.get(row._rid);
-    setCommentExpanded(row._rid, content, btn, false);
-    if (anchor) restoreCommentPressAnchor(anchor, originEl || rowTr);
+    closeComentarioCard();
   } else {
-    const rect = (originEl || rowTr).getBoundingClientRect();
-    const scrollTop = getTableScrollTop();
-    const center = rect.top + rect.height / 2 + scrollTop;
-    commentAnchors.set(row._rid, { scrollY: scrollTop, center });
-    setCommentExpanded(row._rid, content, btn, true);
-    appendComentarioDetailRowAfter(getComentarioDetailAnchor(rowTr, row), row);
+    expandedComments.clear();
+    expandedComments.add(row._rid);
+    syncComentarioCard(lastRenderRows);
+    if (!isPhoneViewport()) {
+      requestAnimationFrame(() => document.getElementById("comentarioCard")?.scrollIntoView({ block: "nearest", behavior: "auto" }));
+    }
   }
-  updateComentarioToggleButton(lastRenderRows);
+  syncComentarioButtons();
 }
 
-function restoreCommentPressAnchor(anchor, originEl) {
-  requestAnimationFrame(() => {
-    const w = getTableWrapper();
-    const rect = originEl?.getBoundingClientRect?.();
-    if (!rect) return;
-    const scrollTop = getTableScrollTop();
-    const centerNow = rect.top + rect.height / 2 + scrollTop;
-    const anchorCenter = anchor.center;
-    const viewTop = scrollTop;
-    const viewH = w ? w.clientHeight : window.innerHeight;
-    const viewBottom = viewTop + viewH;
-    if (anchorCenter < viewTop || anchorCenter > viewBottom) {
-      setTableScroll(anchorCenter - viewH * 0.5, "smooth");
-    } else {
-      const delta = centerNow - anchorCenter;
-      if (Math.abs(delta) > 1 && w) w.scrollBy({ top: delta, behavior: "smooth" });
-    }
+function setupComentarioCard() {
+  document.getElementById("comentarioCardClose")?.addEventListener("click", () => {
+    const selectedId = expandedComments.values().next().value;
+    const row = [...document.querySelectorAll("#dataTable tbody tr[data-mobile-row-id]")]
+      .find(item => item.dataset.mobileRowId === String(selectedId));
+    const returnButton = [...(row?.querySelectorAll(".mobile-comentario-open, .comentario-toggle") || [])]
+      .find(button => button.getClientRects().length > 0);
+    closeComentarioCard();
+    requestAnimationFrame(() => returnButton?.focus({ preventScroll: true }));
+  });
+}
+
+function closeComentarioCard() {
+  expandedComments.clear();
+  const card = document.getElementById("comentarioCard");
+  if (card) {
+    card.hidden = true;
+    delete card.dataset.rowId;
+  }
+  syncComentarioButtons();
+}
+
+function syncComentarioCard(rows = lastRenderRows) {
+  const card = document.getElementById("comentarioCard");
+  if (!card) return;
+  const selectedId = expandedComments.values().next().value;
+  const row = rows.find(item => item._rid === selectedId)
+    || [...mobileRowById.values()].find(item => item._rid === selectedId);
+  if (!row || !String(getDisplayValue(row, "Comentario") || "").trim()) {
+    closeComentarioCard();
+    return;
+  }
+  const entry = getDisplayValue(row, "Editado") || getDisplayValue(row, "Original") || "";
+  const source = getDisplayValue(row, "Fuente") || "";
+  const changedRow = card.dataset.rowId !== String(selectedId);
+  document.getElementById("comentarioCardSource").textContent = [entry, source].filter(Boolean).join(" · ");
+  const body = document.getElementById("comentarioCardBody");
+  body.innerHTML = applyHighlights(getDisplayValue(row, "Comentario"), "Comentario");
+  if (changedRow) body.scrollTop = 0;
+  card.dataset.rowId = String(selectedId);
+  card.hidden = false;
+  syncComentarioButtons();
+}
+
+function syncComentarioButtons() {
+  const selectedId = expandedComments.values().next().value;
+  document.querySelectorAll("#dataTable tbody tr[data-mobile-row-id]").forEach(tr => {
+    const commentButton = tr.querySelector(".comentario-toggle");
+    if (!commentButton) return;
+    const content = tr.querySelector(".comentario-text");
+    const expanded = selectedId !== undefined && tr.dataset.mobileRowId === String(selectedId);
+    tr.classList.toggle("comentario-row-selected", expanded);
+    setCommentExpanded(tr.dataset.mobileRowId, content, commentButton, expanded);
   });
 }
 
@@ -5623,6 +5628,8 @@ function loadColumnState() {
     TABLE_FIELDS.forEach(field => {
       if (!ordered.includes(field)) ordered.push(field);
     });
+    const commentIndex = ordered.findIndex(field => field.key === "Comentario");
+    if (commentIndex >= 0) ordered.push(ordered.splice(commentIndex, 1)[0]);
     if (ordered.length === TABLE_FIELDS.length) {
       TABLE_FIELDS.length = 0;
       ordered.forEach(f => TABLE_FIELDS.push(f));
@@ -5643,8 +5650,9 @@ function loadColumnState() {
     hiddenColumns.clear();
     payload.hidden.forEach(rawKey => {
       const key = normalizeFieldKey(rawKey);
-      if (TABLE_FIELDS.some(f => f.key === key)) hiddenColumns.add(key);
+      if (key !== "Comentario" && TABLE_FIELDS.some(f => f.key === key)) hiddenColumns.add(key);
     });
+    if (TABLE_FIELDS.every(field => field.key === "Comentario" || hiddenColumns.has(field.key))) hiddenColumns.delete("Editado");
   }
 }
 
@@ -5755,7 +5763,7 @@ function renderColumnControls() {
   if (!list) return;
 
   list.innerHTML = "";
-  const visibleCount = TABLE_FIELDS.filter(field => !hiddenColumns.has(field.key)).length;
+  const visibleCount = TABLE_FIELDS.filter(field => field.key !== "Comentario" && !hiddenColumns.has(field.key)).length;
   const controlFields = getColumnControlFields();
 
   controlFields.forEach(field => {
@@ -5794,7 +5802,7 @@ function renderColumnControls() {
     orderGroup.appendChild(buildColumnIconButton("←", "columns.moveLeft", idx === 0, () => {
       moveColumnByStep(field.key, -1);
     }));
-    orderGroup.appendChild(buildColumnIconButton("→", "columns.moveRight", idx === TABLE_FIELDS.length - 1, () => {
+    orderGroup.appendChild(buildColumnIconButton("→", "columns.moveRight", TABLE_FIELDS[idx + 1]?.key === "Comentario", () => {
       moveColumnByStep(field.key, 1);
     }));
     actions.appendChild(orderGroup);
@@ -5823,7 +5831,7 @@ function getColumnControlFields() {
   TABLE_FIELDS.forEach(field => {
     if (!ordered.includes(field)) ordered.push(field);
   });
-  return ordered;
+  return ordered.filter(field => field.key !== "Comentario");
 }
 
 function buildColumnIconButton(text, labelKey, disabled, onClick) {
@@ -5851,12 +5859,13 @@ function applyColumnControlStateChange({ renderRows = true } = {}) {
 }
 
 function setColumnVisible(fieldKey, nextVisible) {
+  if (fieldKey === "Comentario") return;
   if (!nextVisible) {
     if (tableViewMode === "lemmas" && fieldKey === "Editado") {
       renderColumnControls();
       return;
     }
-    const visibleCount = TABLE_FIELDS.filter(field => !hiddenColumns.has(field.key)).length;
+    const visibleCount = TABLE_FIELDS.filter(field => field.key !== "Comentario" && !hiddenColumns.has(field.key)).length;
     if (visibleCount <= 1) {
       renderColumnControls();
       return;
@@ -5870,9 +5879,10 @@ function setColumnVisible(fieldKey, nextVisible) {
 }
 
 function moveColumnByStep(fieldKey, step) {
+  if (fieldKey === "Comentario") return;
   const idx = TABLE_FIELDS.findIndex(field => field.key === fieldKey);
   const nextIdx = idx + step;
-  if (idx < 0 || nextIdx < 0 || nextIdx >= TABLE_FIELDS.length) return;
+  if (idx < 0 || nextIdx < 0 || nextIdx >= TABLE_FIELDS.length || TABLE_FIELDS[nextIdx].key === "Comentario") return;
   moveColumn(fieldKey, TABLE_FIELDS[nextIdx].key);
   renderColumnControls();
 }
@@ -5895,7 +5905,7 @@ function resetColumnControls() {
   hiddenColumns.clear();
   columnWidths.clear();
   DEFAULT_COLUMN_WIDTHS.forEach((width, key) => columnWidths.set(key, width));
-  sortKeys = sortKeys.filter(key => TABLE_FIELDS.some(field => field.key === key.field));
+  sortKeys = sortKeys.filter(key => key.field !== "Comentario" && TABLE_FIELDS.some(field => field.key === key.field));
   applyColumnControlStateChange();
 }
 
@@ -5947,15 +5957,32 @@ function syncColumnLayout() {
       }
     }
     syncTableHeaderActionSlots(headerTable, mobileAnchorTh, isPhone);
+    syncRightmostSortButton();
     syncTableHeaderViewport();
   }
+}
+
+function syncRightmostSortButton() {
+  const headerTable = getHeaderTable();
+  const gutterButton = document.querySelector(".table-gutter-sort");
+  if (!headerTable || !gutterButton) return;
+  headerTable.querySelectorAll("th.sort-ported").forEach(th => th.classList.remove("sort-ported"));
+  const field = [...TABLE_FIELDS].reverse().find(item => item.key !== "Comentario" && !hiddenColumns.has(item.key));
+  const header = field && getHeaderCellForField(headerTable, field.key);
+  gutterButton.hidden = !header || isPhoneViewport();
+  if (!header || gutterButton.hidden) return;
+  header.classList.add("sort-ported");
+  gutterButton.dataset.sortField = field.key;
+  updateSortIndicators();
 }
 
 function syncTableHeaderViewport() {
   const scroll = getTableScrollElement();
   const header = document.querySelector(".table-header-scroll");
   if (!scroll || !header) return;
-  header.style.width = `${scroll.clientWidth + header.clientLeft + header.clientLeft}px`;
+  const borderRight = parseFloat(getComputedStyle(scroll).borderRightWidth) || 0;
+  const scrollbarGutter = Math.max(0, scroll.offsetWidth - scroll.clientWidth - scroll.clientLeft - borderRight);
+  header.style.paddingRight = `${scrollbarGutter}px`;
   header.scrollLeft = scroll.scrollLeft;
 }
 
@@ -5985,13 +6012,10 @@ function getLayoutColumnWidths(layoutWidth, visibleWidth) {
 function syncTableHeaderActionSlots(table, mobileAnchorTh, isPhone) {
   if (!table) return;
   const mobileExpandAll = document.getElementById("tableExpandAllMobile");
-  const commentExpandAll = document.getElementById("comentarioExpandAll");
   const lemmaExpandAll = document.getElementById("lemmaExpandAll");
 
-  // These controls are actions, not data columns. Desktop anchors comment
-  // actions to Comentario and, in lemma view, lemma actions to the rightmost
-  // visible header; mobile anchors the global expand action to one visible header.
-  placeHeaderAction(commentExpandAll, getHeaderCellForField(table, "Comentario"));
+  // These controls are actions, not data columns. The lemma action stays
+  // in the fixed detail column; mobile has one global row expand action.
   placeHeaderAction(
     lemmaExpandAll,
     tableViewMode === "lemmas"
@@ -6057,25 +6081,20 @@ function setupStickyHeaderTable() {
 }
 
 function setCommentExpanded(rowId, contentEl, btnEl, expanded) {
-  if (expanded) {
-    expandedComments.add(rowId);
-    contentEl.classList.add("collapsed");
-    btnEl.textContent = "−";
-    btnEl.setAttribute("aria-expanded", "true");
-    btnEl.title = t("comentario.collapseRow");
-    btnEl.setAttribute("aria-label", t("comentario.collapseRow"));
-    contentEl.closest(".comentario-cell")?.classList.add("comentario-cell--expanded");
-    return;
+  if (!contentEl || !btnEl) return;
+  const label = t(expanded ? "comentario.collapseRow" : "comentario.expandRow");
+  btnEl.textContent = expanded ? "−" : "+";
+  btnEl.setAttribute("aria-expanded", String(expanded));
+  btnEl.setAttribute("aria-controls", "comentarioCard");
+  btnEl.title = label;
+  btnEl.setAttribute("aria-label", label);
+  contentEl.closest(".comentario-cell")?.classList.toggle("comentario-cell--expanded", expanded);
+  const mobileBtn = btnEl.closest("tr")?.querySelector(".mobile-comentario-open");
+  if (mobileBtn) {
+    mobileBtn.setAttribute("aria-expanded", String(expanded));
+    mobileBtn.setAttribute("aria-controls", "comentarioCard");
+    mobileBtn.setAttribute("aria-label", label);
   }
-  expandedComments.delete(rowId);
-  commentAnchors.delete(rowId);
-  removeComentarioDetailRow(rowId);
-  contentEl.classList.add("collapsed");
-  btnEl.textContent = "+";
-  btnEl.setAttribute("aria-expanded", "false");
-  btnEl.title = t("comentario.expandRow");
-  btnEl.setAttribute("aria-label", t("comentario.expandRow"));
-  contentEl.closest(".comentario-cell")?.classList.remove("comentario-cell--expanded");
 }
 
 function syncComentarioCell(meta) {
@@ -6084,14 +6103,6 @@ function syncComentarioCell(meta) {
   content.closest(".comentario-cell")?.classList.add("comentario-cell--detail-ready");
   setCommentExpanded(rowId, content, btn, expandedComments.has(rowId));
   return true;
-}
-
-function getExpandableRenderRows(rows = lastRenderRows) {
-  return rows.filter(r => expandableComments.has(r._rid));
-}
-
-function areAllExpandableCommentsExpanded(rows = lastRenderRows) {
-  return rows.length > 0 && rows.every(r => expandedComments.has(r._rid));
 }
 
 function getVisibleListRows(rows = lastRenderRows) {
@@ -6229,52 +6240,10 @@ function updateLemmaToggleButton() {
   });
 }
 
-function setupComentarioToggleAll() {
-  const btn = document.getElementById("comentarioExpandAll");
-  if (!btn) return;
-  btn.addEventListener("click", () => {
-    const expandableRows = getExpandableRenderRows(lastRenderRows);
-    if (!expandableRows.length) return;
-    const y = getTableScrollTop();
-    if (areAllExpandableCommentsExpanded(expandableRows)) {
-      expandableRows.forEach(r => expandedComments.delete(r._rid));
-    } else {
-      expandableRows.forEach(r => expandedComments.add(r._rid));
-    }
-    renderTable(lastRenderRows, lastRenderTotal);
-    requestAnimationFrame(() => {
-      setTableScroll(y);
-    });
-  });
-}
-
-function updateComentarioToggleButton(rows) {
-  const btn = document.getElementById("comentarioExpandAll");
-  if (!btn) return;
-  if (tableViewMode !== "rows") {
-    btn.hidden = true;
-    btn.disabled = true;
-    btn.setAttribute("aria-pressed", "false");
-    return;
-  }
-  btn.hidden = false;
-  const expandableRows = getExpandableRenderRows(rows);
-  if (!expandableRows.length) {
-    btn.textContent = "+";
-    btn.disabled = true;
-    btn.setAttribute("aria-pressed", "false");
-    return;
-  }
-  btn.disabled = false;
-  const allExpanded = areAllExpandableCommentsExpanded(expandableRows);
-  btn.textContent = allExpanded ? "−" : "+";
-  btn.setAttribute("aria-pressed", allExpanded ? "true" : "false");
-}
-
 function resetComentarioState() {
   expandedComments.clear();
   expandableComments.clear();
-  commentAnchors.clear();
+  closeComentarioCard();
 }
 
 function paginateTo(mutateOffset) {
@@ -6431,7 +6400,7 @@ function setupSortControls() {
     applyFilters(false, getTableRestoreOptions());
     updateSortIndicators();
   });
-  const buttons = document.querySelectorAll("#dataTableHeader .sort-btn");
+  const buttons = document.querySelectorAll(".table-header-scroll .sort-btn");
   buttons.forEach(btn => {
     btn.addEventListener("click", e => {
       e.stopPropagation();
@@ -6443,6 +6412,7 @@ function setupSortControls() {
 }
 
 function cycleSortField(field, additive = false) {
+  if (field === "Comentario") return;
   const y = getTableScrollTop();
   if (additive) {
     // Shift+click: add/cycle/remove as secondary/tertiary key
@@ -6578,13 +6548,13 @@ function updateSortIndicators() {
     direction.setAttribute("aria-label", directionLabel);
     direction.title = directionLabel;
   }
-  const buttons = document.querySelectorAll("#dataTableHeader .sort-btn");
+  const buttons = document.querySelectorAll(".table-header-scroll .sort-btn");
   const inLemmasView = tableViewMode === "lemmas";
   buttons.forEach(btn => {
     const field = btn.dataset.sortField;
     const idx = sortKeys.findIndex(k => k.field === field);
     const headerSpan = btn.closest(".header-bar")?.querySelector("span");
-    const fieldLabel = headerSpan?.textContent.trim() || field;
+    const fieldLabel = headerSpan?.textContent.trim() || t(getFieldI18nKey(field)) || field;
     btn.replaceChildren();
     btn.classList.remove("sort-child");
     if (idx !== -1) {
@@ -6931,8 +6901,7 @@ function exportTableAsImage(format = "jpeg") {
   const records = [];
   Array.from(table.tBodies[0]?.rows || []).forEach(tr => {
     if (
-      tr.classList.contains("mobile-row-detail-row") ||
-      tr.classList.contains("comentario-detail-row")
+      tr.classList.contains("mobile-row-detail-row")
     ) return;
     const cellTextByField = new Map(
       Array.from(tr.cells)
@@ -8109,7 +8078,6 @@ function applyFuenteFilters(options = {}) {
   removeOwnerFilters(FUENTE_OWNER);
   if (options.preserveExpandState) {
     expandableComments.clear();
-    commentAnchors.clear();
   } else {
     resetComentarioState();
   }
@@ -8505,6 +8473,8 @@ function orderColumnsForGuidedPresentation(columns) {
   DEFAULT_COLUMN_ORDER.forEach(key => {
     if (byKey.has(key) && !orderedKeys.includes(key)) orderedKeys.push(key);
   });
+  const commentIndex = orderedKeys.indexOf("Comentario");
+  if (commentIndex >= 0) orderedKeys.push(orderedKeys.splice(commentIndex, 1)[0]);
   if (orderedKeys.length !== TABLE_FIELDS.length) return;
   TABLE_FIELDS.length = 0;
   orderedKeys.forEach(key => TABLE_FIELDS.push(byKey.get(key)));
@@ -8523,8 +8493,9 @@ function applyGuidedPresentation(preset) {
     const visible = new Set(preset.visibleColumns);
     hiddenColumns.clear();
     TABLE_FIELDS.forEach(field => {
-      if (!visible.has(field.key)) hiddenColumns.add(field.key);
+      if (field.key !== "Comentario" && !visible.has(field.key)) hiddenColumns.add(field.key);
     });
+    if (TABLE_FIELDS.every(field => field.key === "Comentario" || hiddenColumns.has(field.key))) hiddenColumns.delete("Editado");
     if (tableViewMode === "lemmas") hiddenColumns.delete("Editado");
     sortKeys = sortKeys.filter(key => !hiddenColumns.has(key.field));
     syncColumnLayout();
@@ -8832,16 +8803,16 @@ function appendLemmaDetailRowsAfter(anchorRow, item, stripe) {
     const edicionCell = tr.querySelector('td[data-field="Editado"]');
     if (edicionCell) {
       const mobileToggle = edicionCell.querySelector(".mobile-row-toggle");
+      const mobileComment = edicionCell.querySelector(".mobile-comentario-open");
       edicionCell.replaceChildren();
       if (mobileToggle) edicionCell.appendChild(mobileToggle);
       edicionCell.appendChild(buildLemmaMobileDetailPreview(row));
+      if (mobileComment) edicionCell.appendChild(mobileComment);
     }
     anchor.after(tr);
     anchor = tr;
     anchor = appendMobileDetailRowAfter(anchor, row);
-    if (comentarioMeta && syncComentarioCell(comentarioMeta)) {
-      anchor = appendComentarioDetailRowAfter(anchor, row);
-    }
+    if (comentarioMeta) syncComentarioCell(comentarioMeta);
   });
 }
 
@@ -9004,9 +8975,10 @@ function setupPairFinder() {
     });
   }
   document.querySelectorAll("#pairsPanel input, #pairColumn").forEach(control => {
-    control.addEventListener("input", invalidatePairFinderIfChanged);
-    control.addEventListener("change", invalidatePairFinderIfChanged);
+    control.addEventListener("input", () => { invalidatePairFinderIfChanged(); syncPairFinderAvailability(); });
+    control.addEventListener("change", () => { invalidatePairFinderIfChanged(); syncPairFinderAvailability(); });
   });
+  syncPairFinderAvailability();
 }
 
 function refreshPairFinderUI() {
@@ -9054,6 +9026,18 @@ function getPairSuffixConfigFromInputs() {
     labelThird: rawThird ? `-${rawThird}` : "",
     labelFourth: rawFourth ? `-${rawFourth}` : ""
   };
+}
+
+function syncPairFinderAvailability() {
+  const button = document.getElementById("pairFindBtn");
+  const hint = document.getElementById("pairSuffixHint");
+  if (!button || !hint) return;
+  const config = getPairSuffixConfigFromInputs();
+  const suffixes = [config.first.norm, config.second.norm, config.third.norm, config.fourth.norm].filter(Boolean);
+  const duplicate = new Set(suffixes).size !== suffixes.length;
+  button.disabled = duplicate;
+  hint.hidden = !duplicate;
+  hint.textContent = duplicate ? (currentLang === "en" ? "Use a different suffix in each box." : "Usa un sufijo distinto en cada casilla.") : "";
 }
 
 function pairFormEntriesToMap(entries) {
@@ -9518,6 +9502,16 @@ function getStudyThemeId() {
   return document.getElementById("studyTheme")?.value || "";
 }
 
+function getStudyMaxPrio() {
+  const custom = document.getElementById("studyMaxPrioCustom")?.value || "";
+  return normalizeMaxPrio(custom || document.getElementById("studyMaxPrio")?.value || "");
+}
+
+function setStudyFilterCount(cards) {
+  const el = document.getElementById("studyFilterCount");
+  if (el) el.textContent = Number.isFinite(Number(cards)) ? `${Number(cards)} tarjetas` : "— tarjetas";
+}
+
 function getStudyThemePreset() {
   const id = getStudyThemeId();
   return id ? STUDY_THEME_PRESETS.find(theme => theme.id === id) || null : null;
@@ -9596,6 +9590,7 @@ function getStaticStudyPayload(scopeOnly) {
     activeFilters: useCurrent ? activeFilters : [], selectedSources: [...selectedFuentes],
     searchLayerMode, oldSpanishMode, accentSensitiveMode, displayLayer: orthographyLayerMode,
     direction: getStudyDirection(), themeTerms: getStudyThemeApiTerms(), limit: getStudyLimit(),
+    seed: 42, alpha: 0.5, smoothing: 5, maxPrio: getStudyMaxPrio(),
   };
 }
 
@@ -9682,6 +9677,7 @@ async function updateStudyScope(options = {}) {
   const useCurrent = document.getElementById("studyUseFilters")?.checked ?? false;
   if (selectedFuentes.size === 0) {
     studyScopeDirty = false;
+    setStudyFilterCount(0);
     el.textContent = t("study.scope", { rows: 0, cards: 0 });
     return;
   }
@@ -9700,6 +9696,7 @@ async function updateStudyScope(options = {}) {
         rows: Number(result.rowCount) || 0,
         cards: Number(result.possibleCards) || 0
       });
+      setStudyFilterCount(Number(result.possibleCards) || 0);
     } catch (err) {
       if (requestId !== studyScopeRequestCounter || signature !== getStudyRequestSignature()) return;
       console.warn("Study API scope failed.", err);
@@ -9713,6 +9710,7 @@ async function updateStudyScope(options = {}) {
   const scopeSignature = getStaticStudyScopeSignature();
   if (staticStudyScopeCache?.signature === scopeSignature) {
     el.textContent = t("study.scope", { rows: staticStudyScopeCache.rows, cards: staticStudyScopeCache.cards });
+    setStudyFilterCount(staticStudyScopeCache.cards);
     return;
   }
   if (studyPendingBuildSignature === signature) return;
@@ -9727,6 +9725,7 @@ async function updateStudyScope(options = {}) {
     lastStaticStudyMeta = result.cache;
     staticStudyScopeCache = { signature: scopeSignature, rows: result.rowCount, cards: result.possibleCards };
     el.textContent = t("study.scope", { rows: result.rowCount, cards: result.possibleCards });
+    setStudyFilterCount(result.possibleCards);
   } catch (error) {
     if (requestId !== studyScopeRequestCounter || signature !== getStudyRequestSignature()) return;
     console.warn("Static Study scope failed.", error);
@@ -9824,7 +9823,7 @@ async function buildStudyDeck() {
       if (!finishStudyBuildRequest(requestId, signature)) return;
       const rows = normalizeStudyRowsFromApi(result.rows);
       const cards = buildStudyCardsFromRows(rows, {
-        limit,
+        limit: 0,
         direction: getStudyDirection()
       });
       setStudyDeckFromCards(cards, limit);
@@ -10252,10 +10251,16 @@ function setupStudyMode() {
   document.querySelectorAll(".study-grade-btn[data-study-grade]").forEach(btn => {
     btn.addEventListener("click", () => gradeStudyCard(btn.dataset.studyGrade));
   });
-  ["studyUseFilters", "studyDirection", "studyTheme"].forEach(id => {
+  ["studyUseFilters", "studyDirection", "studyTheme", "studyMaxPrio", "studyMaxPrioCustom"].forEach(id => {
     const el = document.getElementById(id);
     if (!el) return;
-    el.addEventListener("change", requestStudyScopeUpdate);
+    el.addEventListener(id === "studyMaxPrioCustom" ? "input" : "change", () => {
+      if (id === "studyMaxPrio") {
+        const custom = document.getElementById("studyMaxPrioCustom");
+        if (custom) custom.value = "";
+      }
+      requestStudyScopeUpdate();
+    });
   });
   syncStudyModeButtons();
   syncStudyViewButtons();
@@ -10290,7 +10295,7 @@ function setupPageSizeControls() {
 function moveColumn(srcKey, dstKey) {
   const srcIdx = TABLE_FIELDS.findIndex(f => f.key === srcKey);
   const dstIdx = TABLE_FIELDS.findIndex(f => f.key === dstKey);
-  if (srcIdx < 0 || dstIdx < 0 || srcIdx === dstIdx) return;
+  if (srcIdx < 0 || dstIdx < 0 || srcIdx === dstIdx || srcKey === "Comentario" || dstKey === "Comentario") return;
 
   const [moved] = TABLE_FIELDS.splice(srcIdx, 1);
   TABLE_FIELDS.splice(dstIdx, 0, moved);
@@ -10438,7 +10443,8 @@ function serializeQueryHash() {
     const groupScope = normalizeScope(f0.scope);
     const scopeCode = SCOPE_CODE_OUT[groupScope] || "c";
     const logicCode = g.logic === "OR" ? "O" : "A";
-    const inputs = g.filters.map(f => {
+    const isConditionGroup = f0.type === "conditionGroup";
+    const inputs = (isConditionGroup ? f0.conditions || [] : g.filters).map(f => {
       const m = MODE_CODE_OUT[f.mode] || "a";
       const n = f.negate ? "1" : "0";
       const inputScope = normalizeScope(f.scope);
@@ -10448,7 +10454,9 @@ function serializeQueryHash() {
       const raw = typeof f.value === "string" ? f.value : "";
       return `${m}:${n}:${inputScopePrefix}${encodeURIComponent(raw)}`;
     }).join("|");
-    return `${logicCode}:${fieldCode}:${scopeCode}:${inputs}`;
+    return isConditionGroup
+      ? `C:${logicCode}:${fieldCode}:${scopeCode}:${f0.innerLogic === "OR" ? "O" : "A"}:${inputs}`
+      : `${logicCode}:${fieldCode}:${scopeCode}:${inputs}`;
   }).filter(Boolean);
 
   const params = [];
@@ -10557,6 +10565,16 @@ function parseQueryHash(qs) {
 function parseGroupSpec(spec) {
   if (!spec) return null;
   const parts = spec.split(":");
+  if (parts[0] === "C") {
+    if (parts.length < 6) return null;
+    const field = FIELD_CODE_IN[parts[2]];
+    const scope = SCOPE_CODE_IN[parts[3]];
+    if (!field || !scope) return null;
+    const inputs = parts.slice(5).join(":").split("|").map(item => parseInputSpec(item, scope)).filter(Boolean);
+    if (!inputs.length) return null;
+    return { grouped: true, logic: parts[1] === "O" ? "OR" : "AND", field, scope,
+      innerLogic: parts[4] === "O" ? "OR" : "AND", inputs };
+  }
   if (parts.length < 4) return null;
   const logic = parts[0] === "O" ? "OR" : "AND";
   const field = FIELD_CODE_IN[parts[1]];
@@ -10628,6 +10646,16 @@ function applyParsedState(state) {
 
     state.groups.forEach(g => {
       const groupId = `group_${++groupCounter}`;
+      if (g.grouped) {
+        activeFilters.push({
+          id: ++filterIdCounter, owner: groupId, type: "conditionGroup",
+          field: g.field, scope: g.scope, logic: g.logic,
+          innerLogic: g.innerLogic,
+          conditions: g.inputs.map(({ mode, negate, value }) => ({ mode, negate, value })),
+        });
+        groupOrder.push({ id: groupId, logic: g.logic, scopeChoice: g.scope });
+        return;
+      }
       g.inputs.forEach(inp => {
         const inputScope = inp.scope || g.scope;
         const wordGroupId = (inputScope === "word" && g.logic === "AND") ? groupId : null;

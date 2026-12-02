@@ -237,6 +237,36 @@ function compileSimpleFilter(filter) {
   return { type: "simple", filter, query, scope };
 }
 
+function compileConditionGroup(group) {
+  const conditions = (group.conditions || []).map(condition => compileSimpleFilter({
+    ...condition,
+    type: "filter",
+    field: group.field,
+    scope: group.scope,
+  }));
+  const sameWord = normalizeScope(group.scope) === "word";
+  return { group, conditions, sameWord };
+}
+
+function matchesConditionGroup(row, compiled) {
+  const { group, conditions, sameWord } = compiled;
+  if (!conditions.length) return false;
+  const combine = results => group.innerLogic === "OR" ? results.some(Boolean) : results.every(Boolean);
+  if (sameWord) {
+    const hasMatch = subset => normalizedWordEntryExists(row, group.field, { accentSensitive: accentSensitiveMode }, wordEntry =>
+      subset.every(({ filter, query }) => wordEntryMatchesFilterQuery(wordEntry, filter, query))
+    );
+    if (group.innerLogic === "OR") {
+      return conditions.some(condition => condition.filter.negate
+        ? !hasMatch([condition]) : hasMatch([condition]));
+    }
+    const include = conditions.filter(condition => !condition.filter.negate);
+    const exclude = conditions.filter(condition => condition.filter.negate);
+    return (!include.length || hasMatch(include)) && exclude.every(condition => !hasMatch([condition]));
+  }
+  return combine(conditions.map(condition => matchCompiledFilter(row, condition)));
+}
+
 // Pre-compile all conditions in a wordGroup expression tree (mutates node in place).
 function precompileExpression(node) {
   if (!node) return;
@@ -250,8 +280,9 @@ function precompileExpression(node) {
 function buildEvalContext() {
   if (!activeFilters.length) { _evalCtx = null; return; }
 
-  const wordGroups    = activeFilters.filter(f => f.type === "wordGroup");
-  const simpleFilters = activeFilters.filter(f => f.type !== "wordGroup");
+  const wordGroups = activeFilters.filter(f => f.type === "wordGroup");
+  const conditionGroups = activeFilters.filter(f => f.type === "conditionGroup").map(compileConditionGroup);
+  const simpleFilters = activeFilters.filter(f => f.type !== "wordGroup" && f.type !== "conditionGroup");
   const { quickGroups, remainingFilters } = extractWordQuickGroups(simpleFilters);
 
   // Pre-compile all whole/word-scope partition filters.
@@ -281,25 +312,27 @@ function buildEvalContext() {
   _evalCtx = {
     whole, word,
     compiledQuickGroups,
-    andGroups, orGroups,
-    hasOrFilters: whole.OR.length > 0 || word.OR.length > 0 || orGroups.length > 0,
+    andGroups, orGroups, conditionGroups,
+    hasOrFilters: whole.OR.length > 0 || word.OR.length > 0 || orGroups.length > 0 || conditionGroups.some(({ group }) => group.logic === "OR"),
   };
 }
 
 function evaluateTextFilters(row) {
   if (!_evalCtx) return true;
-  const { whole, word, compiledQuickGroups, andGroups, orGroups, hasOrFilters } = _evalCtx;
+  const { whole, word, compiledQuickGroups, andGroups, orGroups, conditionGroups, hasOrFilters } = _evalCtx;
 
   const andMatch =
     whole.AND.every(cf => matchCompiledFilter(row, cf)) &&
     word.AND.every(cf => matchCompiledFilter(row, cf)) &&
     compiledQuickGroups.every(group => matchesCompiledQuickGroup(row, group)) &&
-    andGroups.every(group => matchesWordGroup(row, group));
+    andGroups.every(group => matchesWordGroup(row, group)) &&
+    conditionGroups.filter(({ group }) => group.logic !== "OR").every(group => matchesConditionGroup(row, group));
 
   const orMatch = hasOrFilters
     ? whole.OR.some(cf => matchCompiledFilter(row, cf)) ||
       word.OR.some(cf => matchCompiledFilter(row, cf)) ||
-      orGroups.some(group => matchesWordGroup(row, group))
+      orGroups.some(group => matchesWordGroup(row, group)) ||
+      conditionGroups.filter(({ group }) => group.logic === "OR").some(group => matchesConditionGroup(row, group))
     : true;
 
   return andMatch && orMatch;

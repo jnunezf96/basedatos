@@ -20,7 +20,7 @@ async function runPairQuery(payload, progress) {
   const selectedSources = payload.useFilters ? new Set(payload.selectedSources || []) : null;
   const column = normalizeFieldKey(payload.column);
   if (!FIELDS_WITH_LAZY_INDEX.has(column)) throw new Error("Unsupported Pair column");
-  const allowedTypes = new Set(["filter", "fuenteSet", "wordGroup", "reverse", "reversePreset"]);
+  const allowedTypes = new Set(["filter", "fuenteSet", "wordGroup", "conditionGroup", "reverse", "reversePreset"]);
   const needs = new Map([[`${column}::normalized`, { field: column, layer: "normalized" }]]);
   for (const filter of activeFilters) {
     if (!allowedTypes.has(filter.type || "filter")) throw new Error("Unsupported Pair filter");
