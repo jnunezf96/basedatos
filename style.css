@@ -6245,7 +6245,8 @@ body.study-fullscreen-active .study-stage--fullscreen {
 #realSearchTabs { display: flex; align-items: flex-start; gap: 5px; min-width: 0; max-width: 68%; overflow-x: auto; }
 .real-search-actions { display: flex; flex: 0 0 auto; flex-direction: column; align-items: stretch; gap: 5px; margin-left: auto; }
 .real-search-group { flex: none; min-width: 0; }
-.real-search-tab { border: 1px solid transparent; border-radius: 999px; background: #eaeefc; padding: 8px 12px; color: #64749f; font-size: 13px; font-weight: 650; white-space: nowrap; cursor: pointer; transition: color .15s, background .15s, box-shadow .15s; }
+.real-search-tab { display: inline-flex; align-items: center; border: 1px solid transparent; border-radius: 999px; background: #eaeefc; padding: 8px 12px; color: #64749f; font-size: 13px; font-weight: 650; white-space: nowrap; cursor: pointer; transition: color .15s, background .15s, box-shadow .15s; }
+.real-search-tab[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
 .real-search-tab:hover { color: #3151b6; background: #dfe7fb; }
 .real-search-tab.active { border-color: #d7e0f8; color: #244394; background: #fff; box-shadow: 0 1px 4px rgba(34, 59, 139, .13); }
 .real-search-tab::after { content: '⌄'; display: inline-block; margin-left: 8px; color: #8190b4; }

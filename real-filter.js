@@ -216,18 +216,27 @@ function renderRealSearchLabels() {
     const selected = realActiveId ? group.owner === realActiveId : group.owner === "draft";
     const wrap = document.createElement("div");
     wrap.className = "real-search-group";
-    const tab = document.createElement("button");
-    tab.type = "button";
+    const tab = document.createElement("div");
+    tab.setAttribute("role", "button");
+    tab.tabIndex = 0;
     tab.className = "real-search-tab" + (selected ? " active" : "");
     const tabLabel = document.createElement("span");
     tabLabel.textContent = `${index + 1} · ${realFieldName(group.field)} / ${realScopeName(group.scope)}`;
     tab.append(tabLabel);
     tab.setAttribute("aria-expanded", String(selected && realExpanded));
     tab.setAttribute("aria-label", `${realLanguage().searches} ${index + 1}, ${realFieldName(group.field)}, ${realScopeName(group.scope)}, ${group.conditions.length}`);
-    tab.disabled = !realActiveId && realDraft.conditions.length > 0 && group.owner !== "draft";
+    const tabDisabled = !realActiveId && realDraft.conditions.length > 0 && group.owner !== "draft";
+    tab.setAttribute("aria-disabled", String(tabDisabled));
     tab.onclick = () => {
+      if (tabDisabled) return;
       if (selected) { realExpanded = !realExpanded; realResetInput(); renderRealSearchLabels(); }
       else if (group.owner !== "draft") realLoadGroup(group);
+    };
+    tab.onkeydown = event => {
+      if ((event.key === "Enter" || event.key === " ") && !tabDisabled) {
+        event.preventDefault();
+        tab.click();
+      }
     };
     if (group.owner !== "draft") {
       const removeSearch = document.createElement("button");
