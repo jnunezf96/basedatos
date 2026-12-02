@@ -372,6 +372,7 @@ document.addEventListener("DOMContentLoaded", () => {
     realEl("realValue").focus();
   };
   realEl("realNewCondition").onclick = () => {
+    realExpanded = true;
     realEditingCondition = -1;
     realEl("realMode").value = "exact";
     realEl("realNegate").value = "include";
