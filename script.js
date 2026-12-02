@@ -7507,8 +7507,26 @@ function highlightClassPriority(className) {
 }
 
 function getHighlightFiltersForField(fieldKey) {
-  return activeFilters
-    .filter(filter => filter.value && highlightFilterAppliesToField(filter, fieldKey))
+  const highlightFilters = [];
+  activeFilters.forEach(filter => {
+    if (filter.type === "conditionGroup" && Array.isArray(filter.conditions)) {
+      filter.conditions.forEach(condition => {
+        if (!condition?.value) return;
+        highlightFilters.push({
+          ...condition,
+          field: filter.field,
+          fields: filter.fields,
+          scope: condition.scope || filter.scope,
+          logic: filter.innerLogic || filter.logic,
+          owner: filter.owner,
+        });
+      });
+      return;
+    }
+    if (filter.value) highlightFilters.push(filter);
+  });
+  return highlightFilters
+    .filter(filter => highlightFilterAppliesToField(filter, fieldKey))
     .map(filter => filter.field === fieldKey ? filter : { ...filter, field: fieldKey });
 }
 
