@@ -192,6 +192,8 @@ function renderRealSearchLabels() {
     ? { ...group, ...realDraft, owner: group.owner }
     : group);
   if (!realActiveId && realDraft.conditions.length) visible.push({ ...realDraft, owner: "draft" });
+  const searchRail = realEl("realSearchLabels");
+  if (searchRail) searchRail.hidden = visible.length === 0;
   visible.forEach((group, index) => {
     if (index) {
       if (index === 1) rail.append(realLogicControl("outer", realEl("realOuter").value));
