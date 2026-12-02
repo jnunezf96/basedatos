@@ -5284,7 +5284,11 @@ function toggleComentarioForRow(row, rowTr, content, btn, originEl = rowTr) {
     expandedComments.add(row._rid);
     syncComentarioCard(lastRenderRows);
     if (!isPhoneViewport()) {
-      requestAnimationFrame(() => document.getElementById("comentarioCard")?.scrollIntoView({ block: "nearest", behavior: "auto" }));
+      requestAnimationFrame(() => {
+        // Keep the selected row visible in the now-shorter table viewport.
+        // The panel itself remains fixed; only the table's local scroller moves.
+        rowTr.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "auto" });
+      });
     }
   }
   syncComentarioButtons();
