@@ -36,7 +36,6 @@ function realTranslateUI() {
   realEl("realApply").textContent = words.search;
   realEl("realNewSearch").textContent = words.newSearch;
   realEl("realNewCondition").textContent = document.documentElement.lang === "en" ? "+ Another condition" : "+ Otra condición";
-  realEl("realRemoveSearch").textContent = words.removeSearch;
   realEl("realFieldChoices").setAttribute("aria-label", words.column);
   realEl("realScopeChoices").setAttribute("aria-label", words.scope);
   realEl("realSearchLabels").setAttribute("aria-label", words.searchGroup);
@@ -98,7 +97,6 @@ function realSyncEditor() {
   realEl("realApply").disabled = realDraft.conditions.length === 0 || !allowedModes.length;
   realEl("realAddCondition").disabled = !allowedModes.length;
   realEl("realNewSearch").disabled = realDraft.conditions.length > 0 && !realActiveId;
-  realEl("realRemoveSearch").hidden = !realActiveId;
   realEl("realNewCondition").disabled = !realActiveId && !realDraft.conditions.length;
   realEl("realAddCondition").textContent = realEditingCondition < 0 ? realLanguage().add : realLanguage().save;
   realEl("realAddCondition").setAttribute("aria-label", realEditingCondition < 0 ? realLanguage().add : realLanguage().save);
@@ -118,6 +116,17 @@ function realLoadGroup(group) {
   realExpanded = true;
   realEl("realOuter").value = group.logic || "AND";
   realSyncEditor();
+  renderRealSearchLabels();
+}
+
+function realRemoveGroup(owner) {
+  if (!owner) return;
+  activeFilters = activeFilters.filter(filter => filter.owner !== owner);
+  groupOrder = groupOrder.filter(item => item.id !== owner);
+  realActiveId = null;
+  realDraft = { field: "Editado", scope: "word", innerLogic: "AND", conditions: [] };
+  realResetInput();
+  applyFilters();
   renderRealSearchLabels();
 }
 
@@ -272,6 +281,13 @@ function renderRealSearchLabels() {
         list.append(chip);
       });
       wrap.append(list);
+      const removeSearch = document.createElement("button");
+      removeSearch.type = "button";
+      removeSearch.className = "real-search-remove";
+      removeSearch.textContent = realLanguage().removeSearch;
+      removeSearch.setAttribute("aria-label", `${realLanguage().removeSearch}: ${realLanguage().searches} ${index + 1}`);
+      removeSearch.onclick = () => realRemoveGroup(group.owner);
+      wrap.append(removeSearch);
     }
     rail.append(wrap);
   });
@@ -380,17 +396,6 @@ document.addEventListener("DOMContentLoaded", () => {
     realEl("realValue").setCustomValidity("");
     realSyncEditor();
     realEl("realValue").focus();
-  };
-  realEl("realRemoveSearch").onclick = () => {
-    if (!realActiveId) return;
-    const owner = realActiveId;
-    activeFilters = activeFilters.filter(filter => filter.owner !== owner);
-    groupOrder = groupOrder.filter(group => group.id !== owner);
-    realActiveId = null;
-    realDraft = { field: "Editado", scope: "word", innerLogic: "AND", conditions: [] };
-    realResetInput();
-    applyFilters();
-    renderRealSearchLabels();
   };
   realSyncEditor();
   realTranslateUI();
