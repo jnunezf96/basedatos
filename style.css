@@ -6256,7 +6256,7 @@ body.study-fullscreen-active .study-stage--fullscreen {
 .real-search-condition button { border: 0; background: none; color: #40578f; padding: 3px; font: inherit; font-size: 13px; cursor: pointer; }
 .real-search-condition button:first-child:hover { text-decoration: underline; }
 .real-search-condition button:last-child { font-size: 15px; color: #7181aa; }
-.real-search-remove { margin-top: 6px; border: 0; border-radius: 999px; background: transparent; color: #7180a3; padding: 4px 8px; font: inherit; font-size: 12px; cursor: pointer; }
+.real-search-remove { display: inline-grid; place-items: center; width: 18px; height: 18px; margin: -2px -4px -2px 5px; border: 0; border-radius: 50%; background: transparent; color: #7180a3; padding: 0; font: inherit; font-size: 16px; line-height: 1; cursor: pointer; }
 .real-search-remove:hover { background: #f2f5ff; color: #3151b6; }
 .real-search-join { font-size: 13px; font-weight: 700; color: #8190b4; }
 .real-outer-join { align-self: flex-start; padding: 9px 3px; }

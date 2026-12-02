@@ -219,7 +219,9 @@ function renderRealSearchLabels() {
     const tab = document.createElement("button");
     tab.type = "button";
     tab.className = "real-search-tab" + (selected ? " active" : "");
-    tab.textContent = `${index + 1} · ${realFieldName(group.field)} / ${realScopeName(group.scope)}`;
+    const tabLabel = document.createElement("span");
+    tabLabel.textContent = `${index + 1} · ${realFieldName(group.field)} / ${realScopeName(group.scope)}`;
+    tab.append(tabLabel);
     tab.setAttribute("aria-expanded", String(selected && realExpanded));
     tab.setAttribute("aria-label", `${realLanguage().searches} ${index + 1}, ${realFieldName(group.field)}, ${realScopeName(group.scope)}, ${group.conditions.length}`);
     tab.disabled = !realActiveId && realDraft.conditions.length > 0 && group.owner !== "draft";
@@ -227,6 +229,15 @@ function renderRealSearchLabels() {
       if (selected) { realExpanded = !realExpanded; realResetInput(); renderRealSearchLabels(); }
       else if (group.owner !== "draft") realLoadGroup(group);
     };
+    if (group.owner !== "draft") {
+      const removeSearch = document.createElement("button");
+      removeSearch.type = "button";
+      removeSearch.className = "real-search-remove";
+      removeSearch.textContent = "×";
+      removeSearch.setAttribute("aria-label", `${realLanguage().removeSearch}: ${realLanguage().searches} ${index + 1}`);
+      removeSearch.onclick = event => { event.stopPropagation(); realRemoveGroup(group.owner); };
+      tab.append(removeSearch);
+    }
     wrap.append(tab);
     if (selected && realExpanded) {
       const list = document.createElement("div");
@@ -281,13 +292,6 @@ function renderRealSearchLabels() {
         list.append(chip);
       });
       wrap.append(list);
-      const removeSearch = document.createElement("button");
-      removeSearch.type = "button";
-      removeSearch.className = "real-search-remove";
-      removeSearch.textContent = realLanguage().removeSearch;
-      removeSearch.setAttribute("aria-label", `${realLanguage().removeSearch}: ${realLanguage().searches} ${index + 1}`);
-      removeSearch.onclick = () => realRemoveGroup(group.owner);
-      wrap.append(removeSearch);
     }
     rail.append(wrap);
   });
