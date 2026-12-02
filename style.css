@@ -6212,13 +6212,13 @@ body.study-fullscreen-active .study-stage--fullscreen {
 .real-filter-top > .real-editor-main > .real-choice { width: 100%; }
 .real-filter-top .real-choice-group { flex: 1; min-width: 0; }
 .real-filter-top .real-choice-group .pill { flex: 1 1 0; text-align: center; }
-.real-choice { display: inline-flex; align-items: center; gap: 8px; color: #617094; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.real-choice { display: inline-flex; align-items: center; gap: 8px; color: #617094; font-size: 13px; font-weight: 600; white-space: nowrap; }
 .real-choice-group { flex-wrap: nowrap; padding: 3px; background: #eaeefc; }
 .real-choice-group .pill { min-height: 30px; padding: 7px 11px; color: #596a9b; }
 .real-choice-group .pill.active { color: #273b7d; background: #fff; box-shadow: 0 1px 4px rgba(34, 59, 139, .13); }
 .real-choice-group .pill:not(.active):hover { color: #3155c9; background: rgba(255, 255, 255, .48); }
 .real-choice-group .pill:disabled { opacity: .48; cursor: default; }
-.real-filter-editor label { display: inline-flex; align-items: center; gap: 8px; color: #617094; font-size: 12px; font-weight: 550; white-space: nowrap; }
+.real-filter-editor label { display: inline-flex; align-items: center; gap: 8px; color: #617094; font-size: 13px; font-weight: 550; white-space: nowrap; }
 .real-filter-editor select,.real-filter-editor input { border: 1px solid #cdd7f3; border-radius: 9px; background: #fff; color: #263a73; padding: 7px 10px; font: inherit; font-size: 13px; min-height: 36px; box-shadow: 0 1px 2px rgba(25, 45, 110, .04); transition: border-color .15s, box-shadow .15s, background .15s; }
 .real-filter-editor select:hover,.real-filter-editor input:hover { border-color: #aab9ea; }
 .real-filter-editor select:focus-visible,.real-filter-editor input:focus-visible { outline: none; border-color: #5975db; box-shadow: 0 0 0 3px rgba(77, 110, 217, .15); }
@@ -6226,10 +6226,10 @@ body.study-fullscreen-active .study-stage--fullscreen {
 .real-filter-editor #realMode,.real-filter-editor #realNegate,.real-filter-editor #realInner,.real-filter-editor #realOuter { border-radius: 999px; background-color: #fff; padding-inline: 13px 25px; }
 .real-filter-build { flex-wrap: nowrap; padding: 10px 11px; border: 1px solid #e6ebfa; border-radius: 12px; background: #f7f9ff; }
 #realValue { min-width: 120px; flex: 1; }
-#realAddCondition,#realApply,.real-search-labels>button { border: 1px solid #cbd7f5; border-radius: 999px; background: #fff; color: #3554a7; padding: 8px 14px; font: inherit; font-size: 12px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background .15s, border-color .15s, box-shadow .15s, transform .15s; }
+#realAddCondition,#realApply,.real-search-labels button { border: 1px solid #cbd7f5; border-radius: 999px; background: #fff; color: #3554a7; padding: 8px 14px; font: inherit; font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background .15s, border-color .15s, box-shadow .15s, transform .15s; }
 #realAddCondition { min-width: 116px; }
 #realApply { min-width: 108px; }
-#realAddCondition:hover,.real-search-labels>button:hover { background: #edf2ff; border-color: #a9baf1; box-shadow: 0 2px 7px rgba(49, 82, 181, .1); }
+#realAddCondition:hover,.real-search-labels button:hover { background: #edf2ff; border-color: #a9baf1; box-shadow: 0 2px 7px rgba(49, 82, 181, .1); }
 #realAddCondition:active,#realApply:active,.real-search-labels>button:active { transform: translateY(1px); }
 #realApply { background: #3f5ed5; border-color: #3f5ed5; color: #fff; font-weight: 700; padding-inline: 20px; box-shadow: 0 3px 8px rgba(48, 77, 190, .16); }
 #realApply:hover:not(:disabled) { background: #3151ca; border-color: #3151ca; box-shadow: 0 4px 11px rgba(48, 77, 190, .22); }
@@ -6238,10 +6238,11 @@ body.study-fullscreen-active .study-stage--fullscreen {
 .filter-card.real-fuente .real-editor-main { display: none; }
 .filter-card.real-fuente .filter-actions { display: none; }
 .real-search-labels { display: flex; align-items: flex-start; gap: 10px; margin-top: 9px; padding: 7px 13px 10px; background: linear-gradient(180deg, #fff 0%, #fbfcff 100%); border: 1px solid #dce4fb; border-radius: 17px; min-height: 51px; box-shadow: 0 5px 16px rgba(36, 60, 145, .055); }
-.real-search-labels>span { align-self: flex-start; margin-top: 10px; color: #7886a8; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; white-space: nowrap; }
+.real-search-labels>span { align-self: flex-start; margin-top: 10px; color: #7886a8; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; white-space: nowrap; }
 #realSearchTabs { display: flex; align-items: flex-start; gap: 5px; min-width: 0; max-width: 68%; overflow-x: auto; }
+.real-search-actions { display: flex; flex: 0 0 auto; flex-direction: column; align-items: stretch; gap: 5px; margin-left: auto; }
 .real-search-group { flex: none; min-width: 0; }
-.real-search-tab { border: 1px solid transparent; border-radius: 999px; background: #eaeefc; padding: 8px 12px; color: #64749f; font-size: 12px; font-weight: 650; white-space: nowrap; cursor: pointer; transition: color .15s, background .15s, box-shadow .15s; }
+.real-search-tab { border: 1px solid transparent; border-radius: 999px; background: #eaeefc; padding: 8px 12px; color: #64749f; font-size: 13px; font-weight: 650; white-space: nowrap; cursor: pointer; transition: color .15s, background .15s, box-shadow .15s; }
 .real-search-tab:hover { color: #3151b6; background: #dfe7fb; }
 .real-search-tab.active { border-color: #d7e0f8; color: #244394; background: #fff; box-shadow: 0 1px 4px rgba(34, 59, 139, .13); }
 .real-search-tab::after { content: '⌄'; display: inline-block; margin-left: 8px; color: #8190b4; }
@@ -6249,20 +6250,20 @@ body.study-fullscreen-active .study-stage--fullscreen {
 .real-search-conditions { display: flex; align-items: center; gap: 6px; padding: 9px 2px 0; white-space: nowrap; }
 .real-search-condition { display: inline-flex; align-items: center; gap: 3px; padding: 2px 6px; background: #edf2ff; border: 1px solid #dce5fc; border-radius: 999px; }
 .real-search-condition.editing { background: #dce6ff; }
-.real-search-condition button { border: 0; background: none; color: #40578f; padding: 3px; font: inherit; font-size: 11px; cursor: pointer; }
+.real-search-condition button { border: 0; background: none; color: #40578f; padding: 3px; font: inherit; font-size: 13px; cursor: pointer; }
 .real-search-condition button:first-child:hover { text-decoration: underline; }
 .real-search-condition button:last-child { font-size: 15px; color: #7181aa; }
-.real-search-join { font-size: 11px; font-weight: 700; color: #8190b4; }
+.real-search-join { font-size: 13px; font-weight: 700; color: #8190b4; }
 .real-outer-join { align-self: flex-start; padding: 9px 3px; }
 .real-logic-control { display: inline-flex; align-items: center; flex: none; gap: 2px; padding: 3px; border-radius: 999px; background: #eaeefc; white-space: nowrap; }
 .real-logic-outer { align-self: flex-start; margin-top: 2px; }
-.real-logic-control button { min-width: 26px; min-height: 26px; padding: 4px 7px; border: 0; border-radius: 999px; background: transparent; color: #64749f; font: inherit; font-size: 11px; font-weight: 700; cursor: pointer; }
+.real-logic-control button { min-width: 26px; min-height: 26px; padding: 4px 7px; border: 0; border-radius: 999px; background: transparent; color: #64749f; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
 .real-logic-control button:hover { color: #3151b6; background: #f6f8ff; }
 .real-logic-control button.active { color: #244394; background: #fff; box-shadow: 0 1px 4px rgba(34, 59, 139, .13); }
 .real-logic-control button:focus-visible { outline: 2px solid #5975db; outline-offset: 2px; }
 .real-logic-inner { padding: 2px; }
-.real-logic-inner button { min-width: 22px; min-height: 22px; padding: 2px 5px; font-size: 10px; }
-.real-search-labels>button { align-self: flex-start; margin-top: 1px; min-height: 35px; }
+.real-logic-inner button { min-width: 22px; min-height: 22px; padding: 2px 5px; font-size: 13px; }
+.real-search-actions button { min-height: 35px; }
 #realRemoveSearch { margin-left: auto; border: 0; background: none; color: #7180a3; }
 #realRemoveSearch:hover { background: #f2f5ff; color: #3151b6; }
 .real-search-labels:has(#realSearchTabs:empty) { display: none; }

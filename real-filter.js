@@ -35,6 +35,7 @@ function realTranslateUI() {
   realEl("realAddCondition").setAttribute("aria-label", realEditingCondition < 0 ? words.add : words.save);
   realEl("realApply").textContent = words.search;
   realEl("realNewSearch").textContent = words.newSearch;
+  realEl("realNewCondition").textContent = document.documentElement.lang === "en" ? "+ Another condition" : "+ Otra condición";
   realEl("realRemoveSearch").textContent = words.removeSearch;
   realEl("realFieldChoices").setAttribute("aria-label", words.column);
   realEl("realScopeChoices").setAttribute("aria-label", words.scope);
@@ -98,6 +99,7 @@ function realSyncEditor() {
   realEl("realAddCondition").disabled = !allowedModes.length;
   realEl("realNewSearch").disabled = realDraft.conditions.length > 0 && !realActiveId;
   realEl("realRemoveSearch").hidden = !realActiveId;
+  realEl("realNewCondition").disabled = !realActiveId && !realDraft.conditions.length;
   realEl("realAddCondition").textContent = realEditingCondition < 0 ? realLanguage().add : realLanguage().save;
   realEl("realAddCondition").setAttribute("aria-label", realEditingCondition < 0 ? realLanguage().add : realLanguage().save);
   [...realEl("realMode").options].forEach(option => {
@@ -352,6 +354,15 @@ document.addEventListener("DOMContentLoaded", () => {
     document.querySelector('.filter-card .field-btn[data-field="Editado"]')?.click();
     realSyncEditor();
     renderRealSearchLabels();
+    realEl("realValue").focus();
+  };
+  realEl("realNewCondition").onclick = () => {
+    realEditingCondition = -1;
+    realEl("realMode").value = "exact";
+    realEl("realNegate").value = "include";
+    realEl("realValue").value = "";
+    realEl("realValue").setCustomValidity("");
+    realSyncEditor();
     realEl("realValue").focus();
   };
   realEl("realRemoveSearch").onclick = () => {
