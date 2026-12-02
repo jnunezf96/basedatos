@@ -1787,6 +1787,23 @@ th[data-field="Comentario"] .header-actions {
   font-size: 18px;
   line-height: 1;
 }
+#filtersPanel .real-choice-group .pill,
+#filtersPanel .real-filter-editor select,
+#filtersPanel .real-filter-editor input,
+#filtersPanel #realAddCondition,
+#filtersPanel #realApply,
+#filtersPanel .search-layer-btn,
+#filtersPanel .accent-btn,
+#filtersPanel .real-search-tab,
+#filtersPanel .real-search-condition,
+#filtersPanel .real-choice-group .pill,
+#filtersPanel .real-filter-editor select,
+#filtersPanel .real-filter-editor input,
+#filtersPanel #realAddCondition,
+#filtersPanel #realApply,
+#filtersPanel .search-layer-btn,
+#filtersPanel .accent-btn,
+#filtersPanel .real-search-tab { min-height: var(--results-reference-control) !important; }
 .filter-card-head .card-collapse-toggle { min-height: 18px; }
 .card-collapse-toggle:hover,
 .card-collapse-toggle:focus-visible { background: #eef2ff; border-color: #a8b3f5; }
