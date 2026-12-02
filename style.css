@@ -1787,6 +1787,7 @@ th[data-field="Comentario"] .header-actions {
   font-size: 18px;
   line-height: 1;
 }
+.filter-card-head .card-collapse-toggle { min-height: 18px; }
 .card-collapse-toggle:hover,
 .card-collapse-toggle:focus-visible { background: #eef2ff; border-color: #a8b3f5; }
 .filter-card.is-collapsed > :not(.filter-card-head) { display: none; }
@@ -6552,4 +6553,11 @@ body { font-size: var(--text-base); line-height: 1.45; }
 .filter-card .search-layer-btn,
 .filter-card .accent-btn,
 .card-collapse-toggle { min-height: var(--results-reference-control); }
-.card-collapse-toggle { height: var(--results-reference-control); }
+.card-collapse-toggle {
+  width: 18px;
+  min-width: 18px;
+  height: 18px;
+  min-height: 18px;
+  font-size: 14px;
+  line-height: 1;
+}
