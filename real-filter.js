@@ -213,6 +213,7 @@ function renderRealSearchLabels() {
     tab.textContent = `${index + 1} · ${realFieldName(group.field)} / ${realScopeName(group.scope)}`;
     tab.setAttribute("aria-expanded", String(selected && realExpanded));
     tab.setAttribute("aria-label", `${realLanguage().searches} ${index + 1}, ${realFieldName(group.field)}, ${realScopeName(group.scope)}, ${group.conditions.length}`);
+    tab.disabled = !realActiveId && realDraft.conditions.length > 0 && group.owner !== "draft";
     tab.onclick = () => {
       if (selected) { realExpanded = !realExpanded; realResetInput(); renderRealSearchLabels(); }
       else if (group.owner !== "draft") realLoadGroup(group);
