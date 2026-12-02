@@ -1804,6 +1804,42 @@ th[data-field="Comentario"] .header-actions {
 #filtersPanel .search-layer-btn,
 #filtersPanel .accent-btn,
 #filtersPanel .real-search-tab { min-height: var(--results-reference-control) !important; }
+
+/* Compact system: all interactive controls share one readable footprint. */
+:root { --compact-control: 24px; }
+button,
+select,
+input,
+.btn,
+.pill,
+.tab-btn,
+.session-tab,
+.session-tab-add,
+.filter-help-toggle,
+.search-layer-btn,
+.accent-btn,
+.real-search-tab,
+.real-search-condition,
+.chip-action,
+.view-btn,
+.orthography-layer-btn,
+.arrow-btn,
+.column-menu-btn,
+.export-btn,
+.card-collapse-toggle { min-height: var(--compact-control) !important; }
+.comentario-toggle,
+.mobile-row-toggle,
+.card-collapse-toggle { width: var(--compact-control); min-width: var(--compact-control); height: var(--compact-control); }
+.comentario-toggle { font-size: 0; }
+.card-collapse-toggle { font-size: 16px; }
+#filtersPanel .real-choice-group .pill,
+#filtersPanel .real-filter-editor select,
+#filtersPanel .real-filter-editor input,
+#filtersPanel #realAddCondition,
+#filtersPanel #realApply,
+#filtersPanel .search-layer-btn,
+#filtersPanel .accent-btn { min-height: var(--compact-control) !important; }
+.filter-card-head .card-collapse-toggle { width: var(--compact-control); min-width: var(--compact-control); }
 .filter-card-head .card-collapse-toggle { min-height: 18px; }
 .card-collapse-toggle:hover,
 .card-collapse-toggle:focus-visible { background: #eef2ff; border-color: #a8b3f5; }
