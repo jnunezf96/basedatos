@@ -55,9 +55,19 @@ jobs:
       - name: Assemble static site
         run: |
           mkdir -p _site/data
-          cp index.html style.css data.js filters.js script.js search-worker.js pair-worker.js study-core.js study-worker.js sw.js manifest.json icon.svg _site/
+          cp index.html style.css data.js filters.js real-filter.js study-sampler.js script.js search-worker.js pair-worker.js study-core.js study-worker.js sw.js manifest.json icon.svg _site/
           cp data/bootstrap.js data/data.jsonl.gz _site/data/
           cp -R data/lazy _site/data/lazy
+
+      - name: Check published script references
+        run: |
+          for src in $(grep -o 'src="[^"]*"' index.html | sed -E 's/^src="//; s/"$//'); do
+            case "$src" in
+              http://*|https://*|//*) continue ;;
+            esac
+            asset="${src%%\?*}"
+            test -f "_site/$asset" || { echo "Missing Pages asset: $asset"; exit 1; }
+          done
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
