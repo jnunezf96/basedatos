@@ -256,7 +256,16 @@ function renderRealSearchLabels() {
         remove.onclick = () => {
           realDraft.conditions.splice(conditionIndex, 1);
           realResetInput();
-          if (realActiveId) realApplyDraft();
+          if (realActiveId && realDraft.conditions.length) realApplyDraft();
+          else if (realActiveId) {
+            const owner = realActiveId;
+            activeFilters = activeFilters.filter(filter => filter.owner !== owner);
+            groupOrder = groupOrder.filter(item => item.id !== owner);
+            realActiveId = null;
+            realDraft = { field: "Editado", scope: "word", innerLogic: "AND", conditions: [] };
+            applyFilters();
+            renderRealSearchLabels();
+          }
           else { realSyncEditor(); renderRealSearchLabels(); }
         };
         chip.append(edit, remove);
