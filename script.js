@@ -3049,11 +3049,11 @@ function applyTranslations() {
 }
 
 function setupCardCollapseControls() {
-  document.querySelectorAll("[data-card-collapse]").forEach(button => {
-    button.addEventListener("click", () => {
-      const card = button.dataset.cardCollapse === "filter"
+  const setState = button => {
+      const type = button.dataset.cardCollapse;
+      const card = type === "filter"
         ? button.closest(".filter-card")
-        : button.closest(".results-controls");
+        : button.closest(".active-filters-bar");
       if (!card) return;
       const collapsed = card.classList.toggle("is-collapsed");
       const key = collapsed ? "card.maximize" : "card.minimize";
@@ -3061,7 +3061,13 @@ function setupCardCollapseControls() {
       button.setAttribute("aria-label", t(key));
       button.setAttribute("title", t(key));
       button.textContent = collapsed ? "+" : "−";
-    });
+  };
+  document.querySelectorAll("[data-card-collapse]").forEach(button => {
+    button.addEventListener("click", () => setState(button));
+  });
+  document.getElementById("activeFiltersBar")?.addEventListener("click", event => {
+    const button = event.target.closest(".chips-collapse-toggle");
+    if (button) setState(button);
   });
 }
 
@@ -3546,6 +3552,16 @@ function renderActiveFilterChips() {
   }
   bar.classList.remove("active-filters-bar--empty");
   bar.innerHTML = "";
+  const chipsCollapsed = bar.classList.contains("is-collapsed");
+  const collapseButton = document.createElement("button");
+  collapseButton.type = "button";
+  collapseButton.className = "card-collapse-toggle chips-collapse-toggle";
+  collapseButton.dataset.cardCollapse = "chips";
+  collapseButton.setAttribute("aria-expanded", String(!chipsCollapsed));
+  collapseButton.setAttribute("aria-label", t(chipsCollapsed ? "card.maximize" : "card.minimize"));
+  collapseButton.setAttribute("title", t(chipsCollapsed ? "card.maximize" : "card.minimize"));
+  collapseButton.textContent = chipsCollapsed ? "+" : "−";
+  bar.appendChild(collapseButton);
 
   // Partition by logic using groupOrder for ordering
   const andIds = groupOrder.filter(g => g.logic === "AND" && groups.has(g.id)).map(g => g.id);

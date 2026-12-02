@@ -1791,9 +1791,9 @@ th[data-field="Comentario"] .header-actions {
 .card-collapse-toggle:focus-visible { background: #eef2ff; border-color: #a8b3f5; }
 .filter-card.is-collapsed > :not(.filter-card-head) { display: none; }
 .filter-card.is-collapsed { gap: 0; }
-.results-controls.is-collapsed { grid-template-columns: 1fr 34px; }
-.results-controls.is-collapsed > :not(.card-collapse-toggle) { display: none; }
-.results-controls.is-collapsed > .card-collapse-toggle { grid-column: 2; }
+.active-filters-bar.is-collapsed { max-height: 42px; overflow: hidden; align-items: center; }
+.active-filters-bar.is-collapsed > :not(.chips-collapse-toggle) { display: none; }
+.chips-collapse-toggle { margin-left: auto; flex: 0 0 auto; }
 
 .card-arrows {
   display: flex;
@@ -5997,7 +5997,7 @@ tr.lemma-group-row .lemma-group-summary-cell {
   --toolbar-control-height: 28px;
   --toolbar-group-height: 32px;
   display: grid;
-  grid-template-columns: 180px 116px minmax(0, 1fr) 88px 34px;
+  grid-template-columns: 180px 116px minmax(0, 1fr) 88px;
   align-items: center;
   gap: 8px;
   height: auto;
@@ -6086,7 +6086,6 @@ tr.lemma-group-row .lemma-group-summary-cell {
   .results-controls .result-info { grid-column: 1; grid-row: 1; }
   .results-dimension-picker { grid-column: 2; grid-row: 1; }
   .results-controls > .export-group { grid-column: 3; grid-row: 1; }
-  .results-controls > .card-collapse-toggle { grid-column: 4; grid-row: 1; }
   .results-active-slot { grid-column: 1 / -1; grid-row: 2; }
   .results-dimension-panel { min-height: 40px; }
   .table-toolbar .results-controls #exportMenuBtn {
