@@ -6520,3 +6520,36 @@ body { font-size: var(--text-base); line-height: 1.45; }
   td[data-field="Fuente"] { font-size: 10px; }
   .table-scroll { border-radius: 0 0 8px 8px; }
 }
+
+/* Final reference pass: the results card defines the sitewide visual scale. */
+:root {
+  --results-reference-gap: 8px;
+  --results-reference-control: 32px;
+  --results-reference-radius: 10px;
+  --results-reference-text: 12px;
+}
+.filter-card,
+.active-filters-bar,
+.sources-card,
+.study-card,
+.compare-source-card { border-radius: var(--results-reference-radius); }
+.filter-card { gap: var(--results-reference-gap); padding: 8px; }
+.filter-card-head { min-height: 32px; padding: 4px 8px; }
+.filter-card-head h2,
+.active-filters-bar,
+.active-filters-empty,
+.filter-card .real-choice,
+.filter-card .real-filter-build,
+.filter-card .real-filter-build input,
+.filter-card .real-filter-build select,
+.filter-card .real-filter-build button { font-size: var(--results-reference-text); }
+.active-filters-bar { gap: var(--results-reference-gap); padding: 4px 8px; border-radius: var(--results-reference-radius); }
+.table-toolbar .results-controls { min-height: 42px; padding: 4px; border-radius: var(--results-reference-radius); }
+.filter-card .real-filter-build input,
+.filter-card .real-filter-build select,
+.filter-card .real-filter-build button,
+.filter-card .real-choice-group .pill,
+.filter-card .search-layer-btn,
+.filter-card .accent-btn,
+.card-collapse-toggle { min-height: var(--results-reference-control); }
+.card-collapse-toggle { height: var(--results-reference-control); }
