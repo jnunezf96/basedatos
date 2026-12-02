@@ -6366,6 +6366,12 @@ body.study-fullscreen-active .study-stage--fullscreen {
 /* GDN-density desktop treatment: compact, centered, and information-heavy
    while leaving the mobile composition and touch targets unchanged. */
 @media (min-width: 701px) and (min-height: 521px) {
+  .comentario-card {
+    flex: 0 0 min(36dvh, 360px);
+    height: min(36dvh, 360px);
+    max-height: none;
+  }
+
   .app-shell {
     width: min(1100px, calc(100% - 32px));
     --shell-side-gutter: 16px;
