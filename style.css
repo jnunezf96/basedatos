@@ -1967,6 +1967,22 @@ input[type="number"]:not(.sr-only):focus-visible {
   height: var(--control-h-sm) !important;
 }
 
+/* Do not trap vertical page content inside the results viewport. */
+.data-panel { height: auto !important; min-height: calc(100dvh - 16px) !important; overflow: visible !important; }
+.table-scroll { flex: 0 1 auto !important; max-height: none !important; overflow: visible !important; }
+
+/* Allow the website itself to scroll when panels or expanded content grow. */
+.data-panel {
+  height: auto !important;
+  min-height: calc(100dvh - 16px) !important;
+  overflow: visible !important;
+}
+.table-scroll {
+  flex: 0 1 auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
 /* Use the native text glyph for plus/minus controls. */
 .session-tab-add,
 .comentario-toggle,
@@ -2003,6 +2019,20 @@ input[type="number"]:not(.sr-only):focus-visible {
   justify-items: center !important;
   text-indent: 0 !important;
   transform: none !important;
+}
+
+/* Let the document scroll when upper cards or expanded content grow. The
+   results rows keep their own bounded viewport, so table navigation remains
+   usable without clipping the page itself. */
+.data-panel {
+  height: auto;
+  min-height: calc(100dvh - 16px);
+  overflow: visible;
+}
+
+.table-scroll {
+  flex: 0 1 auto;
+  max-height: calc(100dvh - 220px);
 }
 
 /* Use the native text glyph for plus/minus controls. The previous CSS bars
