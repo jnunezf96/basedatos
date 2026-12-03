@@ -1951,6 +1951,38 @@ input[type="number"]:not(.sr-only):focus-visible {
   height: var(--control-h-sm) !important;
 }
 
+/* Close the remaining visible-state outliers found by the rendered audit. */
+.search-layer-btn,
+.accent-btn,
+.logic-btn,
+#resultsDimensionSelect,
+#pageSizeSelect,
+#pageFirst,
+#pagePrev,
+#pageNext,
+#pageLast,
+#exportMenuBtn {
+  font-size: var(--control-font) !important;
+  min-height: var(--control-h-sm) !important;
+  height: var(--control-h-sm) !important;
+}
+
+/* Close the remaining visible-state outliers found by the rendered audit. */
+.search-layer-btn,
+.accent-btn,
+.logic-btn,
+#resultsDimensionSelect,
+#pageSizeSelect,
+#pageFirst,
+#pagePrev,
+#pageNext,
+#pageLast,
+#exportMenuBtn {
+  font-size: var(--control-font) !important;
+  min-height: var(--control-h-sm) !important;
+  height: var(--control-h-sm) !important;
+}
+
 /* Final compact metrics: keep legacy responsive rules from re-expanding
    secondary controls after the shared normalization above. */
 #realValue,
@@ -6856,6 +6888,22 @@ body { font-size: var(--text-base); line-height: 1.45; }
 #filtersPanel .real-search-condition,
 #filtersPanel .real-search-condition button,
 #filtersPanel .real-search-actions button {
+  min-height: var(--control-h-sm) !important;
+  height: var(--control-h-sm) !important;
+}
+
+/* Close the remaining visible-state outliers found by the rendered audit. */
+.search-layer-btn,
+.accent-btn,
+.logic-btn,
+#resultsDimensionSelect,
+#pageSizeSelect,
+#pageFirst,
+#pagePrev,
+#pageNext,
+#pageLast,
+#exportMenuBtn {
+  font-size: var(--control-font) !important;
   min-height: var(--control-h-sm) !important;
   height: var(--control-h-sm) !important;
 }
