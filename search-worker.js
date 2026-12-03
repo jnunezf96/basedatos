@@ -1008,7 +1008,7 @@ async function runQuery(payload) {
   }
 
   const offset = Math.max(0, Number(payload.offset) || 0);
-  const pageSize = Math.max(1, Number(payload.pageSize) || 100);
+  const pageSize = Math.max(1, Number(payload.pageSize) || 25);
   const rankingContext = buildRankingContext(matches);
   const rankingComparator = getRankingComparator(rankingContext, {
     randomizeBrowse: !!payload.randomizeBrowse

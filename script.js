@@ -1126,7 +1126,7 @@ const I18N = {
   }
 };
 
-let maxDisplayRows = 100;
+let maxDisplayRows = 25;
 const FILTER_OWNERS = ["f1"];
 let groupCounter = 0;
 let editingGroupId = null;
@@ -10354,7 +10354,7 @@ function setupPageSizeControls() {
   selects.forEach(sel => {
     sel.value = String(maxDisplayRows);
     sel.addEventListener("change", () => {
-      maxDisplayRows = parseInt(sel.value, 10) || 100;
+      maxDisplayRows = parseInt(sel.value, 10) || 25;
       // Sync both selects
       selects.forEach(s => { s.value = String(maxDisplayRows); });
       displayOffset = 0;
