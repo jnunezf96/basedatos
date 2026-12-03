@@ -1971,6 +1971,10 @@ input[type="number"]:not(.sr-only):focus-visible {
 .data-panel { height: auto !important; min-height: calc(100dvh - 16px) !important; overflow: visible !important; }
 .table-scroll { flex: 0 1 auto !important; max-height: none !important; overflow: visible !important; }
 
+/* Keep the website's vertical scroll affordance visible even when the
+   current result page happens to fit inside the viewport. */
+html { overflow-y: scroll; }
+
 /* Allow the website itself to scroll when panels or expanded content grow. */
 .data-panel {
   height: auto !important;
