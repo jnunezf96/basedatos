@@ -1967,6 +1967,46 @@ input[type="number"]:not(.sr-only):focus-visible {
   height: var(--control-h-sm) !important;
 }
 
+/* Use the native text glyph for plus/minus controls. */
+.session-tab-add,
+.comentario-toggle,
+.comentario-toggle-all {
+  font-family: inherit;
+  font-size: var(--control-font) !important;
+  font-weight: 600;
+  line-height: 1 !important;
+}
+.session-tab-add::before,
+.session-tab-add::after,
+.comentario-toggle::before,
+.comentario-toggle::after,
+.comentario-toggle-all::before,
+.comentario-toggle-all::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* Use the native text glyph for plus/minus controls. The previous CSS bars
+   varied by context and made the symbol look optically off-center. */
+.session-tab-add,
+.comentario-toggle,
+.comentario-toggle-all {
+  font-family: inherit;
+  font-size: var(--control-font) !important;
+  font-weight: 600;
+  line-height: 1 !important;
+}
+
+.session-tab-add::before,
+.session-tab-add::after,
+.comentario-toggle::before,
+.comentario-toggle::after,
+.comentario-toggle-all::before,
+.comentario-toggle-all::after {
+  content: none !important;
+  display: none !important;
+}
+
 /* Close the remaining visible-state outliers found by the rendered audit. */
 .search-layer-btn,
 .accent-btn,
