@@ -1986,6 +1986,25 @@ input[type="number"]:not(.sr-only):focus-visible {
   display: none !important;
 }
 
+/* Center the search-removal glyph inside the same compact square as its
+   condition pill; avoid the old hand-tuned line-height/translate offsets. */
+.real-search-remove {
+  display: inline-grid !important;
+  place-items: center;
+  width: var(--control-h-sm) !important;
+  min-width: var(--control-h-sm) !important;
+  height: var(--control-h-sm) !important;
+  min-height: var(--control-h-sm) !important;
+  margin: 0 0 0 var(--space-1) !important;
+  padding: 0 !important;
+  font-size: var(--control-font) !important;
+  line-height: 1 !important;
+  align-items: center !important;
+  justify-items: center !important;
+  text-indent: 0 !important;
+  transform: none !important;
+}
+
 /* Use the native text glyph for plus/minus controls. The previous CSS bars
    varied by context and made the symbol look optically off-center. */
 .session-tab-add,
