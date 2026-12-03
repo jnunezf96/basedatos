@@ -146,7 +146,6 @@ body {
   flex-direction: column;
   min-width: 0;
   overscroll-behavior-x: contain;
-  --session-join-height: 9px;
 }
 
 .panel-tab-row {
@@ -208,7 +207,7 @@ body {
   align-self: flex-end;
   margin-bottom: -1px;
   position: relative;
-  z-index: 8;
+  z-index: 12;
 }
 
 .panel-tabs::-webkit-scrollbar,
@@ -272,22 +271,12 @@ body {
   color: #2c345b;
   margin-bottom: 0;
   padding-bottom: 10px;
-  z-index: 12;
+  z-index: 8;
   box-shadow: 0 -2px 5px rgba(32, 48, 120, 0.06);
 }
 
 .session-tab--active::after {
-  content: "";
-  position: absolute;
-  left: -1px;
-  right: -1px;
-  bottom: calc(-1 * var(--session-join-height));
-  height: calc(var(--session-join-height) + 1px);
-  background: #fff;
-  border-left: 1px solid #e5e9ff;
-  border-right: 1px solid #e5e9ff;
-  pointer-events: none;
-  z-index: 0;
+  content: none;
 }
 
 .session-tab-label {
@@ -330,8 +319,9 @@ body {
   font-size: 0;
   line-height: 0;
   color: #5d6797;
-  background: #eef2ff;
-  box-shadow: -10px 0 14px -12px rgba(26, 36, 104, 0.45);
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
   min-width: 32px;
   justify-content: center;
   margin-bottom: 2px;
@@ -381,12 +371,11 @@ body {
   flex: 0 0 auto;
   align-self: stretch;
   width: 100%;
+  min-width: 0;
   max-width: none;
-  height: calc(100vh - 16px);
-  height: calc(100dvh - 16px);
-  min-height: min(560px, calc(100dvh - 16px));
-  overflow: hidden;
-  overscroll-behavior: contain;
+  height: auto;
+  min-height: 0;
+  overflow: visible;
 }
 
 .scroll-anchor {
@@ -638,22 +627,23 @@ div.table-toolbar {
 }
 
 .table-scroll {
-  /* The table viewport yields space to Comentario; table rows keep their
-     intrinsic height instead of being compressed to fit the panel. */
-  flex: 1 1 0%;
+  /* Desktop results remain in page flow; mobile assigns a bounded viewport. */
+  flex: 0 0 auto;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
   min-height: 0;
-  overflow: auto;
-  overscroll-behavior: contain;
+  overflow-x: clip;
+  overflow-y: visible;
   border: 1px solid #dde2ff;
   border-top: none;
   border-radius: 0 0 12px 12px;
-  scrollbar-gutter: stable;
-  scrollbar-width: thin;
-  scrollbar-color: #c7cffa transparent;
 }
 .table-header-scroll {
   flex: 0 0 auto;
   width: 100%;
+  min-width: 0;
+  max-width: 100%;
   position: relative;
   overflow: hidden;
   border: 1px solid #dde2ff;
@@ -675,25 +665,6 @@ div.table-toolbar {
 #dataTableHeader th.sort-ported .sort-btn {
   display: none;
 }
-.table-scroll::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
-  background: transparent;
-}
-.table-scroll::-webkit-scrollbar-track {
-  background: transparent;
-}
-.table-scroll::-webkit-scrollbar-thumb {
-  background: #c7cffa;
-  background-clip: padding-box;
-  border: 2px solid transparent;
-  border-radius: 10px;
-}
-.table-scroll::-webkit-scrollbar-thumb:hover {
-  background: #a8b3f5;
-  background-clip: padding-box;
-}
-
 table {
   width: 100%;
   border-collapse: collapse;
@@ -702,7 +673,9 @@ table {
 
 #dataTable,
 #dataTableHeader {
-  min-width: 780px;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
   table-layout: fixed;
   border-collapse: separate;
   border-spacing: 0;
@@ -786,10 +759,13 @@ td[data-field="Comentario"] small {
 th[data-field="Original"],
 td[data-field="Original"],
 th[data-field="Editado"],
-td[data-field="Editado"],
+td[data-field="Editado"] {
+  width: 108px;
+}
+
 th[data-field="Fuente"],
 td[data-field="Fuente"] {
-  width: 108px;
+  width: 96px;
 }
 
 td[data-field="Fuente"] {
@@ -1762,28 +1738,6 @@ input[type="number"]:not(.sr-only):focus-visible {
   --toggle-mark-thickness: 1.25px;
 }
 
-.comentario-toggle::before,
-.comentario-toggle::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: var(--toggle-mark-size, 7px);
-  height: var(--toggle-mark-thickness, 1.25px);
-  border-radius: 999px;
-  background: currentColor;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-}
-
-.comentario-toggle::after {
-  transform: translate(-50%, -50%) rotate(90deg);
-}
-
-.comentario-toggle[aria-expanded="true"]::after {
-  opacity: 0;
-}
-
 .comentario-toggle:hover {
   background: #eef2ff;
   border-color: #a8b3f5;
@@ -1880,19 +1834,6 @@ input[type="number"]:not(.sr-only):focus-visible {
   z-index: 1;
 }
 
-.tab-panel.active > .filter-card::before,
-.tab-panel.active > .sources-card:not(.reverse-card)::before {
-  content: "";
-  position: absolute;
-  top: calc(-1 * var(--session-join-height));
-  left: var(--session-notch-left, 0);
-  width: var(--session-notch-width, min(180px, 54vw));
-  height: calc(var(--session-join-height) + 1px);
-  background: #fff;
-  pointer-events: none;
-  z-index: 2;
-}
-
 .filter-card-head {
   display: flex;
   align-items: center;
@@ -1967,32 +1908,25 @@ input[type="number"]:not(.sr-only):focus-visible {
   height: var(--control-h-sm) !important;
 }
 
-/* Do not trap vertical page content inside the results viewport. */
-.data-panel { height: auto !important; min-height: calc(100dvh - 16px) !important; overflow: visible !important; }
-.table-scroll { flex: 0 1 auto !important; max-height: none !important; overflow: visible !important; }
-
-/* Keep the website's vertical scroll affordance visible even when the
-   current result page happens to fit inside the viewport. */
-html { overflow-y: scroll; }
-
-/* The shell must not clip the now document-level results flow. */
-.app-shell { overflow: visible !important; }
-
-/* Use one real page scroll root instead of a fixed html track plus a body
-   scroller. */
-html { overflow-y: auto; }
-body { height: auto; overflow-y: auto; }
-
-/* Allow the website itself to scroll when panels or expanded content grow. */
-.data-panel {
-  height: auto !important;
-  min-height: calc(100dvh - 16px) !important;
-  overflow: visible !important;
-}
-.table-scroll {
-  flex: 0 1 auto !important;
-  max-height: none !important;
-  overflow: visible !important;
+/* On desktop, the results table stays in document flow. The page owns
+   vertical scrolling, including when the pointer is over the results card. */
+@media (min-width: 641px) and (min-height: 521px) {
+  html { overflow-y: auto; }
+  body { height: auto; overflow: visible; }
+  .app-shell { height: auto !important; min-height: 100dvh !important; overflow: visible !important; }
+  .panel-shell { flex: 0 0 auto !important; height: auto !important; min-height: 0; overflow: visible !important; }
+  .data-panel {
+    flex: 0 0 auto !important;
+    width: 100%;
+    overflow-x: clip;
+    overflow-y: visible;
+  }
+  .table-scroll {
+    flex: 0 0 auto !important;
+    width: 100%;
+    min-width: 0;
+  }
+  .comentario-card { flex: 0 0 auto; height: auto; max-height: none; overflow: visible; }
 }
 
 /* Use the native text glyph for plus/minus controls. */
@@ -2004,8 +1938,6 @@ body { height: auto; overflow-y: auto; }
   font-weight: 600;
   line-height: 1 !important;
 }
-.session-tab-add::before,
-.session-tab-add::after,
 .comentario-toggle::before,
 .comentario-toggle::after,
 .comentario-toggle-all::before,
@@ -2031,41 +1963,6 @@ body { height: auto; overflow-y: auto; }
   justify-items: center !important;
   text-indent: 0 !important;
   transform: none !important;
-}
-
-/* Let the document scroll when upper cards or expanded content grow. The
-   results rows keep their own bounded viewport, so table navigation remains
-   usable without clipping the page itself. */
-.data-panel {
-  height: auto;
-  min-height: calc(100dvh - 16px);
-  overflow: visible;
-}
-
-.table-scroll {
-  flex: 0 1 auto;
-  max-height: calc(100dvh - 220px);
-}
-
-/* Use the native text glyph for plus/minus controls. The previous CSS bars
-   varied by context and made the symbol look optically off-center. */
-.session-tab-add,
-.comentario-toggle,
-.comentario-toggle-all {
-  font-family: inherit;
-  font-size: var(--control-font) !important;
-  font-weight: 600;
-  line-height: 1 !important;
-}
-
-.session-tab-add::before,
-.session-tab-add::after,
-.comentario-toggle::before,
-.comentario-toggle::after,
-.comentario-toggle-all::before,
-.comentario-toggle-all::after {
-  content: none !important;
-  display: none !important;
 }
 
 /* Close the remaining visible-state outliers found by the rendered audit. */
@@ -2127,7 +2024,6 @@ body { height: auto; overflow-y: auto; }
 #filtersPanel .real-choice-group .pill,
 #filtersPanel .real-filter-editor select,
 #filtersPanel .real-filter-editor input,
-#filtersPanel #realAddCondition,
 #filtersPanel #realApply,
 #filtersPanel .search-layer-btn,
 #filtersPanel .accent-btn,
@@ -2136,7 +2032,6 @@ body { height: auto; overflow-y: auto; }
 #filtersPanel .real-choice-group .pill,
 #filtersPanel .real-filter-editor select,
 #filtersPanel .real-filter-editor input,
-#filtersPanel #realAddCondition,
 #filtersPanel #realApply,
 #filtersPanel .search-layer-btn,
 #filtersPanel .accent-btn,
@@ -2172,7 +2067,6 @@ input,
 #filtersPanel .real-choice-group .pill,
 #filtersPanel .real-filter-editor select,
 #filtersPanel .real-filter-editor input,
-#filtersPanel #realAddCondition,
 #filtersPanel #realApply,
 #filtersPanel .search-layer-btn,
 #filtersPanel .accent-btn { min-height: var(--compact-control) !important; }
@@ -2214,10 +2108,6 @@ input,
   --toggle-mark-thickness: 1.5px;
 }
 
-.session-tab-add::before,
-.session-tab-add::after,
-.comentario-toggle-all::before,
-.comentario-toggle-all::after,
 .table-toggle-all::before,
 .table-toggle-all::after,
 .lemma-toggle-all::before,
@@ -2234,14 +2124,11 @@ input,
   pointer-events: none;
 }
 
-.session-tab-add::after,
-.comentario-toggle-all::after,
 .table-toggle-all::after,
 .lemma-toggle-all::after {
   transform: translate(-50%, -50%) rotate(90deg);
 }
 
-.comentario-toggle-all[aria-pressed="true"]::after,
 .table-toggle-all[aria-pressed="true"]::after,
 .lemma-toggle-all[aria-pressed="true"]::after {
   opacity: 0;
@@ -4416,36 +4303,6 @@ tr.lemma-group-row .lemma-group-summary-cell {
   box-shadow: inset 0 1px 2px rgba(63, 95, 214, 0.12);
 }
 
-/* Let the desktop results flow determine page height.  When a Comentario is
-   open, the table must finish before the separate card begins; a fixed shell
-   otherwise shrinks .table-scroll and makes the card appear mid-table. */
-@media (min-width: 641px) and (min-height: 521px) {
-  .app-shell {
-    height: auto !important;
-    min-height: 100dvh !important;
-    overflow: visible !important;
-  }
-
-  .data-panel {
-    flex: 0 0 auto !important;
-    height: auto !important;
-    min-height: 0 !important;
-    overflow: visible !important;
-  }
-
-  .table-scroll {
-    flex: 0 0 auto !important;
-    height: auto !important;
-    max-height: none !important;
-    overflow: visible !important;
-  }
-
-  body {
-    height: auto !important;
-    overflow: visible !important;
-  }
-}
-
 @media (max-width: 640px), (orientation: landscape) and (max-width: 980px) and (max-height: 520px) {
   :root {
     --mobile-shell-pad-top: 12px;
@@ -4575,7 +4432,6 @@ tr.lemma-group-row .lemma-group-summary-cell {
     overflow-y: auto;
     overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
-    --session-join-height: 6px;
   }
 
   .panel-tab-row {
@@ -4994,6 +4850,41 @@ tr.lemma-group-row .lemma-group-summary-cell {
     width: 100%;
     max-width: 100%;
     align-self: stretch;
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+
+  .table-scroll {
+    flex: 1 1 0%;
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+    scrollbar-width: thin;
+    scrollbar-color: #c7cffa transparent;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .table-scroll::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+    background: transparent;
+  }
+
+  .table-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .table-scroll::-webkit-scrollbar-thumb {
+    background: #c7cffa;
+    background-clip: padding-box;
+    border: 2px solid transparent;
+    border-radius: 10px;
+  }
+
+  .table-scroll::-webkit-scrollbar-thumb:hover {
+    background: #a8b3f5;
+    background-clip: padding-box;
   }
 
   /* Bigger session tabs with breathing room between label and × so
@@ -6574,7 +6465,6 @@ tr.lemma-group-row .lemma-group-summary-cell {
 }
 .session-bar { padding-top: 5px; }
 /* The panel already draws the folder join; this duplicate caused vertical overflow. */
-.session-tab--active::after { display: none; }
 #resultsPanelsort .sort-group { display: flex; flex-wrap: wrap; gap: 6px; }
 #sortFieldSelect { max-width: 150px; }
 #sortScopeSelect { width: 175px; max-width: calc(100vw - 48px); }
@@ -6624,49 +6514,6 @@ body.study-fullscreen-active .study-stage--fullscreen {
   }
 }
 
-/* GDN-like desktop composition: the page fits the viewport while each
-   content region keeps its own scrollbar. Phone screens retain their
-   separate viewport layout above. */
-@media (min-width: 641px) and (min-height: 521px) {
-  .app-shell {
-    width: calc(100% - 32px);
-    --shell-side-gutter: 16px;
-    height: 100dvh;
-    min-height: 0;
-    overflow: hidden;
-  }
-
-  .panel-shell {
-    flex: 0 1 auto;
-    height: min(390px, 34dvh);
-    min-height: 0;
-    overflow-x: hidden;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    scrollbar-width: thin;
-    scrollbar-color: #c7cffa transparent;
-  }
-
-  .panel-shell:has(#filtersPanel.active) {
-    flex: 0 0 auto;
-    height: auto;
-    overflow: visible;
-  }
-
-  .panel-shell .filter-actions {
-    position: sticky;
-    bottom: 0;
-    z-index: 3;
-    background: #fff;
-  }
-
-  .data-panel {
-    flex: 1 1 auto;
-    height: auto;
-    min-height: 0;
-  }
-}
-
 /* The phone header describes the combined record, regardless of column order. */
 .mobile-record-heading { display: none; }
 .mobile-th-anchor .header-bar > span:first-child { display: none; }
@@ -6703,19 +6550,17 @@ body.study-fullscreen-active .study-stage--fullscreen {
 .real-filter-editor #realMode,.real-filter-editor #realNegate,.real-filter-editor #realInner,.real-filter-editor #realOuter { border-radius: 999px; background-color: #fff; padding-inline: 13px 25px; }
 .real-filter-build { flex-wrap: nowrap; padding: 5px 7px; border: 1px solid #e6ebfa; border-radius: 10px; background: #f7f9ff; }
 #realValue { min-width: 120px; flex: 1; }
-#realAddCondition,#realApply,.real-search-labels button { border: 1px solid #cbd7f5; border-radius: 999px; background: #fff; color: #3554a7; padding: 3px 10px; font: inherit; font-size: 12px; font-weight: 600; min-height: var(--toolbar-control-height); white-space: nowrap; cursor: pointer; transition: background .15s, border-color .15s, box-shadow .15s, transform .15s; }
-#realAddCondition { min-width: 116px; }
+#realApply,.real-search-labels button { border: 1px solid #cbd7f5; border-radius: 999px; background: #fff; color: #3554a7; padding: 3px 10px; font: inherit; font-size: 12px; font-weight: 600; min-height: var(--toolbar-control-height); white-space: nowrap; cursor: pointer; transition: background .15s, border-color .15s, box-shadow .15s, transform .15s; }
 #realApply { min-width: 108px; }
-#realAddCondition:hover,.real-search-labels button:hover { background: #edf2ff; border-color: #a9baf1; box-shadow: 0 2px 7px rgba(49, 82, 181, .1); }
-#realAddCondition:active,#realApply:active,.real-search-labels>button:active { transform: translateY(1px); }
+#realApply:active,.real-search-labels>button:active { transform: translateY(1px); }
 #realApply { background: #3f5ed5; border-color: #3f5ed5; color: #fff; font-weight: 700; padding-inline: 20px; box-shadow: 0 3px 8px rgba(48, 77, 190, .16); }
 #realApply:hover:not(:disabled) { background: #3151ca; border-color: #3151ca; box-shadow: 0 4px 11px rgba(48, 77, 190, .22); }
-#realAddCondition:focus-visible,#realApply:focus-visible,.real-search-labels button:focus-visible { outline: 3px solid rgba(76, 108, 222, .28); outline-offset: 2px; }
+#realApply:focus-visible,.real-search-labels button:focus-visible { outline: 3px solid rgba(76, 108, 222, .28); outline-offset: 2px; }
 #realApply:disabled,.real-search-labels>button:disabled { opacity: .5; cursor: not-allowed; }
 .filter-card.real-fuente .real-editor-main { display: none; }
 .filter-card.real-fuente .filter-actions { display: none; }
 .real-search-labels { display: flex; align-items: flex-start; gap: 8px; margin-top: 4px; padding: 4px 8px 5px; background: #f7f9ff; border: 1px solid #e5e9ff; border-radius: 10px; min-height: 0; box-shadow: none; }
-.real-search-labels>span { align-self: flex-start; margin-top: 10px; color: #7886a8; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; white-space: nowrap; }
+.real-search-labels>span { align-self: center; margin: 0; color: #5d668e; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .6px; white-space: nowrap; }
 #realSearchTabs { display: flex; align-items: flex-start; gap: 5px; min-width: 0; max-width: 68%; overflow-x: auto; }
 .real-search-actions { display: flex; flex: 0 0 auto; flex-direction: column; align-items: stretch; gap: 5px; margin-left: auto; }
 .real-search-group { flex: none; min-width: 0; }
@@ -6736,9 +6581,9 @@ body.study-fullscreen-active .study-stage--fullscreen {
 .real-search-remove { order: 3; display: inline-grid; place-items: center; width: 18px; height: 18px; margin: -2px -4px -2px 5px; border: 0; border-radius: 50%; background: transparent; color: #7180a3; padding: 0; font: inherit; font-size: 15px; font-weight: 700; line-height: 18px; text-align: center; cursor: pointer; transform: translateY(-.5px); }
 .real-search-remove:hover { background: #f2f5ff; color: #3151b6; }
 .real-search-join { font-size: 13px; font-weight: 700; color: #8190b4; }
-.real-outer-join { align-self: flex-start; padding: 9px 3px; }
+.real-outer-join { align-self: center; padding: 0 3px; line-height: 1.2; }
 .real-logic-control { display: inline-flex; align-items: center; flex: none; gap: 2px; padding: 3px; border-radius: 999px; background: #eaeefc; white-space: nowrap; }
-.real-logic-outer { align-self: flex-start; margin-top: 2px; }
+.real-logic-outer { align-self: center; margin-top: 0; }
 .real-logic-control button { min-width: 26px; min-height: 26px; padding: 4px 7px; border: 0; border-radius: 999px; background: transparent; color: #64749f; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
 .real-logic-control button:hover { color: #3151b6; background: #f6f8ff; }
 .real-logic-control button.active { color: #244394; background: #fff; box-shadow: 0 1px 4px rgba(34, 59, 139, .13); }
@@ -6781,7 +6626,6 @@ body.study-fullscreen-active .study-stage--fullscreen {
   #filtersPanel .real-choice-group .pill,
   #filtersPanel .real-filter-editor select,
   #filtersPanel .real-filter-editor input,
-  #filtersPanel #realAddCondition,
   #filtersPanel #realApply,
   #filtersPanel .real-search-labels > button,
   #filtersPanel .real-search-tab,
@@ -6792,7 +6636,6 @@ body.study-fullscreen-active .study-stage--fullscreen {
   #filtersPanel .real-choice-group .pill,
   #filtersPanel .real-filter-editor select,
   #filtersPanel .real-filter-editor input,
-  #filtersPanel #realAddCondition,
   #filtersPanel #realApply,
   #filtersPanel .real-search-labels > button,
   #filtersPanel .real-search-tab { min-height: 40px; }
@@ -6809,7 +6652,6 @@ body.study-fullscreen-active .study-stage--fullscreen {
   .real-filter-build { flex-wrap: wrap; }
   #realValue { flex-basis: 100%; }
   .real-search-labels { flex-wrap: wrap; padding-inline: 9px; }
-  .real-search-labels>span { display: none; }
   #realSearchTabs { flex-basis: 100%; max-width: 100%; }
   .real-search-conditions { flex-wrap: wrap; white-space: normal; }
   #realRemoveSearch { margin-left: auto; }
@@ -6864,24 +6706,18 @@ body { font-size: var(--text-base); line-height: 1.45; }
 /* Only Filtros owns the shared results sheet. */
 .app-shell.work-panel-active .data-panel,
 .app-shell.work-panel-active .scroll-nav { display: none !important; }
-.app-shell.work-panel-active .panel-shell {
-  flex: 1 1 auto;
-  height: auto;
-  overflow-y: auto;
-}
 @media (max-width: 640px), (orientation: landscape) and (max-width: 980px) and (max-height: 520px) {
+  .app-shell.work-panel-active .panel-shell {
+    flex: 1 1 auto;
+    height: auto;
+    overflow-y: auto;
+  }
   .app-shell.work-panel-active { --mobile-nav-space: 0px; }
 }
 
 /* GDN-density desktop treatment: compact, centered, and information-heavy
    while leaving the mobile composition and touch targets unchanged. */
 @media (min-width: 701px) and (min-height: 521px) {
-  .comentario-card {
-    flex: 0 0 min(36dvh, 360px);
-    height: min(36dvh, 360px);
-    max-height: none;
-  }
-
   .app-shell {
     width: min(1100px, calc(100% - 32px));
     --shell-side-gutter: 16px;
@@ -6912,7 +6748,6 @@ body { font-size: var(--text-base); line-height: 1.45; }
   #filtersPanel .real-choice-group .pill,
   #filtersPanel .real-filter-editor select,
   #filtersPanel .real-filter-editor input,
-  #filtersPanel #realAddCondition,
   #filtersPanel #realApply,
   #filtersPanel .real-search-labels > button,
   #filtersPanel .real-search-tab { min-height: 24px; font-size: 11px; }
@@ -7009,6 +6844,45 @@ body { font-size: var(--text-base); line-height: 1.45; }
   line-height: var(--control-line) !important;
 }
 .real-search-conditions { padding-top: var(--space-1) !important; }
+.real-search-labels {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) max-content;
+  grid-template-rows: auto auto;
+  align-items: center;
+  column-gap: 8px;
+  row-gap: 0;
+}
+.real-search-labels > span:first-of-type { grid-column: 1; grid-row: 1; align-self: center; margin: 0; }
+#realConditionsHeading { grid-column: 1; grid-row: 2; align-self: center; margin: 0; }
+#realConditionsHeading[hidden] { display: none !important; }
+#realSearchTabs {
+  grid-column: 2;
+  grid-row: 1;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+#realSearchTabs::-webkit-scrollbar { display: none; width: 0; height: 0; }
+#realSearchConditions {
+  grid-column: 2;
+  grid-row: 2;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  box-sizing: border-box;
+  width: calc(100% - var(--real-condition-indent, 0px));
+  max-width: calc(100% - var(--real-condition-indent, 0px));
+  margin-inline-start: var(--real-condition-indent, 0px);
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+#realSearchConditions::-webkit-scrollbar { display: none; width: 0; height: 0; }
+#realSearchConditions[hidden] { display: none !important; }
+.real-search-conditions { padding: 0 !important; }
 .real-search-condition button,
 .real-search-condition button:last-child,
 .real-search-actions button {
@@ -7018,7 +6892,34 @@ body { font-size: var(--text-base); line-height: 1.45; }
   font-size: var(--control-font) !important;
   line-height: var(--control-line) !important;
 }
-.real-search-actions { gap: var(--space-1); }
+.real-search-actions {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+  display: grid;
+  grid-template-rows: auto auto;
+  align-content: start;
+  justify-items: stretch;
+  gap: 0;
+  margin-left: 0;
+}
+#realNewCondition { grid-column: 1; grid-row: 2; }
+.real-search-actions button[hidden] { display: none !important; }
+
+/* Keep the inner and outer Y/O segmented controls at the same compact size. */
+.real-logic-control {
+  gap: 2px;
+  padding: 2px;
+}
+#filtersPanel .real-logic-control button {
+  box-sizing: border-box;
+  width: 28px;
+  min-width: 28px !important;
+  height: 20px !important;
+  min-height: 20px !important;
+  padding: 0 !important;
+  font-size: var(--control-font) !important;
+  line-height: 1 !important;
+}
 
 #filtersPanel .real-search-tab,
 #filtersPanel .real-search-condition,

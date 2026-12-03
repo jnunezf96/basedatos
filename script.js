@@ -18,7 +18,6 @@ const TABLE_FIELDS = [
 const DEFAULT_COLUMN_ORDER = TABLE_FIELDS.map(field => field.key);
 const COLUMN_CONTROL_ORDER = DEFAULT_COLUMN_ORDER.slice();
 const DEFAULT_COLUMN_WIDTHS = new Map(TABLE_FIELDS.map(field => [field.key, field.defaultWidth]));
-const TABLE_MIN_WIDTH = 908;
 const LEMMA_GROUP_TRANSLATION_LIMIT = 8;
 const SEARCH_LAYER_KEY = "nahuatl-search-layer-v1";
 const SEARCH_LAYER_MODES = new Set(["normalized", "source", "both"]);
@@ -429,7 +428,7 @@ const I18N = {
     "sort.direction": "Dirección",
     "about.title": "Acerca de esta base y sus fuentes",
     "about.purpose": "Consulta entradas de náhuatl por escritura, traducción o fuente y compara los resultados.",
-    "about.start": "Para empezar, elige una columna, escribe una condición y pulsa Añadir. Selecciona las fuentes que quieres consultar y usa Compartir para guardar el enlace de la búsqueda.",
+    "about.start": "Para empezar, elige una columna, escribe una condición y pulsa Buscar. Selecciona las fuentes que quieres consultar y usa Compartir para guardar el enlace de la búsqueda.",
     "about.original": "Escritura original registrada en la entrada.",
     "about.edition": "Texto estandarizado de la entrada, presentado junto a la escritura original.",
     "about.source": "Identifica la fuente de cada entrada. La lista de fuentes permite decidir cuáles incluir en la búsqueda.",
@@ -972,7 +971,7 @@ const I18N = {
     "sort.direction": "Direction",
     "about.title": "About this database and its sources",
     "about.purpose": "Look up Nahuatl entries by spelling, translation, or source and compare the results.",
-    "about.start": "To begin, choose a column, enter a condition, and press Add. Select the sources you want to consult, then use Share to save the search link.",
+    "about.start": "To begin, choose a column, enter a condition, and press Search. Select the sources you want to consult, then use Share to save the search link.",
     "about.original": "Original spelling recorded in the entry.",
     "about.edition": "Standardized text of the entry, presented alongside the original spelling.",
     "about.source": "Identifies the source of each entry. Use the source list to choose which sources to include in your search.",
@@ -2910,7 +2909,6 @@ function syncMobileViewportMetrics() {
     root.style.setProperty("--mobile-nav-height", `${Math.max(0, navHeight)}px`);
     root.dataset.mobileKeyboard = keyboardOpen ? "open" : "closed";
     root.dataset.mobileVisual = viewportWidth < 360 || stableViewportHeight < 520 ? "constrained" : "normal";
-    syncSessionFolderNotch();
   });
 }
 
@@ -3908,21 +3906,6 @@ function renderSessionBar() {
   addBtn.title = t("session.new");
   addBtn.setAttribute("aria-label", t("session.new"));
   bar.appendChild(addBtn);
-  requestAnimationFrame(syncSessionFolderNotch);
-}
-
-function syncSessionFolderNotch() {
-  const shell = document.querySelector(".panel-shell");
-  const activeTab = document.querySelector(".session-tab--active");
-  const activePanelBody = document.querySelector(".tab-panel.active > .filter-card, .tab-panel.active > .sources-card");
-  if (!shell || !activeTab || !activePanelBody) return;
-  const tabRect = activeTab.getBoundingClientRect();
-  const bodyRect = activePanelBody.getBoundingClientRect();
-  const left = Math.max(0, tabRect.left - bodyRect.left);
-  const maxWidth = Math.max(0, bodyRect.width - left);
-  const width = Math.max(40, Math.min(tabRect.width, maxWidth));
-  shell.style.setProperty("--session-notch-left", `${left}px`);
-  shell.style.setProperty("--session-notch-width", `${width}px`);
 }
 
 function setupSessionBar() {
@@ -3965,7 +3948,6 @@ function setupSessionBar() {
     }
   });
 
-  window.addEventListener("resize", syncSessionFolderNotch);
 }
 
 // Update session bar label after committing filters (label derives from filter values)
@@ -3991,7 +3973,6 @@ function setupTabs() {
     document.querySelector(".app-shell")?.classList.toggle("work-panel-active", workspaceOnly);
     if (workspaceOnly) showScreen("filters");
     if (tabId === "studyPanel" && studyScopeDirty) updateStudyScope({ force: true });
-    requestAnimationFrame(syncSessionFolderNotch);
     if (focus) btn.focus();
   }
   buttons.forEach((btn, idx) => {
@@ -5973,13 +5954,10 @@ function syncColumnLayout() {
   const table = getBodyTable();
   const headerTable = getHeaderTable();
   if (table) {
-    const hasFlexibleVisibleColumns = TABLE_FIELDS.some(field => (
-      !hiddenColumns.has(field.key) && !isFixedControlColumn(field.key)
-    ));
     const wrapperWidth = Math.ceil(table.parentElement?.clientWidth || 0);
-    const layoutWidth = isPhone || !hasFlexibleVisibleColumns
+    const layoutWidth = isPhone
       ? visibleWidth
-      : Math.max(TABLE_MIN_WIDTH, visibleWidth, wrapperWidth);
+      : Math.max(1, wrapperWidth);
     const layoutWidths = getLayoutColumnWidths(layoutWidth, visibleWidth);
     [table, headerTable].filter(Boolean).forEach(layoutTable => {
       let colgroup = layoutTable.querySelector("colgroup");
@@ -6031,7 +6009,7 @@ function syncRightmostSortButton() {
 }
 
 function syncTableHeaderViewport() {
-  const scroll = getTableScrollElement();
+  const scroll = document.querySelector(".table-scroll");
   const header = document.querySelector(".table-header-scroll");
   if (!scroll || !header) return;
   const borderRight = parseFloat(getComputedStyle(scroll).borderRightWidth) || 0;
@@ -6042,24 +6020,43 @@ function syncTableHeaderViewport() {
 
 function getLayoutColumnWidths(layoutWidth, visibleWidth) {
   const widths = new Map(TABLE_FIELDS.map(field => [field.key, getColumnWidth(field.key)]));
-  const extra = Math.max(0, layoutWidth - visibleWidth);
-  if (!extra) return widths;
-
   const flexible = TABLE_FIELDS.filter(field => (
     !hiddenColumns.has(field.key) && !isFixedControlColumn(field.key)
   ));
-  if (!flexible.length) return widths;
+  const extra = layoutWidth - visibleWidth;
 
-  const totalWeight = flexible.reduce((sum, field) => sum + Math.max(1, widths.get(field.key) || 1), 0);
-  let remaining = extra;
-  flexible.forEach((field, idx) => {
-    const base = widths.get(field.key) || 0;
-    const share = idx === flexible.length - 1
-      ? remaining
-      : Math.floor(extra * Math.max(1, base) / totalWeight);
-    widths.set(field.key, base + share);
-    remaining -= share;
-  });
+  if (extra > 0 && flexible.length) {
+    const totalWeight = flexible.reduce((sum, field) => sum + Math.max(1, widths.get(field.key) || 1), 0);
+    let remaining = extra;
+    flexible.forEach((field, idx) => {
+      const base = widths.get(field.key) || 0;
+      const share = idx === flexible.length - 1
+        ? remaining
+        : Math.floor(extra * Math.max(1, base) / totalWeight);
+      widths.set(field.key, base + share);
+      remaining -= share;
+    });
+  } else if (extra < 0 && flexible.length) {
+    let deficit = -extra;
+    while (deficit > 0.5) {
+      const shrinkable = flexible.filter(field => (
+        widths.get(field.key) > getColumnMinWidth(field.key)
+      ));
+      if (!shrinkable.length) break;
+
+      const totalWeight = shrinkable.reduce((sum, field) => sum + widths.get(field.key), 0);
+      let reduced = 0;
+      shrinkable.forEach(field => {
+        const current = widths.get(field.key);
+        const share = deficit * current / totalWeight;
+        const amount = Math.min(current - getColumnMinWidth(field.key), share);
+        widths.set(field.key, current - amount);
+        reduced += amount;
+      });
+      if (reduced < 0.5) break;
+      deficit -= reduced;
+    }
+  }
   return widths;
 }
 
@@ -6114,7 +6111,7 @@ function placeHeaderAction(btn, th, options = {}) {
 }
 
 function setupStickyHeaderTable() {
-  const scroll = getTableScrollElement();
+  const scroll = document.querySelector(".table-scroll");
   const header = document.querySelector(".table-header-scroll");
   scroll?.addEventListener("scroll", () => {
     if (header) header.scrollLeft = scroll.scrollLeft;
