@@ -1975,6 +1975,14 @@ input[type="number"]:not(.sr-only):focus-visible {
    current result page happens to fit inside the viewport. */
 html { overflow-y: scroll; }
 
+/* The shell must not clip the now document-level results flow. */
+.app-shell { overflow: visible !important; }
+
+/* Use one real page scroll root instead of a fixed html track plus a body
+   scroller. */
+html { overflow-y: auto; }
+body { height: auto; overflow-y: auto; }
+
 /* Allow the website itself to scroll when panels or expanded content grow. */
 .data-panel {
   height: auto !important;
