@@ -21,7 +21,7 @@
   --control-h-sm: 24px;
   /* Shared compact control metrics. Every visible control should feel like
      it belongs to the results toolbar, even outside that toolbar. */
-  --control-font: var(--text-sm);
+  --control-font: 11px;
   --control-line: 1;
   --control-radius: 999px;
   --control-pad-inline: 10px;
@@ -1918,6 +1918,39 @@ input[type="number"]:not(.sr-only):focus-visible {
   line-height: 1;
 }
 
+/* Applied searches use the same compact rhythm as the filter and results
+   controls; hierarchy comes from grouping and color, not size. */
+.real-search-tab,
+.real-search-condition {
+  min-height: var(--control-h-sm);
+  height: var(--control-h-sm);
+  padding-block: 0;
+  font-size: var(--control-font);
+  line-height: var(--control-line);
+}
+
+.real-search-conditions { padding-top: var(--space-1); }
+
+.real-search-condition button,
+.real-search-condition button:last-child,
+.real-search-actions button {
+  min-height: var(--control-h-sm);
+  height: var(--control-h-sm);
+  padding-block: 0;
+  font-size: var(--control-font);
+  line-height: var(--control-line);
+}
+
+.real-search-actions { gap: var(--space-1); }
+
+#filtersPanel .real-search-tab,
+#filtersPanel .real-search-condition,
+#filtersPanel .real-search-condition button,
+#filtersPanel .real-search-actions button {
+  min-height: var(--control-h-sm) !important;
+  height: var(--control-h-sm) !important;
+}
+
 /* Final compact metrics: keep legacy responsive rules from re-expanding
    secondary controls after the shared normalization above. */
 #realValue,
@@ -1929,6 +1962,35 @@ input[type="number"]:not(.sr-only):focus-visible {
 
 #realValue { padding-block: 0; }
 #pageInput { flex: 0 0 var(--control-h-sm); }
+
+/* Applied searches use the same compact rhythm as the filter and results
+   controls; the hierarchy comes from color and grouping, not size. */
+.real-search-tab,
+.real-search-condition {
+  min-height: var(--control-h-sm);
+  height: var(--control-h-sm);
+  padding-block: 0;
+  font-size: var(--control-font);
+  line-height: var(--control-line);
+}
+
+.real-search-conditions {
+  padding-top: var(--space-1);
+}
+
+.real-search-condition button,
+.real-search-condition button:last-child,
+.real-search-actions button {
+  min-height: var(--control-h-sm);
+  height: var(--control-h-sm);
+  padding-block: 0;
+  font-size: var(--control-font);
+  line-height: var(--control-line);
+}
+
+.real-search-actions {
+  gap: var(--space-1);
+}
 #filtersPanel .real-choice-group .pill,
 #filtersPanel .real-filter-editor select,
 #filtersPanel .real-filter-editor input,
@@ -6767,4 +6829,33 @@ body { font-size: var(--text-base); line-height: 1.45; }
   min-height: 18px;
   font-size: 14px;
   line-height: 1;
+}
+
+/* Final applied-search normalization. */
+.real-search-tab,
+.real-search-condition {
+  min-height: var(--control-h-sm) !important;
+  height: var(--control-h-sm) !important;
+  padding-block: 0 !important;
+  font-size: var(--control-font) !important;
+  line-height: var(--control-line) !important;
+}
+.real-search-conditions { padding-top: var(--space-1) !important; }
+.real-search-condition button,
+.real-search-condition button:last-child,
+.real-search-actions button {
+  min-height: var(--control-h-sm) !important;
+  height: var(--control-h-sm) !important;
+  padding-block: 0 !important;
+  font-size: var(--control-font) !important;
+  line-height: var(--control-line) !important;
+}
+.real-search-actions { gap: var(--space-1); }
+
+#filtersPanel .real-search-tab,
+#filtersPanel .real-search-condition,
+#filtersPanel .real-search-condition button,
+#filtersPanel .real-search-actions button {
+  min-height: var(--control-h-sm) !important;
+  height: var(--control-h-sm) !important;
 }
