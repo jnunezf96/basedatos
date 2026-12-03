@@ -18,7 +18,14 @@
   --text-lg: clamp(1.08rem, 1rem + 0.35vw, 1.28rem);
   --text-xl: clamp(1.28rem, 1.12rem + 0.65vw, 1.65rem);
   --control-h: 40px;
-  --control-h-sm: 32px;
+  --control-h-sm: 24px;
+  /* Shared compact control metrics. Every visible control should feel like
+     it belongs to the results toolbar, even outside that toolbar. */
+  --control-font: var(--text-sm);
+  --control-line: 1;
+  --control-radius: 999px;
+  --control-pad-inline: 10px;
+  --control-focus: 0 0 0 2px rgba(76, 110, 245, 0.18);
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 16px;
@@ -1124,6 +1131,129 @@ th[data-field="Comentario"] .header-actions {
   vertical-align: middle;
 }
 
+/* ── Sitewide control normalization ──
+   Keep semantic color and icon treatment local, but make the physical
+   language universal: same type scale, compact height, rhythm, and focus. */
+button:not(.sr-only),
+select:not(.sr-only),
+input[type="text"]:not(.sr-only),
+input[type="number"]:not(.sr-only) {
+  font-family: inherit;
+  font-size: var(--control-font);
+  line-height: var(--control-line);
+}
+
+button:not(.sr-only),
+select:not(.sr-only) {
+  min-height: var(--control-h-sm);
+  padding-block: 0;
+  border-radius: var(--control-radius);
+}
+
+button:not(.sr-only):focus-visible,
+select:not(.sr-only):focus-visible,
+input[type="text"]:not(.sr-only):focus-visible,
+input[type="number"]:not(.sr-only):focus-visible {
+  outline: none;
+  box-shadow: var(--control-focus);
+}
+
+/* The compact base applies to secondary controls that previously had their
+   own 11px/13px sizes. Larger cards and headings remain untouched. */
+.filter-tour button,
+.filter-help-toggle,
+.real-filter-editor button,
+.real-filter-editor select,
+.real-filter-editor input,
+.filter-actions button,
+.fuente-actions button,
+.real-search-actions button,
+.pair-controls button,
+.pair-controls select,
+.pair-controls input,
+.study-controls button,
+.study-controls select,
+.study-controls input,
+.scroll-nav-btn,
+.column-reset-btn,
+.export-menu-item,
+.chip-action,
+.search-layer-btn,
+.accent-btn,
+.logic-btn,
+.filter-side-choice,
+.orthography-layer-btn,
+.view-btn,
+.sort-scope select,
+.page-size select {
+  font-size: var(--control-font);
+  line-height: var(--control-line);
+}
+
+.filter-tour button,
+.real-filter-editor button,
+.filter-actions button,
+.fuente-actions button,
+.real-search-actions button,
+.pair-controls button,
+.study-controls button,
+.scroll-nav-btn,
+.column-reset-btn,
+.export-menu-item,
+.chip-action {
+  min-height: var(--control-h-sm);
+  padding-block: 0;
+}
+
+#realValue {
+  height: var(--control-h-sm);
+  min-height: var(--control-h-sm);
+  max-height: var(--control-h-sm);
+  padding-block: 0;
+}
+
+#pageInput {
+  flex: 0 0 var(--control-h-sm);
+  height: var(--control-h-sm);
+  min-height: var(--control-h-sm);
+  max-height: var(--control-h-sm);
+}
+
+.real-filter-editor select,
+.real-filter-editor input,
+.pair-controls select,
+.pair-controls input,
+.study-controls select,
+.study-controls input,
+.sort-scope select,
+.page-size select,
+.page-input {
+  min-height: var(--control-h-sm);
+  height: var(--control-h-sm);
+  padding-block: 0;
+}
+
+/* Icon-only controls stay compact squares instead of inheriting text padding. */
+.session-tab-close,
+.column-icon-btn,
+.comentario-card-close,
+.table-gutter-sort,
+.sort-btn,
+.table-toggle-all,
+.lemma-toggle-all,
+.study-limit-toggle,
+.study-fullscreen-exit-btn,
+.study-fullscreen-icon-btn,
+.filter-tour-close {
+  width: var(--control-h-sm);
+  min-width: var(--control-h-sm);
+  height: var(--control-h-sm);
+  min-height: var(--control-h-sm);
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+}
+
 #dataTable tbody tr.stripe-alt td {
   background: #fbfcff;
 }
@@ -1787,6 +1917,18 @@ th[data-field="Comentario"] .header-actions {
   font-size: 18px;
   line-height: 1;
 }
+
+/* Final compact metrics: keep legacy responsive rules from re-expanding
+   secondary controls after the shared normalization above. */
+#realValue,
+#pageInput {
+  height: var(--control-h-sm);
+  min-height: var(--control-h-sm);
+  max-height: var(--control-h-sm);
+}
+
+#realValue { padding-block: 0; }
+#pageInput { flex: 0 0 var(--control-h-sm); }
 #filtersPanel .real-choice-group .pill,
 #filtersPanel .real-filter-editor select,
 #filtersPanel .real-filter-editor input,
@@ -6589,6 +6731,18 @@ body { font-size: var(--text-base); line-height: 1.45; }
 .compare-source-card { border-radius: var(--results-reference-radius); }
 .filter-card { gap: var(--results-reference-gap); padding: 8px; }
 .filter-card-head { min-height: 32px; padding: 4px 8px; }
+
+/* Final compact metrics: keep legacy responsive rules from re-expanding
+   secondary controls after the shared normalization above. */
+#realValue,
+#pageInput {
+  height: var(--control-h-sm);
+  min-height: var(--control-h-sm);
+  max-height: var(--control-h-sm);
+}
+
+#realValue { padding-block: 0; }
+#pageInput { flex: 0 0 var(--control-h-sm); }
 .filter-card-head h2,
 .active-filters-bar,
 .active-filters-empty,
