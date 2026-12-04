@@ -6081,7 +6081,8 @@ function syncTableHeaderActionSlots(table) {
   if (!table) return;
   const lemmaExpandAll = document.getElementById("lemmaExpandAll");
 
-  // The lemma action stays in the fixed detail column.
+  // Keep lemma expand-all in the visible header; the rightmost sort control
+  // occupies the separate gutter beside it.
   placeHeaderAction(
     lemmaExpandAll,
     tableViewMode === "lemmas"

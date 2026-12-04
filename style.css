@@ -676,6 +676,13 @@ div.table-toolbar {
 #dataTableHeader th.sort-ported .sort-btn {
   display: none;
 }
+
+/* The rightmost column's sort control lives in the header gutter. Keep its
+   space clear so the lemma expand-all button in that header cannot overlap. */
+#dataTableHeader th.sort-ported .header-bar {
+  padding-right: 23px;
+  box-sizing: border-box;
+}
 table {
   width: 100%;
   border-collapse: collapse;
