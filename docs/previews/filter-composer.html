@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vista previa · filtro compacto</title>
+<style>
+*{box-sizing:border-box;font-family:Inter,system-ui,sans-serif}body{margin:0;background:#eff2ff;color:#202950}.shell{height:100dvh;max-width:1240px;margin:auto;padding:14px 18px;display:flex;flex-direction:column;gap:10px}.preview{font-size:12px;color:#5263ad;text-align:right}.filter,.results{background:#fff;border-radius:16px;box-shadow:0 8px 24px #19245e12}.filter{padding:14px 18px;flex:none}.filter h1{font-size:13px;letter-spacing:.08em;margin:0 0 12px}.row{display:flex;align-items:center;gap:13px;margin:8px 0;flex-wrap:wrap}.label{width:67px;flex:none;font-size:13px;color:#5a638e}.choices{display:flex;gap:3px;padding:3px;background:#edf0fc;border-radius:20px;flex-wrap:wrap}button{cursor:pointer;border:0;font-size:13px}button.choice{padding:7px 13px;background:transparent;color:#56639a;border-radius:18px}button.choice.active{background:#fff;color:#23356c;box-shadow:0 1px 4px #35488d24}.compose{display:grid;grid-template-columns:70px auto auto 1fr;align-items:center;gap:12px;margin-top:10px;padding-top:10px;border-top:1px solid #e5e8fa}.compose input{grid-column:2/4;min-width:0;width:100%;border:1px solid #cbd4fc;border-radius:9px;padding:10px 12px;font-size:14px}.actions{grid-column:4;display:flex;gap:8px}.primary{background:#405ed9;color:white;border-radius:22px;padding:10px 19px}.ghost{background:#fff;color:#3e58cb;border:1px solid #bec9fa;border-radius:22px;padding:9px 16px}.meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px;font-size:12px;color:#5b648e}.meta select{border:1px solid #d4daf5;border-radius:7px;padding:4px;background:white;color:#253467}.results{min-height:0;display:flex;flex-direction:column;overflow:hidden}.chips{padding:10px 12px;border-bottom:1px solid #e4e8fb;min-height:48px;display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:13px}.chip{border-radius:20px;background:#ebefff;color:#243f9d;padding:6px 10px}.toolbar{padding:10px 12px;display:flex;justify-content:space-between;align-items:center;background:#f9faff;color:#4f5b85;font-size:13px}.head,.entry{display:grid;grid-template-columns:20% 22% 38% 20%;gap:0}.head{background:#e3e8ff;color:#182868;font-size:13px;font-weight:700}.head span,.entry span{padding:8px 10px;min-width:0}.table{overflow:auto;flex:1;min-height:0}.entry{border-bottom:1px solid #e9ecfb;font-size:13px}.entry:nth-child(odd){background:#f8faff}.entry button{background:#eff2ff;border:1px solid #c6cff7;border-radius:50%;width:23px;height:23px;color:#3c55be;float:right}.comment{border-top:1px solid #ccd4f8;max-height:160px;overflow:auto;padding:12px;font-size:13px;background:#f9faff}.comment strong{display:block;margin-bottom:5px}@media(max-width:700px){.shell{padding:8px;height:auto;min-height:100dvh}.filter{padding:12px}.label{width:auto}.row{align-items:flex-start}.compose{grid-template-columns:1fr 1fr}.compose .label{grid-column:1/-1}.compose input{grid-column:1/-1}.actions{grid-column:1/-1}.results{min-height:420px}.head,.entry{grid-template-columns:23% 25% 52%}.head span:last-child,.entry span:last-child{display:none}}
+</style>
+<style>
+.compose .stage-actions{grid-column:4;display:flex;gap:8px;justify-content:flex-start}.stage{background:#eef2ff;color:#2843a3;border:1px solid #bdc8fa;border-radius:22px;padding:9px 16px}.staged{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-height:35px;margin-top:9px;padding:6px 8px;background:#f7f8ff;border:1px solid #e1e5f9;border-radius:10px}.staged-label{font-size:12px;color:#59638f;margin-right:3px}.staged-item{display:inline-flex;gap:8px;align-items:center;padding:6px 9px;background:#e8edff;border-radius:16px;color:#263b8a;font-size:12px}.staged-item button{color:#5970bf;background:transparent;font-size:16px;line-height:1}.commit-row{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-top:8px}.commit-row .hint{margin-right:auto;font-size:12px;color:#66719b}.chip{display:inline-flex;align-items:center;gap:5px}@media(max-width:700px){.compose .stage-actions{grid-column:1/-1}.commit-row{flex-wrap:wrap}.commit-row .hint{width:100%}}
+</style>
+<style>
+.filter{padding:15px 18px}.filter-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.filter-head h1{margin:0;font-size:14px}.filter-head p{margin:0;font-size:12px;color:#6c77a0}.top-controls{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.top-controls .row{margin:0}.builder{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid #e6eafd}.builder select,.builder input{border:1px solid #ccd5f7;border-radius:9px;background:#fff;color:#26376d;padding:9px 11px;font-size:13px}.builder input{flex:1;min-width:180px}.builder .stage{white-space:nowrap;font-size:12px;font-weight:700}.builder .label{width:auto}.group-box{display:flex;gap:12px;align-items:center;min-height:54px;padding:9px 11px;border:1px solid #cbd5fa;border-left:4px solid #405ed9;border-radius:11px;background:#fff;box-shadow:0 8px 24px #19245e12;flex:none}.group-title{min-width:105px;display:flex;flex-direction:column;gap:2px}.group-title strong{font-size:12px;color:#243a90}.group-title small{font-size:11px;color:#6e79a4}.staged{margin:0;padding:0;border:0;background:none;min-height:0;flex:1;flex-wrap:nowrap;overflow:hidden}.staged-label{display:none}.staged-item{background:#f5f7ff;border:1px solid #d5ddfa;max-width:240px;white-space:nowrap}.staged-item .condition-text{overflow:hidden;text-overflow:ellipsis}.group-join{font-size:11px;font-weight:700;color:#6473af}.more-btn{border:0;border-radius:15px;background:#e5ebff;color:#3150b4;padding:6px 9px;white-space:nowrap;font-size:11px}.commit-row{margin:0;flex:none}.commit-row .hint{display:none}.meta{margin-top:9px}.details-dialog{border:0;border-radius:14px;box-shadow:0 20px 60px #17214c44;padding:17px;min-width:min(440px,calc(100vw - 30px))}.details-dialog::backdrop{background:#1b255b66}.details-dialog h2{font-size:16px;margin:0 0 12px}.details-list{display:grid;gap:7px;margin-bottom:14px}.details-list div{padding:9px;background:#f2f5ff;border-radius:8px;font-size:13px}@media(max-width:700px){.top-controls{gap:8px}.builder{flex-wrap:wrap}.builder input{flex-basis:100%}.group-box{align-items:flex-start;flex-wrap:wrap}.group-title{min-width:80px}.filter-head p{max-width:150px;text-align:right}}
+</style>
+</head>
+<body>
+<main class="shell">
+<div class="preview">VISTA PREVIA INTERACTIVA · propuesta, no sitio publicado</div>
+<section class="filter" aria-label="Filtro compacto"><div class="filter-head"><h1>FILTRO</h1><p>Una etiqueta puede reunir varias condiciones</p></div>
+<div class="top-controls">
+<div class="row"><span class="label">Columna</span><div class="choices" data-group="field"><button class="choice active">Editado</button><button class="choice">Original</button><button class="choice">Traducción</button><button class="choice">Fuente</button><button class="choice">Comentario</button></div></div>
+<div class="row"><span class="label">Alcance</span><div class="choices" data-group="scope"><button class="choice active">Palabra/Frase</button><button class="choice">Casilla</button></div></div>
+</div>
+<div class="builder"><span class="label">Nueva condición</span><select id="match" aria-label="Tipo de coincidencia"><option>Exacto</option><option>Empieza</option><option>Contiene</option><option>Termina</option></select><div class="choices" data-group="side"><button class="choice active">Incluye</button><button class="choice">Excluye</button></div><input id="value" placeholder="es exactamente…" aria-label="Texto de la condición"><button id="stage" class="stage">+ Condición</button></div>
+<div class="meta">Buscar capa <select><option>Ambas</option><option>Revisada</option><option>Transcrita</option></select> Acento <select><option>Libre</option><option>Exacto</option></select> Combinar <select><option>Y</option><option>O</option></select></div>
+</section>
+<div class="group-box"><div class="group-title"><strong>Etiqueta en preparación</strong><small id="conditionCount">0 condiciones</small></div><div class="staged" id="staged"><span class="staged-item">Escribe una condición y pulsa + Condición</span></div><div class="commit-row"><button id="clear" class="ghost">Vaciar</button><button id="add" class="primary">Añadir etiqueta</button></div></div>
+<section class="results"><div class="chips" id="chips"><span>Filtros aplicados:</span><span class="chip">Editado · Contiene · nemi</span></div><div class="toolbar"><span>1–31 de 31</span><span>Páginas &nbsp; Registros por página: 100 &nbsp; ◀ &nbsp; 1 de 1 &nbsp; ▶ &nbsp; Exportar</span></div><div class="head"><span>Editado</span><span>Original</span><span>Traducción</span><span>Fuente</span></div><div class="table" id="table"></div><div class="comment"><strong>Comentario · nemi · 1551–95 Documentos nahuas de la Ciudad de México</strong><div>VIVIR. Huel achto yehuatl in nanima imactzinco nocontlalia in totecu yo dios…</div></div></section>
+</main>
+<dialog id="detailsDialog" class="details-dialog"><h2>Condiciones de esta etiqueta</h2><div id="detailsList" class="details-list"></div><button id="closeDetails" class="ghost">Cerrar</button></dialog>
+<script>
+const groups=document.querySelectorAll('[data-group]');
+const staged=[];
+const selected=g=>document.querySelector(`[data-group="${g}"] .active`).textContent;
+groups.forEach(g=>g.addEventListener('click',e=>{
+  if(!e.target.matches('button')||e.target.disabled)return;
+  g.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b===e.target));
+}));
+document.querySelector('#match').onchange=e=>document.querySelector('#value').placeholder=({Exacto:'es exactamente…',Empieza:'empieza con…',Contiene:'contiene…',Termina:'termina con…'})[e.target.value];
+function renderStaged(){
+  const area=document.querySelector('#staged');
+  area.replaceChildren();
+  document.querySelector('#conditionCount').textContent=`${staged.length} ${staged.length===1?'condición':'condiciones'}`;
+  document.querySelectorAll('[data-group="field"] button,[data-group="scope"] button').forEach(button=>button.disabled=staged.length>0);
+  if(!staged.length){const empty=document.createElement('span');empty.className='staged-item';empty.textContent='Escribe una condición y pulsa + Condición';area.append(empty);return;}
+  staged.slice(0,2).forEach((item,index)=>{if(index){const join=document.createElement('span');join.className='group-join';join.textContent=document.querySelectorAll('.meta select')[2].value;area.append(join)}const pill=document.createElement('span');pill.className='staged-item';const label=document.createElement('span');label.className='condition-text';label.textContent=`${item.side} · ${item.match} “${item.value}”`;const remove=document.createElement('button');remove.type='button';remove.setAttribute('aria-label',`Quitar ${item.value}`);remove.textContent='×';remove.onclick=()=>{staged.splice(index,1);renderStaged()};pill.append(label,remove);area.append(pill)});
+  if(staged.length>2){const more=document.createElement('button');more.className='more-btn';more.textContent=`+${staged.length-2} más`;more.onclick=openDetails;area.append(more)}
+}
+function stageCurrent(){const value=document.querySelector('#value').value.trim();if(!value)return false;staged.push({side:selected('side'),match:document.querySelector('#match').value,value});document.querySelector('#value').value='';renderStaged();return true}
+document.querySelector('#stage').onclick=stageCurrent;
+document.querySelector('#value').onkeydown=e=>{if(e.key==='Enter')stageCurrent()};
+document.querySelector('#add').onclick=()=>{
+  if(document.querySelector('#value').value.trim())stageCurrent();
+  if(!staged.length)return;
+  const chip=document.createElement('span');chip.className='chip';chip.textContent=`${selected('field')} · ${staged.map(s=>`${s.side} ${s.match} “${s.value}”`).join(` ${document.querySelectorAll('.meta select')[2].value} `)}`;
+  document.querySelector('#chips').append(chip);staged.length=0;renderStaged();
+};
+document.querySelector('#clear').onclick=()=>{staged.length=0;renderStaged();document.querySelector('#value').value=''};
+document.querySelectorAll('.meta select')[2].onchange=renderStaged;
+function openDetails(){const list=document.querySelector('#detailsList');list.replaceChildren();staged.forEach((item,index)=>{const row=document.createElement('div');row.textContent=`${index+1}. ${item.side} · ${item.match} “${item.value}”`;list.append(row)});document.querySelector('#detailsDialog').showModal()}
+document.querySelector('#closeDetails').onclick=()=>document.querySelector('#detailsDialog').close();
+document.querySelector('#table').innerHTML=Array.from({length:31},(_,i)=>`<div class="entry"><span>nemi</span><span>${i%3?'nemi':'ninemi'}</span><span>${['vivir','andar','vivir o morar','conversar con otro'][i%4]}</span><span>${['1547 Olmos_G','1551–95 Documentos nahuas','1571 Molina 1'][i%3]} <button aria-label="Abrir comentario">+</button></span></div>`).join('');
+</script>
+</body>
+</html>
