@@ -20,7 +20,7 @@
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="icon.svg" />
   <title data-i18n="title">Base de datos náhuatl</title>
-  <link rel="stylesheet" href="style.css?v=lemma-header-sort-spacing-1" />
+  <link rel="stylesheet" href="style.css?v=lemma-gutter-actions-2" />
 </head>
 <body>
   <svg class="icon-sprite" aria-hidden="true" focusable="false">
@@ -777,7 +777,7 @@
               <div class="page-size">
                 <label for="pageSizeInput" data-i18n="table.pagesize.label">Registros por página:</label>
                 <div class="page-size-stepper">
-                  <input id="pageSizeInput" type="number" min="5" max="500" step="5" value="25" readonly aria-live="polite">
+                  <input id="pageSizeInput" type="number" min="5" max="500" step="1" value="25" aria-live="polite" inputmode="numeric">
                   <span class="page-size-step-buttons">
                     <button type="button" class="page-size-step" id="pageSizeIncrease" data-i18n-title="table.pagesize.increase" data-i18n-aria-label="table.pagesize.increase" title="Aumentar en 5" aria-label="Aumentar en 5">
                       <svg viewBox="0 0 12 8" aria-hidden="true"><path d="m2 6 4-4 4 4"/></svg>
@@ -787,7 +787,6 @@
                     </button>
                   </span>
                 </div>
-                <small id="pageSizeHint" class="page-size-hint" hidden></small>
               </div>
               <div class="pager">
                 <button type="button" class="arrow-btn page-skip" id="pageFirst" title="Primera página" data-i18n-aria-label="page.first" aria-label="Primera página"><svg class="page-skip-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="12,4 8,8 12,12"/><polyline points="8,4 4,8 8,12"/></svg></button>
@@ -971,6 +970,6 @@
   <script src="study-sampler.js?v=publish-ready-187"></script>
   <script src="study-core.js?v=publish-ready-187"></script>
   <script src="real-filter.js?v=guided-filter-tour-4"></script>
-  <script src="script.js?v=lemma-header-actions-refresh-1"></script>
+  <script src="script.js?v=lemma-gutter-pagesize-2"></script>
 </body>
 </html>

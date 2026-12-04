@@ -556,7 +556,6 @@ const I18N = {
     "table.dimension.display": "Columnas",
     "table.pagesize.label": "Registros por página:",
     "table.pagesize.lemmasLabel": "Lemas por página:",
-    "table.pagesize.lemmasHint": "El límite cuenta lemas; al abrir uno, se muestran sus filas.",
     "table.pagesize.increase": "Aumentar en 5",
     "table.pagesize.decrease": "Reducir en 5",
     "table.columns": "Columnas",
@@ -1101,7 +1100,6 @@ const I18N = {
     "table.dimension.display": "Columns",
     "table.pagesize.label": "Records per page:",
     "table.pagesize.lemmasLabel": "Lemmas per page:",
-    "table.pagesize.lemmasHint": "The limit counts lemmas; opening one shows its rows.",
     "table.pagesize.increase": "Increase by 5",
     "table.pagesize.decrease": "Decrease by 5",
     "table.columns": "Columns",
@@ -6023,6 +6021,7 @@ function syncRightmostSortButton() {
   header.classList.add("sort-ported");
   gutterButton.dataset.sortField = field.key;
   updateSortIndicators();
+  syncTableHeaderActionSlots(headerTable);
 }
 
 function syncTableHeaderViewport() {
@@ -6080,30 +6079,18 @@ function getLayoutColumnWidths(layoutWidth, visibleWidth) {
 function syncTableHeaderActionSlots(table) {
   if (!table) return;
   const lemmaExpandAll = document.getElementById("lemmaExpandAll");
-
-  // Keep lemma expand-all in the visible header; the rightmost sort control
-  // occupies the separate gutter beside it.
-  placeHeaderAction(
-    lemmaExpandAll,
-    tableViewMode === "lemmas"
-      ? getRightmostVisibleHeaderCell(table)
-      : getHeaderCellForField(table, "Comentario"),
-    { placement: "last" }
-  );
+  const headerFrame = table.closest(".table-header-scroll");
+  const gutterSort = headerFrame?.querySelector(".table-gutter-sort");
+  if (tableViewMode === "lemmas" && !isPhoneViewport() && headerFrame && gutterSort && !gutterSort.hidden) {
+    if (lemmaExpandAll?.parentElement !== headerFrame) headerFrame.appendChild(lemmaExpandAll);
+    return;
+  }
+  placeHeaderAction(lemmaExpandAll, getHeaderCellForField(table, "Comentario"), { placement: "last" });
 }
 
 function getHeaderCellForField(table, fieldKey) {
   return Array.from(table.querySelectorAll("thead th"))
     .find(th => th.dataset.field === fieldKey) || null;
-}
-
-function getRightmostVisibleHeaderCell(table) {
-  const visibleFields = new Set(TABLE_FIELDS
-    .filter(field => field.key !== "Comentario" && !hiddenColumns.has(field.key))
-    .map(field => field.key));
-  const visibleHeaders = Array.from(table.querySelectorAll("thead th[data-field]"))
-    .filter(th => visibleFields.has(th.dataset.field));
-  return visibleHeaders.length ? visibleHeaders[visibleHeaders.length - 1] : null;
 }
 
 function placeHeaderAction(btn, th, options = {}) {
@@ -10269,21 +10256,12 @@ function updatePageSizeLabel() {
   const input = document.getElementById("pageSizeInput");
   const increase = document.getElementById("pageSizeIncrease");
   const decrease = document.getElementById("pageSizeDecrease");
-  const hint = document.getElementById("pageSizeHint");
   maxDisplayRows = pageSizesByView[tableViewMode];
   if (label) label.textContent = t(tableViewMode === "lemmas" ? "table.pagesize.lemmasLabel" : "table.pagesize.label");
   if (input) input.value = String(pageSizesByView[tableViewMode]);
   if (increase) increase.disabled = maxDisplayRows >= 500;
   if (decrease) decrease.disabled = maxDisplayRows <= 5;
-  if (hint) {
-    hint.textContent = t("table.pagesize.lemmasHint");
-    hint.hidden = tableViewMode !== "lemmas";
-    if (input) {
-      if (tableViewMode === "lemmas") input.setAttribute("aria-describedby", hint.id);
-      else input.removeAttribute("aria-describedby");
-      input.title = tableViewMode === "lemmas" ? hint.textContent : label?.textContent || "";
-    }
-  }
+  if (input) input.title = label?.textContent || "";
 }
 
 function setupPageSizeControls() {
@@ -10293,17 +10271,31 @@ function setupPageSizeControls() {
   updatePageSizeLabel();
   if (!input) return;
   input.value = String(maxDisplayRows);
-  const changePageSize = delta => {
-    const nextValue = Math.min(500, Math.max(5, maxDisplayRows + delta));
+  const applyPageSize = rawValue => {
+    const parsed = Number(rawValue);
+    const nextValue = Number.isFinite(parsed)
+      ? Math.min(500, Math.max(5, Math.round(parsed)))
+      : pageSizesByView[tableViewMode];
+    input.value = String(nextValue);
     if (nextValue === maxDisplayRows) return;
     maxDisplayRows = nextValue;
     pageSizesByView[tableViewMode] = nextValue;
-    input.value = String(nextValue);
     if (increase) increase.disabled = nextValue >= 500;
     if (decrease) decrease.disabled = nextValue <= 5;
     displayOffset = 0;
     applyFilters(false, getTableRestoreOptions());
   };
+  const changePageSize = delta => {
+    applyPageSize(maxDisplayRows + delta);
+  };
+  input.addEventListener("change", () => applyPageSize(input.value));
+  input.addEventListener("keydown", event => {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      applyPageSize(input.value);
+      input.blur();
+    }
+  });
   increase?.addEventListener("click", () => changePageSize(5));
   decrease?.addEventListener("click", () => changePageSize(-5));
 }
