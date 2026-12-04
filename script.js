@@ -8404,6 +8404,7 @@ function updateViewToggleButtons() {
     btn.classList.toggle("active", btn.dataset.view === tableViewMode);
   });
   updatePageSizeLabel();
+  syncTableHeaderActionSlots(getHeaderTable());
 }
 
 function updateViewToggleLabels() {
