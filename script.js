@@ -6099,7 +6099,7 @@ function getHeaderCellForField(table, fieldKey) {
 
 function getRightmostVisibleHeaderCell(table) {
   const visibleFields = new Set(TABLE_FIELDS
-    .filter(field => !hiddenColumns.has(field.key))
+    .filter(field => field.key !== "Comentario" && !hiddenColumns.has(field.key))
     .map(field => field.key));
   const visibleHeaders = Array.from(table.querySelectorAll("thead th[data-field]"))
     .filter(th => visibleFields.has(th.dataset.field));
