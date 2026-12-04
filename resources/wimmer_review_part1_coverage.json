@@ -1,0 +1,7712 @@
+{
+  "artifact": "resources/wimmer_review_part1.json",
+  "source": "data/data.jsonl.gz",
+  "source_sha256": "65ac08b13a4e3e57a9b3163a62ba0c6f58fa416916473a9e80cf76a6ebcbcd6b",
+  "corpus_mutated": false,
+  "scope": {
+    "Fuente": "2021 Wimmer",
+    "first_record_id": "2021-wimmer:000001",
+    "last_record_id": "2021-wimmer:014200",
+    "expected_records": 14200,
+    "present_records": 14200,
+    "missing_ids": []
+  },
+  "status": "full_range_screening_and_flagged_candidate_assessment_complete_source_uncertainties_documented",
+  "screening": {
+    "records_screened": 14200,
+    "unique_candidates": 1073,
+    "flag_counts": {
+      "fewer_senses": 773,
+      "finite_candidate": 275,
+      "lost_verb_marker": 56,
+      "empty": 1
+    },
+    "method": "All 14,200 records tested for French verb markers missing in Spanish, fewer slash-delimited senses, empty Spanish glosses, and selected finite Spanish tokens. Flags overlap and are fallible; como and valid finite examples create false positives. Nonflagged records are not semantically cleared.",
+    "finite_token_regex": "\\b(?:soy|eres|somos|estoy|estás|estamos|tengo|tienes|tenemos|hago|haces|hacemos|puedes|puedo|quiero|quieres|comes|como|bebo|bebe|dice|digo|das|doy|vas|voy)\\b",
+    "verb_marker_regex": "v\\.(?:t|i|refl|bitrans)",
+    "candidates": [
+      {
+        "record_id": "2021-wimmer:000007",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:000057",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:000065",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:000118",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:000161",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:000163",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:000180",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:000194",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:000241",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:000272",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:000303",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:000304",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:000310",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:000367",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:000369",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:000383",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:000446",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:000452",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:000457",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:000460",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:000473",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:000483",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:000487",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:000489",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:000516",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:000517",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:000518",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:000543",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:000568",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:000597",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:000598",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:000621",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:000687",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:000694",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:000707",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:000757",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:000773",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:000777",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:000819",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:000827",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:000835",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:000840",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:000841",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:000876",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:000906",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:000933",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:000961",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:000977",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:000980",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:000985",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:000988",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:000989",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:000999",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001000",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001008",
+        "flags": [
+          "lost_verb_marker"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001027",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001037",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001040",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001052",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001054",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001058",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001073",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001098",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001101",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001108",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001111",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001112",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001116",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001136",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001161",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001164",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001219",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001221",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001236",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001251",
+        "flags": [
+          "fewer_senses",
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001271",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001272",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001273",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001296",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001305",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001306",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001310",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001315",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001322",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001333",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001339",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001353",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001358",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001362",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001369",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001373",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001375",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001376",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001403",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001416",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001424",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001444",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001448",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001451",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001463",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001480",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001493",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001519",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001521",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001544",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001545",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001551",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001576",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001577",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001579",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001617",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001628",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001633",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001656",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001674",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001675",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001683",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001746",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001753",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001770",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001775",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001790",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001792",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001794",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001812",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001815",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001824",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001843",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001865",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001871",
+        "flags": [
+          "fewer_senses",
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001897",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001907",
+        "flags": [
+          "lost_verb_marker"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001908",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:001995",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:002000",
+        "flags": [
+          "fewer_senses",
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:002004",
+        "flags": [
+          "empty"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:002011",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:002018",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:002023",
+        "flags": [
+          "lost_verb_marker"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:002035",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:002093",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:002110",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:002124",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:002132",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:002143",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:002148",
+        "flags": [
+          "lost_verb_marker"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:002149",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:002151",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:002172",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:002186",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:002200",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:002208",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:002209",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:002218",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:002219",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:002223",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:002261",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:002284",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:002286",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:002293",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:002336",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:002351",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:002353",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:002374",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:002406",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:002416",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:002419",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:002420",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:002451",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:002454",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:002495",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:002533",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:002546",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:002559",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:002563",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:002583",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:002598",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:002611",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:002618",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:002621",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:002659",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:002662",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:002685",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:002695",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:002705",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:002706",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:002725",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:002739",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:002750",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:002751",
+        "flags": [
+          "lost_verb_marker"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:002752",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:002784",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:002793",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:002820",
+        "flags": [
+          "lost_verb_marker"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:002847",
+        "flags": [
+          "fewer_senses",
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:002856",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:002862",
+        "flags": [
+          "lost_verb_marker",
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:002864",
+        "flags": [
+          "fewer_senses",
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:002904",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:002928",
+        "flags": [
+          "lost_verb_marker",
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:002932",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:002934",
+        "flags": [
+          "lost_verb_marker"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:002943",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:002951",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:002956",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:002995",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:002997",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003005",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003038",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003055",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003097",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003105",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003120",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003133",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003143",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003147",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003162",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003169",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003172",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003183",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003187",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003188",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003189",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003193",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003198",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003205",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003217",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003227",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003234",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003241",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003257",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003285",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003288",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003291",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003318",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003333",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003338",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003356",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003360",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003365",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003367",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003375",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003386",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003392",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003396",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003405",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003410",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003415",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003439",
+        "flags": [
+          "fewer_senses",
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003456",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003460",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003473",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003500",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003512",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003532",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003533",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003591",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003620",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003639",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003640",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003660",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003671",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003672",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003678",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003712",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003716",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003726",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003728",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003737",
+        "flags": [
+          "fewer_senses",
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003748",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003756",
+        "flags": [
+          "lost_verb_marker"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003759",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003774",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003797",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003803",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003816",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003824",
+        "flags": [
+          "lost_verb_marker"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003826",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003830",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003852",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003853",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003888",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003931",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003944",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003945",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003960",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003976",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003978",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003986",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:003996",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:004008",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:004025",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:004041",
+        "flags": [
+          "lost_verb_marker"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:004057",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:004066",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:004095",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:004104",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:004107",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:004123",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:004125",
+        "flags": [
+          "fewer_senses",
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:004128",
+        "flags": [
+          "lost_verb_marker"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:004150",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:004173",
+        "flags": [
+          "fewer_senses",
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:004188",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:004193",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:004195",
+        "flags": [
+          "lost_verb_marker"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:004208",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:004227",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:004237",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:004252",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:004253",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:004256",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:004257",
+        "flags": [
+          "lost_verb_marker",
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:004264",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:004270",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:004326",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:004327",
+        "flags": [
+          "lost_verb_marker"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:004338",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:004342",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:004344",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:004395",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:004405",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:004406",
+        "flags": [
+          "fewer_senses",
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:004412",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:004414",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:004430",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:004438",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:004442",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:004493",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:004494",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:004496",
+        "flags": [
+          "fewer_senses",
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:004507",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:004508",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:004513",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:004532",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:004548",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:004567",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:004568",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:004611",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:004626",
+        "flags": [
+          "lost_verb_marker"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:004693",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:004697",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:004713",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:004740",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:004741",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:004752",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:004754",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:004756",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:004763",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:004775",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:004780",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:004786",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:004791",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:004807",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:004847",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:004866",
+        "flags": [
+          "lost_verb_marker"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:004874",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:004892",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:004907",
+        "flags": [
+          "lost_verb_marker"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:004932",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:004936",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:004943",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:004952",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:004958",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:004983",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:004984",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005034",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005046",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005047",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005048",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005077",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005091",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005099",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005102",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005103",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005105",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005110",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005112",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005114",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005115",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005118",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005126",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005139",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005140",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005142",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005147",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005148",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005151",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005172",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005178",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005182",
+        "flags": [
+          "fewer_senses",
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005187",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005206",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005210",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005250",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005262",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005269",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005278",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005280",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005282",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005289",
+        "flags": [
+          "lost_verb_marker"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005300",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005346",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005351",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005394",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005405",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005423",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005481",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005491",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005500",
+        "flags": [
+          "lost_verb_marker"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005511",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005516",
+        "flags": [
+          "lost_verb_marker"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005522",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005530",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005572",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005581",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005584",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005585",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005588",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005589",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005611",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005653",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005665",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005672",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005673",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005688",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005722",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005725",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005730",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005760",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005765",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005767",
+        "flags": [
+          "lost_verb_marker"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005775",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005777",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005787",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005792",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005808",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005809",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005810",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005814",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005833",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005837",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005840",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005841",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005849",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005874",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005879",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005885",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005905",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005906",
+        "flags": [
+          "lost_verb_marker"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005908",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005920",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005951",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005969",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:005982",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:006053",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:006132",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:006143",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:006165",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:006241",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:006244",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:006246",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:006247",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:006277",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:006284",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:006285",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:006308",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:006321",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:006323",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:006344",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:006351",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:006352",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:006360",
+        "flags": [
+          "fewer_senses",
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:006386",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:006395",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:006407",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:006409",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:006413",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:006417",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:006426",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:006446",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:006447",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:006460",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:006461",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:006467",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:006468",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:006486",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:006535",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:006567",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:006599",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:006606",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:006607",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:006615",
+        "flags": [
+          "fewer_senses",
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:006618",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:006638",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:006644",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:006654",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:006696",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:006698",
+        "flags": [
+          "lost_verb_marker",
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:006699",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:006746",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:006755",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:006756",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:006759",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:006785",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:006793",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:006797",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:006808",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:006827",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:006863",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:006866",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:006922",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:006927",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:006929",
+        "flags": [
+          "lost_verb_marker"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:006942",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:006950",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:006954",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:006957",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:006962",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:007025",
+        "flags": [
+          "fewer_senses",
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:007039",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:007071",
+        "flags": [
+          "fewer_senses",
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:007075",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:007077",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:007084",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:007094",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:007146",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:007149",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:007166",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:007168",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:007180",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:007191",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:007196",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:007197",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:007203",
+        "flags": [
+          "lost_verb_marker"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:007233",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:007234",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:007247",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:007276",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:007279",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:007307",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:007311",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:007322",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:007330",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:007331",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:007333",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:007351",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:007353",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:007356",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:007360",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:007361",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:007368",
+        "flags": [
+          "lost_verb_marker"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:007396",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:007397",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:007400",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:007428",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:007438",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:007455",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:007461",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:007472",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:007473",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:007476",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:007482",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:007491",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:007513",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:007522",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:007524",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:007526",
+        "flags": [
+          "lost_verb_marker"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:007547",
+        "flags": [
+          "lost_verb_marker"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:007573",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:007577",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:007595",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:007664",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:007691",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:007699",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:007706",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:007711",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:007737",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:007749",
+        "flags": [
+          "lost_verb_marker"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:007774",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:007777",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:007796",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:007798",
+        "flags": [
+          "fewer_senses",
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:007829",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:007833",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:007838",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:007852",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:007867",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:007895",
+        "flags": [
+          "fewer_senses",
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:007902",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:007904",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:007927",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:007938",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:007978",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:007985",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:008004",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:008014",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:008015",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:008017",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:008024",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:008025",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:008027",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:008037",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:008039",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:008048",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:008069",
+        "flags": [
+          "lost_verb_marker"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:008078",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:008081",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:008112",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:008145",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:008213",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:008220",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:008227",
+        "flags": [
+          "lost_verb_marker"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:008233",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:008240",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:008256",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:008258",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:008259",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:008288",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:008309",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:008333",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:008367",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:008393",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:008415",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:008454",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:008474",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:008483",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:008492",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:008494",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:008499",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:008540",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:008546",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:008579",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:008595",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:008596",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:008637",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:008653",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:008672",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:008686",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:008703",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:008726",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:008727",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:008729",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:008737",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:008738",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:008765",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:008780",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:008801",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:008805",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:008823",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:008829",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:008832",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:008842",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:008843",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:008846",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:008847",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:008855",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:008882",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:008886",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:008888",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:008915",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:008919",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:008929",
+        "flags": [
+          "lost_verb_marker"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:008934",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:008961",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:008976",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:009030",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:009032",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:009036",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:009040",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:009050",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:009086",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:009145",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:009169",
+        "flags": [
+          "lost_verb_marker"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:009192",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:009211",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:009223",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:009230",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:009235",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:009238",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:009264",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:009279",
+        "flags": [
+          "fewer_senses",
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:009283",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:009285",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:009302",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:009306",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:009307",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:009323",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:009335",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:009352",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:009360",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:009379",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:009409",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:009420",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:009421",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:009429",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:009430",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:009433",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:009467",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:009469",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:009471",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:009521",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:009533",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:009567",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:009576",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:009589",
+        "flags": [
+          "fewer_senses",
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:009602",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:009611",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:009624",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:009635",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:009638",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:009661",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:009664",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:009671",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:009690",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:009691",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:009727",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:009742",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:009750",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:009774",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:009792",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:009803",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:009810",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:009852",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:009853",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:009865",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:009905",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:009919",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:009928",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:009945",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:009949",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:009953",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:009955",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:009973",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:010027",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:010033",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:010035",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:010036",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:010045",
+        "flags": [
+          "lost_verb_marker"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:010047",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:010049",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:010060",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:010076",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:010080",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:010087",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:010098",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:010099",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:010162",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:010204",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:010224",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:010227",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:010234",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:010239",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:010249",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:010254",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:010268",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:010271",
+        "flags": [
+          "lost_verb_marker",
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:010272",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:010285",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:010292",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:010307",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:010359",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:010391",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:010393",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:010402",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:010403",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:010423",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:010441",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:010444",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:010447",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:010458",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:010467",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:010501",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:010502",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:010507",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:010520",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:010553",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:010555",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:010556",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:010557",
+        "flags": [
+          "lost_verb_marker",
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:010572",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:010576",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:010577",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:010602",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:010612",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:010617",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:010646",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:010653",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:010659",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:010663",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:010726",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:010727",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:010772",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:010795",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:010798",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:010802",
+        "flags": [
+          "fewer_senses",
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:010828",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:010832",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:010851",
+        "flags": [
+          "lost_verb_marker"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:010857",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:010864",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:010865",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:010886",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:010902",
+        "flags": [
+          "lost_verb_marker"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:010904",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:010910",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:010927",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:010941",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:010960",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:010964",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:010968",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:010969",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:010977",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011000",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011006",
+        "flags": [
+          "lost_verb_marker"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011010",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011017",
+        "flags": [
+          "lost_verb_marker"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011050",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011052",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011058",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011061",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011074",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011076",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011086",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011087",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011095",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011101",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011102",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011108",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011110",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011111",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011113",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011115",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011133",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011135",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011139",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011161",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011179",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011181",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011211",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011221",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011227",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011229",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011239",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011243",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011268",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011270",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011272",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011288",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011291",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011295",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011319",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011330",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011377",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011391",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011396",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011413",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011418",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011431",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011489",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011496",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011498",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011515",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011521",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011528",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011531",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011536",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011585",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011586",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011596",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011606",
+        "flags": [
+          "lost_verb_marker"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011613",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011641",
+        "flags": [
+          "lost_verb_marker"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011650",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011651",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011671",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011675",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011677",
+        "flags": [
+          "lost_verb_marker",
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011679",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011686",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011700",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011712",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011713",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011723",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011745",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011761",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011769",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011772",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011773",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011780",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011782",
+        "flags": [
+          "fewer_senses",
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011783",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011806",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011820",
+        "flags": [
+          "lost_verb_marker"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011824",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011829",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011858",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011879",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011903",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011922",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011927",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011932",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011934",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011958",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:011970",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012003",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012005",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012046",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012047",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012049",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012058",
+        "flags": [
+          "lost_verb_marker"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012062",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012063",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012072",
+        "flags": [
+          "lost_verb_marker"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012078",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012079",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012082",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012105",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012107",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012120",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012122",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012130",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012139",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012146",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012147",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012157",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012163",
+        "flags": [
+          "lost_verb_marker"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012187",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012190",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012192",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012202",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012215",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012224",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012232",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012236",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012237",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012242",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012257",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012289",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012290",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012300",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012322",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012333",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012341",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012367",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012371",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012375",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012419",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012428",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012446",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012448",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012491",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012500",
+        "flags": [
+          "lost_verb_marker"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012506",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012507",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012509",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012528",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012529",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012540",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012596",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012641",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012645",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012672",
+        "flags": [
+          "lost_verb_marker"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012674",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012681",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012691",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012701",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012706",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012710",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012735",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012755",
+        "flags": [
+          "lost_verb_marker"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012764",
+        "flags": [
+          "lost_verb_marker"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012768",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012798",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012815",
+        "flags": [
+          "fewer_senses",
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012819",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012853",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012864",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012879",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012880",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012888",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012894",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012908",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012910",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012918",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012919",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012943",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012946",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012956",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012965",
+        "flags": [
+          "lost_verb_marker"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012967",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012985",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:012990",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:013009",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:013021",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:013029",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:013052",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:013060",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:013117",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:013123",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:013130",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:013131",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:013156",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:013199",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:013226",
+        "flags": [
+          "fewer_senses",
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:013230",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:013231",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:013271",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:013272",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:013288",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:013318",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:013332",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:013347",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:013359",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:013363",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:013369",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:013390",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:013406",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:013408",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:013451",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:013475",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:013527",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:013532",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:013536",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:013585",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:013598",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:013599",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:013640",
+        "flags": [
+          "fewer_senses",
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:013648",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:013672",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:013685",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:013703",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:013716",
+        "flags": [
+          "lost_verb_marker"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:013722",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:013740",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:013750",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:013766",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:013770",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:013771",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:013777",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:013792",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:013810",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:013820",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:013821",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:013823",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:013829",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:013841",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:013849",
+        "flags": [
+          "lost_verb_marker"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:013859",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:013870",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:013872",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:013898",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:013900",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:013932",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:013940",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:013975",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:013991",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:014002",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:014004",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:014019",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:014025",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:014049",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:014082",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:014095",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:014100",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:014108",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:014110",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:014124",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:014143",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:014152",
+        "flags": [
+          "finite_candidate"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:014157",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:014165",
+        "flags": [
+          "fewer_senses"
+        ]
+      },
+      {
+        "record_id": "2021-wimmer:014192",
+        "flags": [
+          "fewer_senses"
+        ]
+      }
+    ]
+  },
+  "contextual_review": {
+    "candidate_records_assessed": 1073,
+    "record_ids": [
+      "2021-wimmer:000007",
+      "2021-wimmer:000057",
+      "2021-wimmer:000065",
+      "2021-wimmer:000118",
+      "2021-wimmer:000161",
+      "2021-wimmer:000163",
+      "2021-wimmer:000180",
+      "2021-wimmer:000194",
+      "2021-wimmer:000241",
+      "2021-wimmer:000272",
+      "2021-wimmer:000303",
+      "2021-wimmer:000304",
+      "2021-wimmer:000310",
+      "2021-wimmer:000367",
+      "2021-wimmer:000369",
+      "2021-wimmer:000383",
+      "2021-wimmer:000446",
+      "2021-wimmer:000452",
+      "2021-wimmer:000457",
+      "2021-wimmer:000460",
+      "2021-wimmer:000473",
+      "2021-wimmer:000483",
+      "2021-wimmer:000487",
+      "2021-wimmer:000489",
+      "2021-wimmer:000516",
+      "2021-wimmer:000517",
+      "2021-wimmer:000518",
+      "2021-wimmer:000543",
+      "2021-wimmer:000568",
+      "2021-wimmer:000597",
+      "2021-wimmer:000598",
+      "2021-wimmer:000621",
+      "2021-wimmer:000687",
+      "2021-wimmer:000694",
+      "2021-wimmer:000707",
+      "2021-wimmer:000757",
+      "2021-wimmer:000773",
+      "2021-wimmer:000777",
+      "2021-wimmer:000819",
+      "2021-wimmer:000827",
+      "2021-wimmer:000835",
+      "2021-wimmer:000840",
+      "2021-wimmer:000841",
+      "2021-wimmer:000876",
+      "2021-wimmer:000906",
+      "2021-wimmer:000933",
+      "2021-wimmer:000961",
+      "2021-wimmer:000977",
+      "2021-wimmer:000980",
+      "2021-wimmer:000985",
+      "2021-wimmer:000988",
+      "2021-wimmer:000989",
+      "2021-wimmer:000999",
+      "2021-wimmer:001000",
+      "2021-wimmer:001008",
+      "2021-wimmer:001027",
+      "2021-wimmer:001037",
+      "2021-wimmer:001040",
+      "2021-wimmer:001052",
+      "2021-wimmer:001054",
+      "2021-wimmer:001058",
+      "2021-wimmer:001073",
+      "2021-wimmer:001098",
+      "2021-wimmer:001101",
+      "2021-wimmer:001108",
+      "2021-wimmer:001111",
+      "2021-wimmer:001112",
+      "2021-wimmer:001116",
+      "2021-wimmer:001136",
+      "2021-wimmer:001161",
+      "2021-wimmer:001164",
+      "2021-wimmer:001219",
+      "2021-wimmer:001221",
+      "2021-wimmer:001236",
+      "2021-wimmer:001251",
+      "2021-wimmer:001271",
+      "2021-wimmer:001272",
+      "2021-wimmer:001273",
+      "2021-wimmer:001296",
+      "2021-wimmer:001305",
+      "2021-wimmer:001306",
+      "2021-wimmer:001310",
+      "2021-wimmer:001315",
+      "2021-wimmer:001322",
+      "2021-wimmer:001333",
+      "2021-wimmer:001339",
+      "2021-wimmer:001353",
+      "2021-wimmer:001358",
+      "2021-wimmer:001362",
+      "2021-wimmer:001369",
+      "2021-wimmer:001373",
+      "2021-wimmer:001375",
+      "2021-wimmer:001376",
+      "2021-wimmer:001403",
+      "2021-wimmer:001416",
+      "2021-wimmer:001424",
+      "2021-wimmer:001444",
+      "2021-wimmer:001448",
+      "2021-wimmer:001451",
+      "2021-wimmer:001463",
+      "2021-wimmer:001480",
+      "2021-wimmer:001493",
+      "2021-wimmer:001519",
+      "2021-wimmer:001521",
+      "2021-wimmer:001544",
+      "2021-wimmer:001545",
+      "2021-wimmer:001551",
+      "2021-wimmer:001576",
+      "2021-wimmer:001577",
+      "2021-wimmer:001579",
+      "2021-wimmer:001617",
+      "2021-wimmer:001628",
+      "2021-wimmer:001633",
+      "2021-wimmer:001656",
+      "2021-wimmer:001674",
+      "2021-wimmer:001675",
+      "2021-wimmer:001683",
+      "2021-wimmer:001746",
+      "2021-wimmer:001753",
+      "2021-wimmer:001770",
+      "2021-wimmer:001775",
+      "2021-wimmer:001790",
+      "2021-wimmer:001792",
+      "2021-wimmer:001794",
+      "2021-wimmer:001812",
+      "2021-wimmer:001815",
+      "2021-wimmer:001824",
+      "2021-wimmer:001843",
+      "2021-wimmer:001865",
+      "2021-wimmer:001871",
+      "2021-wimmer:001897",
+      "2021-wimmer:001907",
+      "2021-wimmer:001908",
+      "2021-wimmer:001995",
+      "2021-wimmer:002000",
+      "2021-wimmer:002004",
+      "2021-wimmer:002011",
+      "2021-wimmer:002018",
+      "2021-wimmer:002023",
+      "2021-wimmer:002035",
+      "2021-wimmer:002093",
+      "2021-wimmer:002110",
+      "2021-wimmer:002124",
+      "2021-wimmer:002132",
+      "2021-wimmer:002143",
+      "2021-wimmer:002148",
+      "2021-wimmer:002149",
+      "2021-wimmer:002151",
+      "2021-wimmer:002172",
+      "2021-wimmer:002186",
+      "2021-wimmer:002200",
+      "2021-wimmer:002208",
+      "2021-wimmer:002209",
+      "2021-wimmer:002218",
+      "2021-wimmer:002219",
+      "2021-wimmer:002223",
+      "2021-wimmer:002261",
+      "2021-wimmer:002284",
+      "2021-wimmer:002286",
+      "2021-wimmer:002293",
+      "2021-wimmer:002336",
+      "2021-wimmer:002351",
+      "2021-wimmer:002353",
+      "2021-wimmer:002374",
+      "2021-wimmer:002406",
+      "2021-wimmer:002416",
+      "2021-wimmer:002419",
+      "2021-wimmer:002420",
+      "2021-wimmer:002451",
+      "2021-wimmer:002454",
+      "2021-wimmer:002495",
+      "2021-wimmer:002533",
+      "2021-wimmer:002546",
+      "2021-wimmer:002559",
+      "2021-wimmer:002563",
+      "2021-wimmer:002583",
+      "2021-wimmer:002598",
+      "2021-wimmer:002611",
+      "2021-wimmer:002618",
+      "2021-wimmer:002621",
+      "2021-wimmer:002659",
+      "2021-wimmer:002662",
+      "2021-wimmer:002685",
+      "2021-wimmer:002695",
+      "2021-wimmer:002705",
+      "2021-wimmer:002706",
+      "2021-wimmer:002725",
+      "2021-wimmer:002739",
+      "2021-wimmer:002750",
+      "2021-wimmer:002751",
+      "2021-wimmer:002752",
+      "2021-wimmer:002784",
+      "2021-wimmer:002793",
+      "2021-wimmer:002820",
+      "2021-wimmer:002847",
+      "2021-wimmer:002856",
+      "2021-wimmer:002862",
+      "2021-wimmer:002864",
+      "2021-wimmer:002904",
+      "2021-wimmer:002928",
+      "2021-wimmer:002932",
+      "2021-wimmer:002934",
+      "2021-wimmer:002943",
+      "2021-wimmer:002951",
+      "2021-wimmer:002956",
+      "2021-wimmer:002995",
+      "2021-wimmer:002997",
+      "2021-wimmer:003005",
+      "2021-wimmer:003038",
+      "2021-wimmer:003055",
+      "2021-wimmer:003097",
+      "2021-wimmer:003105",
+      "2021-wimmer:003120",
+      "2021-wimmer:003133",
+      "2021-wimmer:003143",
+      "2021-wimmer:003147",
+      "2021-wimmer:003162",
+      "2021-wimmer:003169",
+      "2021-wimmer:003172",
+      "2021-wimmer:003183",
+      "2021-wimmer:003187",
+      "2021-wimmer:003188",
+      "2021-wimmer:003189",
+      "2021-wimmer:003193",
+      "2021-wimmer:003198",
+      "2021-wimmer:003205",
+      "2021-wimmer:003217",
+      "2021-wimmer:003227",
+      "2021-wimmer:003234",
+      "2021-wimmer:003241",
+      "2021-wimmer:003257",
+      "2021-wimmer:003285",
+      "2021-wimmer:003288",
+      "2021-wimmer:003291",
+      "2021-wimmer:003318",
+      "2021-wimmer:003333",
+      "2021-wimmer:003338",
+      "2021-wimmer:003356",
+      "2021-wimmer:003360",
+      "2021-wimmer:003365",
+      "2021-wimmer:003367",
+      "2021-wimmer:003375",
+      "2021-wimmer:003386",
+      "2021-wimmer:003392",
+      "2021-wimmer:003396",
+      "2021-wimmer:003405",
+      "2021-wimmer:003410",
+      "2021-wimmer:003415",
+      "2021-wimmer:003439",
+      "2021-wimmer:003456",
+      "2021-wimmer:003460",
+      "2021-wimmer:003473",
+      "2021-wimmer:003500",
+      "2021-wimmer:003512",
+      "2021-wimmer:003532",
+      "2021-wimmer:003533",
+      "2021-wimmer:003591",
+      "2021-wimmer:003620",
+      "2021-wimmer:003639",
+      "2021-wimmer:003640",
+      "2021-wimmer:003660",
+      "2021-wimmer:003671",
+      "2021-wimmer:003672",
+      "2021-wimmer:003678",
+      "2021-wimmer:003712",
+      "2021-wimmer:003716",
+      "2021-wimmer:003726",
+      "2021-wimmer:003728",
+      "2021-wimmer:003737",
+      "2021-wimmer:003748",
+      "2021-wimmer:003756",
+      "2021-wimmer:003759",
+      "2021-wimmer:003774",
+      "2021-wimmer:003797",
+      "2021-wimmer:003803",
+      "2021-wimmer:003816",
+      "2021-wimmer:003824",
+      "2021-wimmer:003826",
+      "2021-wimmer:003830",
+      "2021-wimmer:003852",
+      "2021-wimmer:003853",
+      "2021-wimmer:003888",
+      "2021-wimmer:003931",
+      "2021-wimmer:003944",
+      "2021-wimmer:003945",
+      "2021-wimmer:003960",
+      "2021-wimmer:003976",
+      "2021-wimmer:003978",
+      "2021-wimmer:003986",
+      "2021-wimmer:003996",
+      "2021-wimmer:004008",
+      "2021-wimmer:004025",
+      "2021-wimmer:004041",
+      "2021-wimmer:004057",
+      "2021-wimmer:004066",
+      "2021-wimmer:004095",
+      "2021-wimmer:004104",
+      "2021-wimmer:004107",
+      "2021-wimmer:004123",
+      "2021-wimmer:004125",
+      "2021-wimmer:004128",
+      "2021-wimmer:004150",
+      "2021-wimmer:004173",
+      "2021-wimmer:004188",
+      "2021-wimmer:004193",
+      "2021-wimmer:004195",
+      "2021-wimmer:004208",
+      "2021-wimmer:004227",
+      "2021-wimmer:004237",
+      "2021-wimmer:004252",
+      "2021-wimmer:004253",
+      "2021-wimmer:004256",
+      "2021-wimmer:004257",
+      "2021-wimmer:004264",
+      "2021-wimmer:004270",
+      "2021-wimmer:004326",
+      "2021-wimmer:004327",
+      "2021-wimmer:004338",
+      "2021-wimmer:004342",
+      "2021-wimmer:004344",
+      "2021-wimmer:004395",
+      "2021-wimmer:004405",
+      "2021-wimmer:004406",
+      "2021-wimmer:004412",
+      "2021-wimmer:004414",
+      "2021-wimmer:004430",
+      "2021-wimmer:004438",
+      "2021-wimmer:004442",
+      "2021-wimmer:004493",
+      "2021-wimmer:004494",
+      "2021-wimmer:004496",
+      "2021-wimmer:004507",
+      "2021-wimmer:004508",
+      "2021-wimmer:004513",
+      "2021-wimmer:004532",
+      "2021-wimmer:004548",
+      "2021-wimmer:004567",
+      "2021-wimmer:004568",
+      "2021-wimmer:004611",
+      "2021-wimmer:004626",
+      "2021-wimmer:004693",
+      "2021-wimmer:004697",
+      "2021-wimmer:004713",
+      "2021-wimmer:004740",
+      "2021-wimmer:004741",
+      "2021-wimmer:004752",
+      "2021-wimmer:004754",
+      "2021-wimmer:004756",
+      "2021-wimmer:004763",
+      "2021-wimmer:004775",
+      "2021-wimmer:004780",
+      "2021-wimmer:004786",
+      "2021-wimmer:004791",
+      "2021-wimmer:004807",
+      "2021-wimmer:004847",
+      "2021-wimmer:004866",
+      "2021-wimmer:004874",
+      "2021-wimmer:004892",
+      "2021-wimmer:004907",
+      "2021-wimmer:004932",
+      "2021-wimmer:004936",
+      "2021-wimmer:004943",
+      "2021-wimmer:004952",
+      "2021-wimmer:004958",
+      "2021-wimmer:004983",
+      "2021-wimmer:004984",
+      "2021-wimmer:005034",
+      "2021-wimmer:005046",
+      "2021-wimmer:005047",
+      "2021-wimmer:005048",
+      "2021-wimmer:005077",
+      "2021-wimmer:005091",
+      "2021-wimmer:005099",
+      "2021-wimmer:005102",
+      "2021-wimmer:005103",
+      "2021-wimmer:005105",
+      "2021-wimmer:005110",
+      "2021-wimmer:005112",
+      "2021-wimmer:005114",
+      "2021-wimmer:005115",
+      "2021-wimmer:005118",
+      "2021-wimmer:005126",
+      "2021-wimmer:005139",
+      "2021-wimmer:005140",
+      "2021-wimmer:005142",
+      "2021-wimmer:005147",
+      "2021-wimmer:005148",
+      "2021-wimmer:005151",
+      "2021-wimmer:005172",
+      "2021-wimmer:005178",
+      "2021-wimmer:005182",
+      "2021-wimmer:005187",
+      "2021-wimmer:005206",
+      "2021-wimmer:005210",
+      "2021-wimmer:005250",
+      "2021-wimmer:005262",
+      "2021-wimmer:005269",
+      "2021-wimmer:005278",
+      "2021-wimmer:005280",
+      "2021-wimmer:005282",
+      "2021-wimmer:005289",
+      "2021-wimmer:005300",
+      "2021-wimmer:005346",
+      "2021-wimmer:005351",
+      "2021-wimmer:005394",
+      "2021-wimmer:005405",
+      "2021-wimmer:005423",
+      "2021-wimmer:005481",
+      "2021-wimmer:005491",
+      "2021-wimmer:005500",
+      "2021-wimmer:005511",
+      "2021-wimmer:005516",
+      "2021-wimmer:005522",
+      "2021-wimmer:005530",
+      "2021-wimmer:005572",
+      "2021-wimmer:005581",
+      "2021-wimmer:005584",
+      "2021-wimmer:005585",
+      "2021-wimmer:005588",
+      "2021-wimmer:005589",
+      "2021-wimmer:005611",
+      "2021-wimmer:005653",
+      "2021-wimmer:005665",
+      "2021-wimmer:005672",
+      "2021-wimmer:005673",
+      "2021-wimmer:005688",
+      "2021-wimmer:005722",
+      "2021-wimmer:005725",
+      "2021-wimmer:005730",
+      "2021-wimmer:005760",
+      "2021-wimmer:005765",
+      "2021-wimmer:005767",
+      "2021-wimmer:005775",
+      "2021-wimmer:005777",
+      "2021-wimmer:005787",
+      "2021-wimmer:005792",
+      "2021-wimmer:005808",
+      "2021-wimmer:005809",
+      "2021-wimmer:005810",
+      "2021-wimmer:005814",
+      "2021-wimmer:005833",
+      "2021-wimmer:005837",
+      "2021-wimmer:005840",
+      "2021-wimmer:005841",
+      "2021-wimmer:005849",
+      "2021-wimmer:005874",
+      "2021-wimmer:005879",
+      "2021-wimmer:005885",
+      "2021-wimmer:005905",
+      "2021-wimmer:005906",
+      "2021-wimmer:005908",
+      "2021-wimmer:005920",
+      "2021-wimmer:005951",
+      "2021-wimmer:005969",
+      "2021-wimmer:005982",
+      "2021-wimmer:006053",
+      "2021-wimmer:006132",
+      "2021-wimmer:006143",
+      "2021-wimmer:006165",
+      "2021-wimmer:006241",
+      "2021-wimmer:006244",
+      "2021-wimmer:006246",
+      "2021-wimmer:006247",
+      "2021-wimmer:006277",
+      "2021-wimmer:006284",
+      "2021-wimmer:006285",
+      "2021-wimmer:006308",
+      "2021-wimmer:006321",
+      "2021-wimmer:006323",
+      "2021-wimmer:006344",
+      "2021-wimmer:006351",
+      "2021-wimmer:006352",
+      "2021-wimmer:006360",
+      "2021-wimmer:006386",
+      "2021-wimmer:006395",
+      "2021-wimmer:006407",
+      "2021-wimmer:006409",
+      "2021-wimmer:006413",
+      "2021-wimmer:006417",
+      "2021-wimmer:006426",
+      "2021-wimmer:006446",
+      "2021-wimmer:006447",
+      "2021-wimmer:006460",
+      "2021-wimmer:006461",
+      "2021-wimmer:006467",
+      "2021-wimmer:006468",
+      "2021-wimmer:006486",
+      "2021-wimmer:006535",
+      "2021-wimmer:006567",
+      "2021-wimmer:006599",
+      "2021-wimmer:006606",
+      "2021-wimmer:006607",
+      "2021-wimmer:006615",
+      "2021-wimmer:006618",
+      "2021-wimmer:006638",
+      "2021-wimmer:006644",
+      "2021-wimmer:006654",
+      "2021-wimmer:006696",
+      "2021-wimmer:006698",
+      "2021-wimmer:006699",
+      "2021-wimmer:006746",
+      "2021-wimmer:006755",
+      "2021-wimmer:006756",
+      "2021-wimmer:006759",
+      "2021-wimmer:006785",
+      "2021-wimmer:006793",
+      "2021-wimmer:006797",
+      "2021-wimmer:006808",
+      "2021-wimmer:006827",
+      "2021-wimmer:006863",
+      "2021-wimmer:006866",
+      "2021-wimmer:006922",
+      "2021-wimmer:006927",
+      "2021-wimmer:006929",
+      "2021-wimmer:006942",
+      "2021-wimmer:006950",
+      "2021-wimmer:006954",
+      "2021-wimmer:006957",
+      "2021-wimmer:006962",
+      "2021-wimmer:007025",
+      "2021-wimmer:007039",
+      "2021-wimmer:007071",
+      "2021-wimmer:007075",
+      "2021-wimmer:007077",
+      "2021-wimmer:007084",
+      "2021-wimmer:007094",
+      "2021-wimmer:007146",
+      "2021-wimmer:007149",
+      "2021-wimmer:007166",
+      "2021-wimmer:007168",
+      "2021-wimmer:007180",
+      "2021-wimmer:007191",
+      "2021-wimmer:007196",
+      "2021-wimmer:007197",
+      "2021-wimmer:007203",
+      "2021-wimmer:007233",
+      "2021-wimmer:007234",
+      "2021-wimmer:007247",
+      "2021-wimmer:007276",
+      "2021-wimmer:007279",
+      "2021-wimmer:007307",
+      "2021-wimmer:007311",
+      "2021-wimmer:007322",
+      "2021-wimmer:007330",
+      "2021-wimmer:007331",
+      "2021-wimmer:007333",
+      "2021-wimmer:007351",
+      "2021-wimmer:007353",
+      "2021-wimmer:007356",
+      "2021-wimmer:007360",
+      "2021-wimmer:007361",
+      "2021-wimmer:007368",
+      "2021-wimmer:007396",
+      "2021-wimmer:007397",
+      "2021-wimmer:007400",
+      "2021-wimmer:007428",
+      "2021-wimmer:007438",
+      "2021-wimmer:007455",
+      "2021-wimmer:007461",
+      "2021-wimmer:007472",
+      "2021-wimmer:007473",
+      "2021-wimmer:007476",
+      "2021-wimmer:007482",
+      "2021-wimmer:007491",
+      "2021-wimmer:007513",
+      "2021-wimmer:007522",
+      "2021-wimmer:007524",
+      "2021-wimmer:007526",
+      "2021-wimmer:007547",
+      "2021-wimmer:007573",
+      "2021-wimmer:007577",
+      "2021-wimmer:007595",
+      "2021-wimmer:007664",
+      "2021-wimmer:007691",
+      "2021-wimmer:007699",
+      "2021-wimmer:007706",
+      "2021-wimmer:007711",
+      "2021-wimmer:007737",
+      "2021-wimmer:007749",
+      "2021-wimmer:007774",
+      "2021-wimmer:007777",
+      "2021-wimmer:007796",
+      "2021-wimmer:007798",
+      "2021-wimmer:007829",
+      "2021-wimmer:007833",
+      "2021-wimmer:007838",
+      "2021-wimmer:007852",
+      "2021-wimmer:007867",
+      "2021-wimmer:007895",
+      "2021-wimmer:007902",
+      "2021-wimmer:007904",
+      "2021-wimmer:007927",
+      "2021-wimmer:007938",
+      "2021-wimmer:007978",
+      "2021-wimmer:007985",
+      "2021-wimmer:008004",
+      "2021-wimmer:008014",
+      "2021-wimmer:008015",
+      "2021-wimmer:008017",
+      "2021-wimmer:008024",
+      "2021-wimmer:008025",
+      "2021-wimmer:008027",
+      "2021-wimmer:008037",
+      "2021-wimmer:008039",
+      "2021-wimmer:008048",
+      "2021-wimmer:008069",
+      "2021-wimmer:008078",
+      "2021-wimmer:008081",
+      "2021-wimmer:008112",
+      "2021-wimmer:008145",
+      "2021-wimmer:008213",
+      "2021-wimmer:008220",
+      "2021-wimmer:008227",
+      "2021-wimmer:008233",
+      "2021-wimmer:008240",
+      "2021-wimmer:008256",
+      "2021-wimmer:008258",
+      "2021-wimmer:008259",
+      "2021-wimmer:008288",
+      "2021-wimmer:008309",
+      "2021-wimmer:008333",
+      "2021-wimmer:008367",
+      "2021-wimmer:008393",
+      "2021-wimmer:008415",
+      "2021-wimmer:008454",
+      "2021-wimmer:008474",
+      "2021-wimmer:008483",
+      "2021-wimmer:008492",
+      "2021-wimmer:008494",
+      "2021-wimmer:008499",
+      "2021-wimmer:008540",
+      "2021-wimmer:008546",
+      "2021-wimmer:008579",
+      "2021-wimmer:008595",
+      "2021-wimmer:008596",
+      "2021-wimmer:008637",
+      "2021-wimmer:008653",
+      "2021-wimmer:008672",
+      "2021-wimmer:008686",
+      "2021-wimmer:008703",
+      "2021-wimmer:008726",
+      "2021-wimmer:008727",
+      "2021-wimmer:008729",
+      "2021-wimmer:008737",
+      "2021-wimmer:008738",
+      "2021-wimmer:008765",
+      "2021-wimmer:008780",
+      "2021-wimmer:008801",
+      "2021-wimmer:008805",
+      "2021-wimmer:008823",
+      "2021-wimmer:008829",
+      "2021-wimmer:008832",
+      "2021-wimmer:008842",
+      "2021-wimmer:008843",
+      "2021-wimmer:008846",
+      "2021-wimmer:008847",
+      "2021-wimmer:008855",
+      "2021-wimmer:008882",
+      "2021-wimmer:008886",
+      "2021-wimmer:008888",
+      "2021-wimmer:008915",
+      "2021-wimmer:008919",
+      "2021-wimmer:008929",
+      "2021-wimmer:008934",
+      "2021-wimmer:008961",
+      "2021-wimmer:008976",
+      "2021-wimmer:009030",
+      "2021-wimmer:009032",
+      "2021-wimmer:009036",
+      "2021-wimmer:009040",
+      "2021-wimmer:009050",
+      "2021-wimmer:009086",
+      "2021-wimmer:009145",
+      "2021-wimmer:009169",
+      "2021-wimmer:009192",
+      "2021-wimmer:009211",
+      "2021-wimmer:009223",
+      "2021-wimmer:009230",
+      "2021-wimmer:009235",
+      "2021-wimmer:009238",
+      "2021-wimmer:009264",
+      "2021-wimmer:009279",
+      "2021-wimmer:009283",
+      "2021-wimmer:009285",
+      "2021-wimmer:009302",
+      "2021-wimmer:009306",
+      "2021-wimmer:009307",
+      "2021-wimmer:009323",
+      "2021-wimmer:009335",
+      "2021-wimmer:009352",
+      "2021-wimmer:009360",
+      "2021-wimmer:009379",
+      "2021-wimmer:009409",
+      "2021-wimmer:009420",
+      "2021-wimmer:009421",
+      "2021-wimmer:009429",
+      "2021-wimmer:009430",
+      "2021-wimmer:009433",
+      "2021-wimmer:009467",
+      "2021-wimmer:009469",
+      "2021-wimmer:009471",
+      "2021-wimmer:009521",
+      "2021-wimmer:009533",
+      "2021-wimmer:009567",
+      "2021-wimmer:009576",
+      "2021-wimmer:009589",
+      "2021-wimmer:009602",
+      "2021-wimmer:009611",
+      "2021-wimmer:009624",
+      "2021-wimmer:009635",
+      "2021-wimmer:009638",
+      "2021-wimmer:009661",
+      "2021-wimmer:009664",
+      "2021-wimmer:009671",
+      "2021-wimmer:009690",
+      "2021-wimmer:009691",
+      "2021-wimmer:009727",
+      "2021-wimmer:009742",
+      "2021-wimmer:009750",
+      "2021-wimmer:009774",
+      "2021-wimmer:009792",
+      "2021-wimmer:009803",
+      "2021-wimmer:009810",
+      "2021-wimmer:009852",
+      "2021-wimmer:009853",
+      "2021-wimmer:009865",
+      "2021-wimmer:009905",
+      "2021-wimmer:009919",
+      "2021-wimmer:009928",
+      "2021-wimmer:009945",
+      "2021-wimmer:009949",
+      "2021-wimmer:009953",
+      "2021-wimmer:009955",
+      "2021-wimmer:009973",
+      "2021-wimmer:010027",
+      "2021-wimmer:010033",
+      "2021-wimmer:010035",
+      "2021-wimmer:010036",
+      "2021-wimmer:010045",
+      "2021-wimmer:010047",
+      "2021-wimmer:010049",
+      "2021-wimmer:010060",
+      "2021-wimmer:010076",
+      "2021-wimmer:010080",
+      "2021-wimmer:010087",
+      "2021-wimmer:010098",
+      "2021-wimmer:010099",
+      "2021-wimmer:010162",
+      "2021-wimmer:010204",
+      "2021-wimmer:010224",
+      "2021-wimmer:010227",
+      "2021-wimmer:010234",
+      "2021-wimmer:010239",
+      "2021-wimmer:010249",
+      "2021-wimmer:010254",
+      "2021-wimmer:010268",
+      "2021-wimmer:010271",
+      "2021-wimmer:010272",
+      "2021-wimmer:010285",
+      "2021-wimmer:010292",
+      "2021-wimmer:010307",
+      "2021-wimmer:010359",
+      "2021-wimmer:010391",
+      "2021-wimmer:010393",
+      "2021-wimmer:010402",
+      "2021-wimmer:010403",
+      "2021-wimmer:010423",
+      "2021-wimmer:010441",
+      "2021-wimmer:010444",
+      "2021-wimmer:010447",
+      "2021-wimmer:010458",
+      "2021-wimmer:010467",
+      "2021-wimmer:010501",
+      "2021-wimmer:010502",
+      "2021-wimmer:010507",
+      "2021-wimmer:010520",
+      "2021-wimmer:010553",
+      "2021-wimmer:010555",
+      "2021-wimmer:010556",
+      "2021-wimmer:010557",
+      "2021-wimmer:010572",
+      "2021-wimmer:010576",
+      "2021-wimmer:010577",
+      "2021-wimmer:010602",
+      "2021-wimmer:010612",
+      "2021-wimmer:010617",
+      "2021-wimmer:010646",
+      "2021-wimmer:010653",
+      "2021-wimmer:010659",
+      "2021-wimmer:010663",
+      "2021-wimmer:010726",
+      "2021-wimmer:010727",
+      "2021-wimmer:010772",
+      "2021-wimmer:010795",
+      "2021-wimmer:010798",
+      "2021-wimmer:010802",
+      "2021-wimmer:010828",
+      "2021-wimmer:010832",
+      "2021-wimmer:010851",
+      "2021-wimmer:010857",
+      "2021-wimmer:010864",
+      "2021-wimmer:010865",
+      "2021-wimmer:010886",
+      "2021-wimmer:010902",
+      "2021-wimmer:010904",
+      "2021-wimmer:010910",
+      "2021-wimmer:010927",
+      "2021-wimmer:010941",
+      "2021-wimmer:010960",
+      "2021-wimmer:010964",
+      "2021-wimmer:010968",
+      "2021-wimmer:010969",
+      "2021-wimmer:010977",
+      "2021-wimmer:011000",
+      "2021-wimmer:011006",
+      "2021-wimmer:011010",
+      "2021-wimmer:011017",
+      "2021-wimmer:011050",
+      "2021-wimmer:011052",
+      "2021-wimmer:011058",
+      "2021-wimmer:011061",
+      "2021-wimmer:011074",
+      "2021-wimmer:011076",
+      "2021-wimmer:011086",
+      "2021-wimmer:011087",
+      "2021-wimmer:011095",
+      "2021-wimmer:011101",
+      "2021-wimmer:011102",
+      "2021-wimmer:011108",
+      "2021-wimmer:011110",
+      "2021-wimmer:011111",
+      "2021-wimmer:011113",
+      "2021-wimmer:011115",
+      "2021-wimmer:011133",
+      "2021-wimmer:011135",
+      "2021-wimmer:011139",
+      "2021-wimmer:011161",
+      "2021-wimmer:011179",
+      "2021-wimmer:011181",
+      "2021-wimmer:011211",
+      "2021-wimmer:011221",
+      "2021-wimmer:011227",
+      "2021-wimmer:011229",
+      "2021-wimmer:011239",
+      "2021-wimmer:011243",
+      "2021-wimmer:011268",
+      "2021-wimmer:011270",
+      "2021-wimmer:011272",
+      "2021-wimmer:011288",
+      "2021-wimmer:011291",
+      "2021-wimmer:011295",
+      "2021-wimmer:011319",
+      "2021-wimmer:011330",
+      "2021-wimmer:011377",
+      "2021-wimmer:011391",
+      "2021-wimmer:011396",
+      "2021-wimmer:011413",
+      "2021-wimmer:011418",
+      "2021-wimmer:011431",
+      "2021-wimmer:011489",
+      "2021-wimmer:011496",
+      "2021-wimmer:011498",
+      "2021-wimmer:011515",
+      "2021-wimmer:011521",
+      "2021-wimmer:011528",
+      "2021-wimmer:011531",
+      "2021-wimmer:011536",
+      "2021-wimmer:011585",
+      "2021-wimmer:011586",
+      "2021-wimmer:011596",
+      "2021-wimmer:011606",
+      "2021-wimmer:011613",
+      "2021-wimmer:011641",
+      "2021-wimmer:011650",
+      "2021-wimmer:011651",
+      "2021-wimmer:011671",
+      "2021-wimmer:011675",
+      "2021-wimmer:011677",
+      "2021-wimmer:011679",
+      "2021-wimmer:011686",
+      "2021-wimmer:011700",
+      "2021-wimmer:011712",
+      "2021-wimmer:011713",
+      "2021-wimmer:011723",
+      "2021-wimmer:011745",
+      "2021-wimmer:011761",
+      "2021-wimmer:011769",
+      "2021-wimmer:011772",
+      "2021-wimmer:011773",
+      "2021-wimmer:011780",
+      "2021-wimmer:011782",
+      "2021-wimmer:011783",
+      "2021-wimmer:011806",
+      "2021-wimmer:011820",
+      "2021-wimmer:011824",
+      "2021-wimmer:011829",
+      "2021-wimmer:011858",
+      "2021-wimmer:011879",
+      "2021-wimmer:011903",
+      "2021-wimmer:011922",
+      "2021-wimmer:011927",
+      "2021-wimmer:011932",
+      "2021-wimmer:011934",
+      "2021-wimmer:011958",
+      "2021-wimmer:011970",
+      "2021-wimmer:012003",
+      "2021-wimmer:012005",
+      "2021-wimmer:012046",
+      "2021-wimmer:012047",
+      "2021-wimmer:012049",
+      "2021-wimmer:012058",
+      "2021-wimmer:012062",
+      "2021-wimmer:012063",
+      "2021-wimmer:012072",
+      "2021-wimmer:012078",
+      "2021-wimmer:012079",
+      "2021-wimmer:012082",
+      "2021-wimmer:012105",
+      "2021-wimmer:012107",
+      "2021-wimmer:012120",
+      "2021-wimmer:012122",
+      "2021-wimmer:012130",
+      "2021-wimmer:012139",
+      "2021-wimmer:012146",
+      "2021-wimmer:012147",
+      "2021-wimmer:012157",
+      "2021-wimmer:012163",
+      "2021-wimmer:012187",
+      "2021-wimmer:012190",
+      "2021-wimmer:012192",
+      "2021-wimmer:012202",
+      "2021-wimmer:012215",
+      "2021-wimmer:012224",
+      "2021-wimmer:012232",
+      "2021-wimmer:012236",
+      "2021-wimmer:012237",
+      "2021-wimmer:012242",
+      "2021-wimmer:012257",
+      "2021-wimmer:012289",
+      "2021-wimmer:012290",
+      "2021-wimmer:012300",
+      "2021-wimmer:012322",
+      "2021-wimmer:012333",
+      "2021-wimmer:012341",
+      "2021-wimmer:012367",
+      "2021-wimmer:012371",
+      "2021-wimmer:012375",
+      "2021-wimmer:012419",
+      "2021-wimmer:012428",
+      "2021-wimmer:012446",
+      "2021-wimmer:012448",
+      "2021-wimmer:012491",
+      "2021-wimmer:012500",
+      "2021-wimmer:012506",
+      "2021-wimmer:012507",
+      "2021-wimmer:012509",
+      "2021-wimmer:012528",
+      "2021-wimmer:012529",
+      "2021-wimmer:012540",
+      "2021-wimmer:012596",
+      "2021-wimmer:012641",
+      "2021-wimmer:012645",
+      "2021-wimmer:012672",
+      "2021-wimmer:012674",
+      "2021-wimmer:012681",
+      "2021-wimmer:012691",
+      "2021-wimmer:012701",
+      "2021-wimmer:012706",
+      "2021-wimmer:012710",
+      "2021-wimmer:012735",
+      "2021-wimmer:012755",
+      "2021-wimmer:012764",
+      "2021-wimmer:012768",
+      "2021-wimmer:012798",
+      "2021-wimmer:012815",
+      "2021-wimmer:012819",
+      "2021-wimmer:012853",
+      "2021-wimmer:012864",
+      "2021-wimmer:012879",
+      "2021-wimmer:012880",
+      "2021-wimmer:012888",
+      "2021-wimmer:012894",
+      "2021-wimmer:012908",
+      "2021-wimmer:012910",
+      "2021-wimmer:012918",
+      "2021-wimmer:012919",
+      "2021-wimmer:012943",
+      "2021-wimmer:012946",
+      "2021-wimmer:012956",
+      "2021-wimmer:012965",
+      "2021-wimmer:012967",
+      "2021-wimmer:012985",
+      "2021-wimmer:012990",
+      "2021-wimmer:013009",
+      "2021-wimmer:013021",
+      "2021-wimmer:013029",
+      "2021-wimmer:013052",
+      "2021-wimmer:013060",
+      "2021-wimmer:013117",
+      "2021-wimmer:013123",
+      "2021-wimmer:013130",
+      "2021-wimmer:013131",
+      "2021-wimmer:013156",
+      "2021-wimmer:013199",
+      "2021-wimmer:013226",
+      "2021-wimmer:013230",
+      "2021-wimmer:013231",
+      "2021-wimmer:013271",
+      "2021-wimmer:013272",
+      "2021-wimmer:013288",
+      "2021-wimmer:013318",
+      "2021-wimmer:013332",
+      "2021-wimmer:013347",
+      "2021-wimmer:013359",
+      "2021-wimmer:013363",
+      "2021-wimmer:013369",
+      "2021-wimmer:013390",
+      "2021-wimmer:013406",
+      "2021-wimmer:013408",
+      "2021-wimmer:013451",
+      "2021-wimmer:013475",
+      "2021-wimmer:013527",
+      "2021-wimmer:013532",
+      "2021-wimmer:013536",
+      "2021-wimmer:013585",
+      "2021-wimmer:013598",
+      "2021-wimmer:013599",
+      "2021-wimmer:013640",
+      "2021-wimmer:013648",
+      "2021-wimmer:013672",
+      "2021-wimmer:013685",
+      "2021-wimmer:013703",
+      "2021-wimmer:013716",
+      "2021-wimmer:013722",
+      "2021-wimmer:013740",
+      "2021-wimmer:013750",
+      "2021-wimmer:013766",
+      "2021-wimmer:013770",
+      "2021-wimmer:013771",
+      "2021-wimmer:013777",
+      "2021-wimmer:013792",
+      "2021-wimmer:013810",
+      "2021-wimmer:013820",
+      "2021-wimmer:013821",
+      "2021-wimmer:013823",
+      "2021-wimmer:013829",
+      "2021-wimmer:013841",
+      "2021-wimmer:013849",
+      "2021-wimmer:013859",
+      "2021-wimmer:013870",
+      "2021-wimmer:013872",
+      "2021-wimmer:013898",
+      "2021-wimmer:013900",
+      "2021-wimmer:013932",
+      "2021-wimmer:013940",
+      "2021-wimmer:013975",
+      "2021-wimmer:013991",
+      "2021-wimmer:014002",
+      "2021-wimmer:014004",
+      "2021-wimmer:014019",
+      "2021-wimmer:014025",
+      "2021-wimmer:014049",
+      "2021-wimmer:014082",
+      "2021-wimmer:014095",
+      "2021-wimmer:014100",
+      "2021-wimmer:014108",
+      "2021-wimmer:014110",
+      "2021-wimmer:014124",
+      "2021-wimmer:014143",
+      "2021-wimmer:014152",
+      "2021-wimmer:014157",
+      "2021-wimmer:014165",
+      "2021-wimmer:014192"
+    ],
+    "records_with_replacements": 537,
+    "field_replacements": 784,
+    "by_field": {
+      "Traducción (es)": 533,
+      "Comentario (es)": 251
+    },
+    "decision_counts": {
+      "corrected": 537,
+      "reviewed_unchanged": 536
+    },
+    "decisions_artifact": "resources/wimmer_review_part1_decisions.json",
+    "scope_note": "All 1,073 flagged records received manual French/Spanish Traducción comparison. Relevant Comentario definition segments and examples were consulted for proposed repairs and doubtful cases. This is targeted candidate assessment, not an exhaustive sentence-by-sentence semantic audit of all comments. Reviewed unchanged means no safe targeted replacement was identified; it is not certification that the entire entry is error-free. The original 98 targeted contextual reviews and 178 proposed replacements are retained. The 975 subsequent assessments are explicitly logged.",
+    "follow_up_24": {
+      "records": [
+        "2021-wimmer:000118",
+        "2021-wimmer:000489",
+        "2021-wimmer:001161",
+        "2021-wimmer:001519",
+        "2021-wimmer:003105",
+        "2021-wimmer:003591",
+        "2021-wimmer:003996",
+        "2021-wimmer:004150",
+        "2021-wimmer:004493",
+        "2021-wimmer:004507",
+        "2021-wimmer:005140",
+        "2021-wimmer:005725",
+        "2021-wimmer:005906",
+        "2021-wimmer:006053",
+        "2021-wimmer:006535",
+        "2021-wimmer:006567",
+        "2021-wimmer:007166",
+        "2021-wimmer:008703",
+        "2021-wimmer:009032",
+        "2021-wimmer:009602",
+        "2021-wimmer:010285",
+        "2021-wimmer:010458",
+        "2021-wimmer:011133",
+        "2021-wimmer:012507"
+      ],
+      "full_french_and_spanish_comments_read": 24,
+      "newly_corrected_records": 22,
+      "confirmed_unchanged_records": 2,
+      "new_field_replacements": 42,
+      "cross_references_read": {
+        "000118": [
+          "2021-wimmer:033042"
+        ],
+        "004493": [
+          "2021-wimmer:035545"
+        ],
+        "004507": [
+          "2021-wimmer:004508"
+        ],
+        "005140": [
+          "2021-wimmer:030277"
+        ],
+        "006535": [
+          "2021-wimmer:006618"
+        ],
+        "008703": [
+          "2021-wimmer:002601",
+          "2021-wimmer:026699"
+        ],
+        "009602": [
+          "2021-wimmer:011472"
+        ],
+        "010285": [
+          "2021-wimmer:010286"
+        ]
+      },
+      "source_uncertainty_record_ids": [
+        "2021-wimmer:005140",
+        "2021-wimmer:005725",
+        "2021-wimmer:006053",
+        "2021-wimmer:009602"
+      ]
+    }
+  },
+  "remaining": {
+    "flagged_candidates_unassessed": 0,
+    "flagged_candidate_ids_unassessed": [],
+    "unresolved_candidates": 0,
+    "unresolved_record_ids": [],
+    "nonflagged_records_not_semantically_reviewed": 13127,
+    "exhaustive_comment_review_complete": false,
+    "estimate": "No flagged candidates remain unassessed or deferred for unread comments. Four records retain explicit source uncertainty (numeral contradiction, original question mark, conjectural bird identification, botanical equivalence); these do not block the supported exact-field repairs. Exhaustive audit of every comment sentence and 13,127 nonflagged records remains outside the completed candidate assessment.",
+    "source_uncertainty_records": 4,
+    "source_uncertainty_record_ids": [
+      "2021-wimmer:005140",
+      "2021-wimmer:005725",
+      "2021-wimmer:006053",
+      "2021-wimmer:009602"
+    ]
+  },
+  "existing_eight": {
+    "verified_unchanged": true,
+    "record_ids": [
+      "2021-wimmer:000628",
+      "2021-wimmer:001067",
+      "2021-wimmer:001407",
+      "2021-wimmer:003384",
+      "2021-wimmer:003465",
+      "2021-wimmer:004044",
+      "2021-wimmer:005438",
+      "2021-wimmer:006167"
+    ],
+    "prior_audit": "resources/wimmer_dictionary_review_changes.json",
+    "included_as_new_replacements": false
+  },
+  "validation": {
+    "exact_before_values_matched": true,
+    "unique_record_field_pairs": true,
+    "only_requested_spanish_fields": true,
+    "existing_nahuatl_bold_spans_preserved": true,
+    "translated_bold_label_exception": "010271 applicatif -> aplicativo",
+    "existing_comment_citation_spans_preserved": true,
+    "corpus_sha256_unchanged": true,
+    "original_178_replacements_retained": true,
+    "decision_ledger_complete": true,
+    "source_sha256_at_validation": "65ac08b13a4e3e57a9b3163a62ba0c6f58fa416916473a9e80cf76a6ebcbcd6b",
+    "field_replacements_validated": 784,
+    "existing_eight_preserved": true,
+    "citation_span_exception": "004257: translated corrupt English gloss To cool algo off; k. to Enfriar algo; k.; attribution retained.",
+    "previous_742_replacements_retained": true,
+    "additional_bold_span_exceptions": {
+      "2021-wimmer:003105": "Translate French prose On allume le feu nouveau...; not Nahuatl.",
+      "2021-wimmer:004150": "Restore source lemma tototl from mistranslated temprano."
+    },
+    "additional_citation_span_exceptions": {
+      "2021-wimmer:004150": "Restore truncated Cod. reference from full French citation: Cod. Flor XI 148r = ECN9, 152 = Sah11, 154."
+    },
+    "all_784_exact_before_values_matched": true,
+    "documented_bold_and_citation_exceptions_only": true
+  },
+  "apply_contract": "Each object is one complete field replacement. Require Fuente and record_id match and current field == before exactly. If mismatched, reject that replacement for re-review; never use fuzzy replacement. This task did not apply any replacements."
+}

@@ -1,0 +1,2307 @@
+{
+  "status": "candidate_review_complete; all flagged contexts reviewed and dispositioned; unflagged records screened only; corpus unchanged",
+  "source": "data/data.jsonl.gz",
+  "source_sha256_before_and_after": "65ac08b13a4e3e57a9b3163a62ba0c6f58fa416916473a9e80cf76a6ebcbcd6b",
+  "source_filter": {
+    "Fuente": "2021 Wimmer",
+    "first_record_id": "2021-wimmer:028401",
+    "last_record_id": "2021-wimmer:042464"
+  },
+  "assigned_records": 14064,
+  "automatically_screened_records": 14064,
+  "initial_screen_unique_candidates": 862,
+  "initial_flag_counts": {
+    "senses": 664,
+    "finite": 184,
+    "lexical": 32,
+    "empty": 2
+  },
+  "full_context_targeted_review_records": 1019,
+  "full_context_review_does_not_mean_all_defects_resolved": true,
+  "proposed_field_changes": 1075,
+  "records_with_proposals": 662,
+  "field_counts": {
+    "Traducción (es)": 531,
+    "Comentario (es)": 544
+  },
+  "not_full_context_reviewed_records": 13045,
+  "initial_candidates_not_full_context_reviewed_count": 0,
+  "method": [
+    "Screened every assigned record for blank Spanish translations, French/Spanish slash-count differences, selected finite-form signals in verbal glosses and selected lexical risk words. Flags are heuristics, not confirmed errors.",
+    "Read all four French/Spanish translation/comment fields in full for 1,018 flagged candidates plus one unflagged record, completing the queue by increasing comment length. Context review does not imply all defects resolved.",
+    "Second full-range automated pass checked both source/Spanish field pairs for blanks, suspicious English/para leads and severe comment-length loss. All additional flags were contextually reviewed.",
+    "Proposals are explicit per-record choices. First-occurrence substitutions in selected definition text deliberately leave finite illustrative sentences intact. A few example translations were semantically corrected while remaining finite.",
+    "No external editions or linguistic claims were independently researched. French source/context in this corpus is the authority for these translation proposals."
+  ],
+  "validation": [
+    "Current before values, exact schema, unique keys, assigned range and context-review membership validated.",
+    "Compressed corpus SHA-256 unchanged.",
+    "All existing bold spans in modified comments remain intact.",
+    "Changed small-tag contents inspected: changes affect glosses/grammatical prose; citation identifiers retained. No reconstruction of pre-existing example/citation misalignment claimed."
+  ],
+  "remaining_work": [
+    "13,045 unflagged records received automated screening only, not full-context review. Unflagged does not mean correct.",
+    "Explicit source ambiguities and residual omitted/misaligned material are listed per record in wimmer_review_part3_dispositions.json. They are dispositions, not pending unseen candidates.",
+    "Existing corrupted Nahuatl strings and citations were not reconstructed; proposals repair only stated Spanish issues. Other defects may remain even in reviewed entries."
+  ],
+  "full_context_reviewed_record_ids": [
+    "2021-wimmer:028401",
+    "2021-wimmer:028409",
+    "2021-wimmer:028411",
+    "2021-wimmer:028414",
+    "2021-wimmer:028418",
+    "2021-wimmer:028440",
+    "2021-wimmer:028460",
+    "2021-wimmer:028466",
+    "2021-wimmer:028476",
+    "2021-wimmer:028498",
+    "2021-wimmer:028500",
+    "2021-wimmer:028558",
+    "2021-wimmer:028561",
+    "2021-wimmer:028573",
+    "2021-wimmer:028590",
+    "2021-wimmer:028591",
+    "2021-wimmer:028592",
+    "2021-wimmer:028593",
+    "2021-wimmer:028596",
+    "2021-wimmer:028601",
+    "2021-wimmer:028608",
+    "2021-wimmer:028609",
+    "2021-wimmer:028610",
+    "2021-wimmer:028625",
+    "2021-wimmer:028632",
+    "2021-wimmer:028636",
+    "2021-wimmer:028642",
+    "2021-wimmer:028644",
+    "2021-wimmer:028648",
+    "2021-wimmer:028660",
+    "2021-wimmer:028668",
+    "2021-wimmer:028669",
+    "2021-wimmer:028702",
+    "2021-wimmer:028706",
+    "2021-wimmer:028713",
+    "2021-wimmer:028715",
+    "2021-wimmer:028718",
+    "2021-wimmer:028727",
+    "2021-wimmer:028728",
+    "2021-wimmer:028739",
+    "2021-wimmer:028743",
+    "2021-wimmer:028753",
+    "2021-wimmer:028767",
+    "2021-wimmer:028771",
+    "2021-wimmer:028775",
+    "2021-wimmer:028780",
+    "2021-wimmer:028784",
+    "2021-wimmer:028802",
+    "2021-wimmer:028807",
+    "2021-wimmer:028828",
+    "2021-wimmer:028831",
+    "2021-wimmer:028861",
+    "2021-wimmer:028878",
+    "2021-wimmer:028884",
+    "2021-wimmer:028891",
+    "2021-wimmer:028892",
+    "2021-wimmer:028908",
+    "2021-wimmer:028932",
+    "2021-wimmer:028945",
+    "2021-wimmer:028961",
+    "2021-wimmer:028963",
+    "2021-wimmer:028973",
+    "2021-wimmer:028984",
+    "2021-wimmer:029000",
+    "2021-wimmer:029007",
+    "2021-wimmer:029031",
+    "2021-wimmer:029034",
+    "2021-wimmer:029035",
+    "2021-wimmer:029066",
+    "2021-wimmer:029080",
+    "2021-wimmer:029083",
+    "2021-wimmer:029085",
+    "2021-wimmer:029087",
+    "2021-wimmer:029093",
+    "2021-wimmer:029097",
+    "2021-wimmer:029116",
+    "2021-wimmer:029127",
+    "2021-wimmer:029135",
+    "2021-wimmer:029148",
+    "2021-wimmer:029154",
+    "2021-wimmer:029167",
+    "2021-wimmer:029173",
+    "2021-wimmer:029197",
+    "2021-wimmer:029198",
+    "2021-wimmer:029202",
+    "2021-wimmer:029207",
+    "2021-wimmer:029209",
+    "2021-wimmer:029241",
+    "2021-wimmer:029243",
+    "2021-wimmer:029247",
+    "2021-wimmer:029259",
+    "2021-wimmer:029261",
+    "2021-wimmer:029266",
+    "2021-wimmer:029268",
+    "2021-wimmer:029274",
+    "2021-wimmer:029279",
+    "2021-wimmer:029281",
+    "2021-wimmer:029303",
+    "2021-wimmer:029320",
+    "2021-wimmer:029323",
+    "2021-wimmer:029328",
+    "2021-wimmer:029358",
+    "2021-wimmer:029360",
+    "2021-wimmer:029369",
+    "2021-wimmer:029374",
+    "2021-wimmer:029376",
+    "2021-wimmer:029387",
+    "2021-wimmer:029402",
+    "2021-wimmer:029421",
+    "2021-wimmer:029430",
+    "2021-wimmer:029436",
+    "2021-wimmer:029447",
+    "2021-wimmer:029451",
+    "2021-wimmer:029452",
+    "2021-wimmer:029468",
+    "2021-wimmer:029470",
+    "2021-wimmer:029479",
+    "2021-wimmer:029483",
+    "2021-wimmer:029488",
+    "2021-wimmer:029493",
+    "2021-wimmer:029500",
+    "2021-wimmer:029514",
+    "2021-wimmer:029515",
+    "2021-wimmer:029518",
+    "2021-wimmer:029527",
+    "2021-wimmer:029533",
+    "2021-wimmer:029537",
+    "2021-wimmer:029544",
+    "2021-wimmer:029549",
+    "2021-wimmer:029552",
+    "2021-wimmer:029561",
+    "2021-wimmer:029571",
+    "2021-wimmer:029589",
+    "2021-wimmer:029591",
+    "2021-wimmer:029603",
+    "2021-wimmer:029605",
+    "2021-wimmer:029615",
+    "2021-wimmer:029624",
+    "2021-wimmer:029646",
+    "2021-wimmer:029650",
+    "2021-wimmer:029664",
+    "2021-wimmer:029673",
+    "2021-wimmer:029687",
+    "2021-wimmer:029710",
+    "2021-wimmer:029716",
+    "2021-wimmer:029732",
+    "2021-wimmer:029739",
+    "2021-wimmer:029742",
+    "2021-wimmer:029766",
+    "2021-wimmer:029771",
+    "2021-wimmer:029794",
+    "2021-wimmer:029795",
+    "2021-wimmer:029807",
+    "2021-wimmer:029826",
+    "2021-wimmer:029828",
+    "2021-wimmer:029831",
+    "2021-wimmer:029839",
+    "2021-wimmer:029843",
+    "2021-wimmer:029844",
+    "2021-wimmer:029873",
+    "2021-wimmer:029874",
+    "2021-wimmer:029891",
+    "2021-wimmer:029894",
+    "2021-wimmer:029927",
+    "2021-wimmer:029935",
+    "2021-wimmer:029938",
+    "2021-wimmer:029975",
+    "2021-wimmer:029992",
+    "2021-wimmer:030000",
+    "2021-wimmer:030005",
+    "2021-wimmer:030014",
+    "2021-wimmer:030023",
+    "2021-wimmer:030035",
+    "2021-wimmer:030039",
+    "2021-wimmer:030055",
+    "2021-wimmer:030062",
+    "2021-wimmer:030063",
+    "2021-wimmer:030071",
+    "2021-wimmer:030080",
+    "2021-wimmer:030097",
+    "2021-wimmer:030100",
+    "2021-wimmer:030131",
+    "2021-wimmer:030137",
+    "2021-wimmer:030148",
+    "2021-wimmer:030176",
+    "2021-wimmer:030236",
+    "2021-wimmer:030252",
+    "2021-wimmer:030256",
+    "2021-wimmer:030257",
+    "2021-wimmer:030273",
+    "2021-wimmer:030296",
+    "2021-wimmer:030303",
+    "2021-wimmer:030305",
+    "2021-wimmer:030313",
+    "2021-wimmer:030317",
+    "2021-wimmer:030322",
+    "2021-wimmer:030326",
+    "2021-wimmer:030329",
+    "2021-wimmer:030340",
+    "2021-wimmer:030352",
+    "2021-wimmer:030385",
+    "2021-wimmer:030386",
+    "2021-wimmer:030432",
+    "2021-wimmer:030460",
+    "2021-wimmer:030462",
+    "2021-wimmer:030464",
+    "2021-wimmer:030469",
+    "2021-wimmer:030491",
+    "2021-wimmer:030506",
+    "2021-wimmer:030547",
+    "2021-wimmer:030569",
+    "2021-wimmer:030570",
+    "2021-wimmer:030571",
+    "2021-wimmer:030572",
+    "2021-wimmer:030582",
+    "2021-wimmer:030602",
+    "2021-wimmer:030605",
+    "2021-wimmer:030619",
+    "2021-wimmer:030627",
+    "2021-wimmer:030630",
+    "2021-wimmer:030631",
+    "2021-wimmer:030643",
+    "2021-wimmer:030647",
+    "2021-wimmer:030657",
+    "2021-wimmer:030699",
+    "2021-wimmer:030730",
+    "2021-wimmer:030751",
+    "2021-wimmer:030771",
+    "2021-wimmer:030772",
+    "2021-wimmer:030777",
+    "2021-wimmer:030779",
+    "2021-wimmer:030781",
+    "2021-wimmer:030782",
+    "2021-wimmer:030795",
+    "2021-wimmer:030800",
+    "2021-wimmer:030809",
+    "2021-wimmer:030827",
+    "2021-wimmer:030839",
+    "2021-wimmer:030846",
+    "2021-wimmer:030861",
+    "2021-wimmer:030876",
+    "2021-wimmer:030891",
+    "2021-wimmer:030892",
+    "2021-wimmer:030897",
+    "2021-wimmer:030903",
+    "2021-wimmer:030905",
+    "2021-wimmer:030913",
+    "2021-wimmer:030924",
+    "2021-wimmer:030946",
+    "2021-wimmer:030955",
+    "2021-wimmer:030958",
+    "2021-wimmer:030976",
+    "2021-wimmer:031004",
+    "2021-wimmer:031036",
+    "2021-wimmer:031052",
+    "2021-wimmer:031056",
+    "2021-wimmer:031067",
+    "2021-wimmer:031069",
+    "2021-wimmer:031111",
+    "2021-wimmer:031120",
+    "2021-wimmer:031140",
+    "2021-wimmer:031162",
+    "2021-wimmer:031200",
+    "2021-wimmer:031220",
+    "2021-wimmer:031223",
+    "2021-wimmer:031254",
+    "2021-wimmer:031268",
+    "2021-wimmer:031271",
+    "2021-wimmer:031298",
+    "2021-wimmer:031337",
+    "2021-wimmer:031340",
+    "2021-wimmer:031364",
+    "2021-wimmer:031392",
+    "2021-wimmer:031396",
+    "2021-wimmer:031414",
+    "2021-wimmer:031422",
+    "2021-wimmer:031428",
+    "2021-wimmer:031445",
+    "2021-wimmer:031453",
+    "2021-wimmer:031467",
+    "2021-wimmer:031508",
+    "2021-wimmer:031510",
+    "2021-wimmer:031511",
+    "2021-wimmer:031520",
+    "2021-wimmer:031527",
+    "2021-wimmer:031530",
+    "2021-wimmer:031549",
+    "2021-wimmer:031562",
+    "2021-wimmer:031581",
+    "2021-wimmer:031584",
+    "2021-wimmer:031609",
+    "2021-wimmer:031630",
+    "2021-wimmer:031632",
+    "2021-wimmer:031666",
+    "2021-wimmer:031669",
+    "2021-wimmer:031680",
+    "2021-wimmer:031710",
+    "2021-wimmer:031752",
+    "2021-wimmer:031765",
+    "2021-wimmer:031766",
+    "2021-wimmer:031808",
+    "2021-wimmer:031831",
+    "2021-wimmer:031848",
+    "2021-wimmer:031860",
+    "2021-wimmer:031911",
+    "2021-wimmer:031914",
+    "2021-wimmer:031931",
+    "2021-wimmer:031961",
+    "2021-wimmer:032008",
+    "2021-wimmer:032013",
+    "2021-wimmer:032087",
+    "2021-wimmer:032132",
+    "2021-wimmer:032137",
+    "2021-wimmer:032142",
+    "2021-wimmer:032153",
+    "2021-wimmer:032161",
+    "2021-wimmer:032166",
+    "2021-wimmer:032177",
+    "2021-wimmer:032192",
+    "2021-wimmer:032194",
+    "2021-wimmer:032199",
+    "2021-wimmer:032202",
+    "2021-wimmer:032207",
+    "2021-wimmer:032216",
+    "2021-wimmer:032221",
+    "2021-wimmer:032238",
+    "2021-wimmer:032254",
+    "2021-wimmer:032258",
+    "2021-wimmer:032309",
+    "2021-wimmer:032338",
+    "2021-wimmer:032355",
+    "2021-wimmer:032358",
+    "2021-wimmer:032366",
+    "2021-wimmer:032386",
+    "2021-wimmer:032395",
+    "2021-wimmer:032397",
+    "2021-wimmer:032411",
+    "2021-wimmer:032413",
+    "2021-wimmer:032422",
+    "2021-wimmer:032429",
+    "2021-wimmer:032463",
+    "2021-wimmer:032469",
+    "2021-wimmer:032471",
+    "2021-wimmer:032485",
+    "2021-wimmer:032492",
+    "2021-wimmer:032504",
+    "2021-wimmer:032534",
+    "2021-wimmer:032540",
+    "2021-wimmer:032541",
+    "2021-wimmer:032551",
+    "2021-wimmer:032574",
+    "2021-wimmer:032582",
+    "2021-wimmer:032662",
+    "2021-wimmer:032703",
+    "2021-wimmer:032708",
+    "2021-wimmer:032730",
+    "2021-wimmer:032763",
+    "2021-wimmer:032781",
+    "2021-wimmer:032810",
+    "2021-wimmer:032876",
+    "2021-wimmer:032930",
+    "2021-wimmer:032977",
+    "2021-wimmer:033015",
+    "2021-wimmer:033051",
+    "2021-wimmer:033057",
+    "2021-wimmer:033063",
+    "2021-wimmer:033066",
+    "2021-wimmer:033073",
+    "2021-wimmer:033088",
+    "2021-wimmer:033092",
+    "2021-wimmer:033110",
+    "2021-wimmer:033111",
+    "2021-wimmer:033118",
+    "2021-wimmer:033119",
+    "2021-wimmer:033126",
+    "2021-wimmer:033137",
+    "2021-wimmer:033138",
+    "2021-wimmer:033192",
+    "2021-wimmer:033214",
+    "2021-wimmer:033264",
+    "2021-wimmer:033342",
+    "2021-wimmer:033411",
+    "2021-wimmer:033437",
+    "2021-wimmer:033451",
+    "2021-wimmer:033468",
+    "2021-wimmer:033470",
+    "2021-wimmer:033487",
+    "2021-wimmer:033495",
+    "2021-wimmer:033500",
+    "2021-wimmer:033502",
+    "2021-wimmer:033573",
+    "2021-wimmer:033584",
+    "2021-wimmer:033594",
+    "2021-wimmer:033612",
+    "2021-wimmer:033629",
+    "2021-wimmer:033630",
+    "2021-wimmer:033633",
+    "2021-wimmer:033644",
+    "2021-wimmer:033668",
+    "2021-wimmer:033669",
+    "2021-wimmer:033672",
+    "2021-wimmer:033673",
+    "2021-wimmer:033676",
+    "2021-wimmer:033685",
+    "2021-wimmer:033690",
+    "2021-wimmer:033698",
+    "2021-wimmer:033708",
+    "2021-wimmer:033720",
+    "2021-wimmer:033734",
+    "2021-wimmer:033739",
+    "2021-wimmer:033740",
+    "2021-wimmer:033745",
+    "2021-wimmer:033795",
+    "2021-wimmer:033828",
+    "2021-wimmer:033844",
+    "2021-wimmer:033845",
+    "2021-wimmer:033881",
+    "2021-wimmer:033902",
+    "2021-wimmer:033910",
+    "2021-wimmer:033911",
+    "2021-wimmer:033919",
+    "2021-wimmer:033928",
+    "2021-wimmer:033958",
+    "2021-wimmer:033959",
+    "2021-wimmer:033964",
+    "2021-wimmer:033970",
+    "2021-wimmer:033978",
+    "2021-wimmer:033979",
+    "2021-wimmer:033983",
+    "2021-wimmer:033993",
+    "2021-wimmer:034001",
+    "2021-wimmer:034011",
+    "2021-wimmer:034022",
+    "2021-wimmer:034033",
+    "2021-wimmer:034047",
+    "2021-wimmer:034051",
+    "2021-wimmer:034056",
+    "2021-wimmer:034088",
+    "2021-wimmer:034185",
+    "2021-wimmer:034193",
+    "2021-wimmer:034200",
+    "2021-wimmer:034203",
+    "2021-wimmer:034204",
+    "2021-wimmer:034207",
+    "2021-wimmer:034222",
+    "2021-wimmer:034226",
+    "2021-wimmer:034246",
+    "2021-wimmer:034247",
+    "2021-wimmer:034248",
+    "2021-wimmer:034278",
+    "2021-wimmer:034282",
+    "2021-wimmer:034291",
+    "2021-wimmer:034305",
+    "2021-wimmer:034328",
+    "2021-wimmer:034428",
+    "2021-wimmer:034432",
+    "2021-wimmer:034453",
+    "2021-wimmer:034502",
+    "2021-wimmer:034566",
+    "2021-wimmer:034603",
+    "2021-wimmer:034605",
+    "2021-wimmer:034607",
+    "2021-wimmer:034623",
+    "2021-wimmer:034625",
+    "2021-wimmer:034627",
+    "2021-wimmer:034640",
+    "2021-wimmer:034652",
+    "2021-wimmer:034655",
+    "2021-wimmer:034659",
+    "2021-wimmer:034661",
+    "2021-wimmer:034673",
+    "2021-wimmer:034675",
+    "2021-wimmer:034677",
+    "2021-wimmer:034695",
+    "2021-wimmer:034696",
+    "2021-wimmer:034705",
+    "2021-wimmer:034706",
+    "2021-wimmer:034710",
+    "2021-wimmer:034729",
+    "2021-wimmer:034735",
+    "2021-wimmer:034747",
+    "2021-wimmer:034767",
+    "2021-wimmer:034768",
+    "2021-wimmer:034794",
+    "2021-wimmer:034799",
+    "2021-wimmer:034828",
+    "2021-wimmer:034835",
+    "2021-wimmer:034844",
+    "2021-wimmer:034847",
+    "2021-wimmer:034850",
+    "2021-wimmer:034932",
+    "2021-wimmer:034965",
+    "2021-wimmer:034973",
+    "2021-wimmer:034992",
+    "2021-wimmer:034996",
+    "2021-wimmer:035007",
+    "2021-wimmer:035010",
+    "2021-wimmer:035030",
+    "2021-wimmer:035038",
+    "2021-wimmer:035042",
+    "2021-wimmer:035073",
+    "2021-wimmer:035089",
+    "2021-wimmer:035090",
+    "2021-wimmer:035092",
+    "2021-wimmer:035149",
+    "2021-wimmer:035180",
+    "2021-wimmer:035181",
+    "2021-wimmer:035185",
+    "2021-wimmer:035208",
+    "2021-wimmer:035219",
+    "2021-wimmer:035241",
+    "2021-wimmer:035290",
+    "2021-wimmer:035294",
+    "2021-wimmer:035311",
+    "2021-wimmer:035327",
+    "2021-wimmer:035358",
+    "2021-wimmer:035359",
+    "2021-wimmer:035367",
+    "2021-wimmer:035379",
+    "2021-wimmer:035392",
+    "2021-wimmer:035396",
+    "2021-wimmer:035397",
+    "2021-wimmer:035434",
+    "2021-wimmer:035440",
+    "2021-wimmer:035442",
+    "2021-wimmer:035448",
+    "2021-wimmer:035450",
+    "2021-wimmer:035451",
+    "2021-wimmer:035471",
+    "2021-wimmer:035492",
+    "2021-wimmer:035496",
+    "2021-wimmer:035499",
+    "2021-wimmer:035500",
+    "2021-wimmer:035509",
+    "2021-wimmer:035533",
+    "2021-wimmer:035545",
+    "2021-wimmer:035578",
+    "2021-wimmer:035580",
+    "2021-wimmer:035603",
+    "2021-wimmer:035614",
+    "2021-wimmer:035637",
+    "2021-wimmer:035695",
+    "2021-wimmer:035701",
+    "2021-wimmer:035703",
+    "2021-wimmer:035724",
+    "2021-wimmer:035736",
+    "2021-wimmer:035737",
+    "2021-wimmer:035746",
+    "2021-wimmer:035756",
+    "2021-wimmer:035758",
+    "2021-wimmer:035762",
+    "2021-wimmer:035763",
+    "2021-wimmer:035777",
+    "2021-wimmer:035778",
+    "2021-wimmer:035781",
+    "2021-wimmer:035793",
+    "2021-wimmer:035802",
+    "2021-wimmer:035805",
+    "2021-wimmer:035808",
+    "2021-wimmer:035817",
+    "2021-wimmer:035837",
+    "2021-wimmer:035840",
+    "2021-wimmer:035843",
+    "2021-wimmer:035870",
+    "2021-wimmer:035872",
+    "2021-wimmer:035893",
+    "2021-wimmer:035896",
+    "2021-wimmer:035921",
+    "2021-wimmer:035939",
+    "2021-wimmer:035964",
+    "2021-wimmer:035974",
+    "2021-wimmer:036006",
+    "2021-wimmer:036029",
+    "2021-wimmer:036043",
+    "2021-wimmer:036044",
+    "2021-wimmer:036048",
+    "2021-wimmer:036049",
+    "2021-wimmer:036069",
+    "2021-wimmer:036070",
+    "2021-wimmer:036079",
+    "2021-wimmer:036112",
+    "2021-wimmer:036115",
+    "2021-wimmer:036119",
+    "2021-wimmer:036155",
+    "2021-wimmer:036164",
+    "2021-wimmer:036168",
+    "2021-wimmer:036194",
+    "2021-wimmer:036201",
+    "2021-wimmer:036232",
+    "2021-wimmer:036248",
+    "2021-wimmer:036289",
+    "2021-wimmer:036290",
+    "2021-wimmer:036305",
+    "2021-wimmer:036306",
+    "2021-wimmer:036307",
+    "2021-wimmer:036311",
+    "2021-wimmer:036339",
+    "2021-wimmer:036341",
+    "2021-wimmer:036342",
+    "2021-wimmer:036345",
+    "2021-wimmer:036356",
+    "2021-wimmer:036359",
+    "2021-wimmer:036367",
+    "2021-wimmer:036383",
+    "2021-wimmer:036388",
+    "2021-wimmer:036431",
+    "2021-wimmer:036460",
+    "2021-wimmer:036464",
+    "2021-wimmer:036481",
+    "2021-wimmer:036493",
+    "2021-wimmer:036498",
+    "2021-wimmer:036506",
+    "2021-wimmer:036508",
+    "2021-wimmer:036521",
+    "2021-wimmer:036545",
+    "2021-wimmer:036558",
+    "2021-wimmer:036568",
+    "2021-wimmer:036581",
+    "2021-wimmer:036589",
+    "2021-wimmer:036609",
+    "2021-wimmer:036663",
+    "2021-wimmer:036691",
+    "2021-wimmer:036693",
+    "2021-wimmer:036694",
+    "2021-wimmer:036702",
+    "2021-wimmer:036740",
+    "2021-wimmer:036817",
+    "2021-wimmer:036824",
+    "2021-wimmer:036837",
+    "2021-wimmer:036877",
+    "2021-wimmer:036878",
+    "2021-wimmer:036903",
+    "2021-wimmer:036912",
+    "2021-wimmer:036917",
+    "2021-wimmer:036929",
+    "2021-wimmer:036930",
+    "2021-wimmer:036942",
+    "2021-wimmer:037009",
+    "2021-wimmer:037055",
+    "2021-wimmer:037079",
+    "2021-wimmer:037091",
+    "2021-wimmer:037103",
+    "2021-wimmer:037116",
+    "2021-wimmer:037123",
+    "2021-wimmer:037136",
+    "2021-wimmer:037137",
+    "2021-wimmer:037138",
+    "2021-wimmer:037146",
+    "2021-wimmer:037149",
+    "2021-wimmer:037161",
+    "2021-wimmer:037166",
+    "2021-wimmer:037176",
+    "2021-wimmer:037183",
+    "2021-wimmer:037202",
+    "2021-wimmer:037207",
+    "2021-wimmer:037222",
+    "2021-wimmer:037223",
+    "2021-wimmer:037251",
+    "2021-wimmer:037258",
+    "2021-wimmer:037323",
+    "2021-wimmer:037333",
+    "2021-wimmer:037335",
+    "2021-wimmer:037341",
+    "2021-wimmer:037353",
+    "2021-wimmer:037367",
+    "2021-wimmer:037369",
+    "2021-wimmer:037420",
+    "2021-wimmer:037438",
+    "2021-wimmer:037440",
+    "2021-wimmer:037443",
+    "2021-wimmer:037455",
+    "2021-wimmer:037457",
+    "2021-wimmer:037482",
+    "2021-wimmer:037488",
+    "2021-wimmer:037495",
+    "2021-wimmer:037562",
+    "2021-wimmer:037564",
+    "2021-wimmer:037568",
+    "2021-wimmer:037577",
+    "2021-wimmer:037601",
+    "2021-wimmer:037614",
+    "2021-wimmer:037630",
+    "2021-wimmer:037633",
+    "2021-wimmer:037661",
+    "2021-wimmer:037704",
+    "2021-wimmer:037712",
+    "2021-wimmer:037724",
+    "2021-wimmer:037732",
+    "2021-wimmer:037792",
+    "2021-wimmer:037797",
+    "2021-wimmer:037799",
+    "2021-wimmer:037802",
+    "2021-wimmer:037845",
+    "2021-wimmer:037871",
+    "2021-wimmer:037876",
+    "2021-wimmer:037877",
+    "2021-wimmer:037900",
+    "2021-wimmer:037925",
+    "2021-wimmer:037938",
+    "2021-wimmer:037950",
+    "2021-wimmer:037961",
+    "2021-wimmer:037967",
+    "2021-wimmer:037970",
+    "2021-wimmer:037972",
+    "2021-wimmer:037985",
+    "2021-wimmer:037994",
+    "2021-wimmer:037996",
+    "2021-wimmer:038002",
+    "2021-wimmer:038026",
+    "2021-wimmer:038031",
+    "2021-wimmer:038110",
+    "2021-wimmer:038117",
+    "2021-wimmer:038148",
+    "2021-wimmer:038212",
+    "2021-wimmer:038215",
+    "2021-wimmer:038243",
+    "2021-wimmer:038365",
+    "2021-wimmer:038367",
+    "2021-wimmer:038387",
+    "2021-wimmer:038453",
+    "2021-wimmer:038462",
+    "2021-wimmer:038474",
+    "2021-wimmer:038479",
+    "2021-wimmer:038482",
+    "2021-wimmer:038501",
+    "2021-wimmer:038507",
+    "2021-wimmer:038532",
+    "2021-wimmer:038556",
+    "2021-wimmer:038598",
+    "2021-wimmer:038602",
+    "2021-wimmer:038622",
+    "2021-wimmer:038637",
+    "2021-wimmer:038639",
+    "2021-wimmer:038643",
+    "2021-wimmer:038650",
+    "2021-wimmer:038665",
+    "2021-wimmer:038669",
+    "2021-wimmer:038674",
+    "2021-wimmer:038677",
+    "2021-wimmer:038694",
+    "2021-wimmer:038702",
+    "2021-wimmer:038706",
+    "2021-wimmer:038712",
+    "2021-wimmer:038718",
+    "2021-wimmer:038720",
+    "2021-wimmer:038730",
+    "2021-wimmer:038731",
+    "2021-wimmer:038735",
+    "2021-wimmer:038738",
+    "2021-wimmer:038744",
+    "2021-wimmer:038749",
+    "2021-wimmer:038777",
+    "2021-wimmer:038789",
+    "2021-wimmer:038803",
+    "2021-wimmer:038806",
+    "2021-wimmer:038840",
+    "2021-wimmer:038842",
+    "2021-wimmer:038851",
+    "2021-wimmer:038873",
+    "2021-wimmer:038893",
+    "2021-wimmer:038906",
+    "2021-wimmer:038913",
+    "2021-wimmer:038918",
+    "2021-wimmer:038938",
+    "2021-wimmer:038939",
+    "2021-wimmer:038973",
+    "2021-wimmer:039008",
+    "2021-wimmer:039015",
+    "2021-wimmer:039031",
+    "2021-wimmer:039036",
+    "2021-wimmer:039137",
+    "2021-wimmer:039173",
+    "2021-wimmer:039198",
+    "2021-wimmer:039201",
+    "2021-wimmer:039215",
+    "2021-wimmer:039226",
+    "2021-wimmer:039244",
+    "2021-wimmer:039276",
+    "2021-wimmer:039279",
+    "2021-wimmer:039328",
+    "2021-wimmer:039385",
+    "2021-wimmer:039426",
+    "2021-wimmer:039445",
+    "2021-wimmer:039447",
+    "2021-wimmer:039450",
+    "2021-wimmer:039456",
+    "2021-wimmer:039473",
+    "2021-wimmer:039489",
+    "2021-wimmer:039497",
+    "2021-wimmer:039501",
+    "2021-wimmer:039502",
+    "2021-wimmer:039503",
+    "2021-wimmer:039523",
+    "2021-wimmer:039529",
+    "2021-wimmer:039539",
+    "2021-wimmer:039548",
+    "2021-wimmer:039558",
+    "2021-wimmer:039576",
+    "2021-wimmer:039611",
+    "2021-wimmer:039617",
+    "2021-wimmer:039627",
+    "2021-wimmer:039632",
+    "2021-wimmer:039654",
+    "2021-wimmer:039663",
+    "2021-wimmer:039669",
+    "2021-wimmer:039670",
+    "2021-wimmer:039675",
+    "2021-wimmer:039695",
+    "2021-wimmer:039697",
+    "2021-wimmer:039711",
+    "2021-wimmer:039743",
+    "2021-wimmer:039747",
+    "2021-wimmer:039774",
+    "2021-wimmer:039789",
+    "2021-wimmer:039796",
+    "2021-wimmer:039800",
+    "2021-wimmer:039834",
+    "2021-wimmer:039845",
+    "2021-wimmer:039848",
+    "2021-wimmer:039859",
+    "2021-wimmer:039876",
+    "2021-wimmer:039878",
+    "2021-wimmer:039897",
+    "2021-wimmer:039900",
+    "2021-wimmer:039920",
+    "2021-wimmer:039921",
+    "2021-wimmer:039930",
+    "2021-wimmer:039944",
+    "2021-wimmer:039956",
+    "2021-wimmer:039967",
+    "2021-wimmer:039975",
+    "2021-wimmer:040009",
+    "2021-wimmer:040051",
+    "2021-wimmer:040055",
+    "2021-wimmer:040077",
+    "2021-wimmer:040102",
+    "2021-wimmer:040137",
+    "2021-wimmer:040150",
+    "2021-wimmer:040160",
+    "2021-wimmer:040204",
+    "2021-wimmer:040228",
+    "2021-wimmer:040232",
+    "2021-wimmer:040235",
+    "2021-wimmer:040241",
+    "2021-wimmer:040261",
+    "2021-wimmer:040270",
+    "2021-wimmer:040288",
+    "2021-wimmer:040307",
+    "2021-wimmer:040311",
+    "2021-wimmer:040318",
+    "2021-wimmer:040332",
+    "2021-wimmer:040336",
+    "2021-wimmer:040339",
+    "2021-wimmer:040341",
+    "2021-wimmer:040345",
+    "2021-wimmer:040366",
+    "2021-wimmer:040370",
+    "2021-wimmer:040372",
+    "2021-wimmer:040377",
+    "2021-wimmer:040379",
+    "2021-wimmer:040393",
+    "2021-wimmer:040399",
+    "2021-wimmer:040416",
+    "2021-wimmer:040472",
+    "2021-wimmer:040493",
+    "2021-wimmer:040502",
+    "2021-wimmer:040510",
+    "2021-wimmer:040516",
+    "2021-wimmer:040524",
+    "2021-wimmer:040541",
+    "2021-wimmer:040553",
+    "2021-wimmer:040575",
+    "2021-wimmer:040585",
+    "2021-wimmer:040587",
+    "2021-wimmer:040588",
+    "2021-wimmer:040599",
+    "2021-wimmer:040601",
+    "2021-wimmer:040604",
+    "2021-wimmer:040616",
+    "2021-wimmer:040619",
+    "2021-wimmer:040641",
+    "2021-wimmer:040660",
+    "2021-wimmer:040670",
+    "2021-wimmer:040705",
+    "2021-wimmer:040713",
+    "2021-wimmer:040725",
+    "2021-wimmer:040738",
+    "2021-wimmer:040741",
+    "2021-wimmer:040749",
+    "2021-wimmer:040780",
+    "2021-wimmer:040781",
+    "2021-wimmer:040791",
+    "2021-wimmer:040800",
+    "2021-wimmer:040802",
+    "2021-wimmer:040806",
+    "2021-wimmer:040808",
+    "2021-wimmer:040832",
+    "2021-wimmer:040885",
+    "2021-wimmer:040927",
+    "2021-wimmer:040932",
+    "2021-wimmer:040947",
+    "2021-wimmer:041002",
+    "2021-wimmer:041009",
+    "2021-wimmer:041013",
+    "2021-wimmer:041037",
+    "2021-wimmer:041055",
+    "2021-wimmer:041065",
+    "2021-wimmer:041070",
+    "2021-wimmer:041071",
+    "2021-wimmer:041076",
+    "2021-wimmer:041080",
+    "2021-wimmer:041084",
+    "2021-wimmer:041086",
+    "2021-wimmer:041087",
+    "2021-wimmer:041094",
+    "2021-wimmer:041101",
+    "2021-wimmer:041138",
+    "2021-wimmer:041146",
+    "2021-wimmer:041151",
+    "2021-wimmer:041155",
+    "2021-wimmer:041159",
+    "2021-wimmer:041204",
+    "2021-wimmer:041216",
+    "2021-wimmer:041236",
+    "2021-wimmer:041244",
+    "2021-wimmer:041255",
+    "2021-wimmer:041261",
+    "2021-wimmer:041302",
+    "2021-wimmer:041303",
+    "2021-wimmer:041304",
+    "2021-wimmer:041306",
+    "2021-wimmer:041318",
+    "2021-wimmer:041330",
+    "2021-wimmer:041332",
+    "2021-wimmer:041351",
+    "2021-wimmer:041359",
+    "2021-wimmer:041393",
+    "2021-wimmer:041400",
+    "2021-wimmer:041401",
+    "2021-wimmer:041420",
+    "2021-wimmer:041459",
+    "2021-wimmer:041466",
+    "2021-wimmer:041469",
+    "2021-wimmer:041470",
+    "2021-wimmer:041473",
+    "2021-wimmer:041486",
+    "2021-wimmer:041503",
+    "2021-wimmer:041530",
+    "2021-wimmer:041534",
+    "2021-wimmer:041591",
+    "2021-wimmer:041594",
+    "2021-wimmer:041597",
+    "2021-wimmer:041598",
+    "2021-wimmer:041611",
+    "2021-wimmer:041624",
+    "2021-wimmer:041653",
+    "2021-wimmer:041667",
+    "2021-wimmer:041669",
+    "2021-wimmer:041695",
+    "2021-wimmer:041706",
+    "2021-wimmer:041715",
+    "2021-wimmer:041738",
+    "2021-wimmer:041743",
+    "2021-wimmer:041758",
+    "2021-wimmer:041775",
+    "2021-wimmer:041826",
+    "2021-wimmer:041831",
+    "2021-wimmer:041834",
+    "2021-wimmer:041852",
+    "2021-wimmer:041855",
+    "2021-wimmer:041856",
+    "2021-wimmer:041880",
+    "2021-wimmer:041900",
+    "2021-wimmer:041901",
+    "2021-wimmer:041914",
+    "2021-wimmer:041924",
+    "2021-wimmer:041925",
+    "2021-wimmer:041965",
+    "2021-wimmer:041966",
+    "2021-wimmer:041967",
+    "2021-wimmer:041975",
+    "2021-wimmer:041976",
+    "2021-wimmer:042012",
+    "2021-wimmer:042024",
+    "2021-wimmer:042052",
+    "2021-wimmer:042060",
+    "2021-wimmer:042061",
+    "2021-wimmer:042069",
+    "2021-wimmer:042095",
+    "2021-wimmer:042126",
+    "2021-wimmer:042180",
+    "2021-wimmer:042191",
+    "2021-wimmer:042192",
+    "2021-wimmer:042194",
+    "2021-wimmer:042195",
+    "2021-wimmer:042211",
+    "2021-wimmer:042212",
+    "2021-wimmer:042218",
+    "2021-wimmer:042224",
+    "2021-wimmer:042243",
+    "2021-wimmer:042245",
+    "2021-wimmer:042250",
+    "2021-wimmer:042260",
+    "2021-wimmer:042263",
+    "2021-wimmer:042300",
+    "2021-wimmer:042304",
+    "2021-wimmer:042325",
+    "2021-wimmer:042334",
+    "2021-wimmer:042344",
+    "2021-wimmer:042364",
+    "2021-wimmer:042365",
+    "2021-wimmer:042397",
+    "2021-wimmer:042402",
+    "2021-wimmer:042415",
+    "2021-wimmer:042418",
+    "2021-wimmer:042428",
+    "2021-wimmer:042449",
+    "2021-wimmer:042456",
+    "2021-wimmer:042464"
+  ],
+  "initial_candidates_not_full_context_reviewed": [],
+  "additional_comment_screen_flags": [
+    {
+      "record_id": "2021-wimmer:028409",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:028411",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:028414",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:028476",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:028558",
+      "flags": [
+        "comment: length under 45% of source"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:028609",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:028632",
+      "flags": [
+        "comment: length under 45% of source"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:028660",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:028715",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:028718",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:028728",
+      "flags": [
+        "comment: length under 45% of source"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:028753",
+      "flags": [
+        "comment: length under 45% of source"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:028828",
+      "flags": [
+        "comment: length under 45% of source"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:028831",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:028892",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:028908",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:028961",
+      "flags": [
+        "comment: length under 45% of source"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:028973",
+      "flags": [
+        "comment: length under 45% of source"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:028984",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:029031",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:029034",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:029035",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:029083",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:029093",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:029148",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:029154",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:029198",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:029202",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:029207",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:029320",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:029328",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:029358",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:029360",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:029369",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:029376",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:029387",
+      "flags": [
+        "comment: length under 45% of source"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:029488",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:029493",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:029603",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:029605",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:029650",
+      "flags": [
+        "comment: length under 45% of source"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:029716",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:029766",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:029807",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:029826",
+      "flags": [
+        "comment: length under 45% of source"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:030005",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:030023",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:030035",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:030137",
+      "flags": [
+        "comment: length under 45% of source"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:030176",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:030313",
+      "flags": [
+        "comment: length under 45% of source"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:030385",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:030386",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:030460",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:030464",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:030602",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:030605",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:030643",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:030751",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:030800",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:030827",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:030892",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:031271",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:031396",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:031445",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:031508",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:031527",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:031530",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:031632",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:031666",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:032137",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:032207",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:032397",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:032485",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:032504",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:032540",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:032763",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:033057",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:033088",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:033111",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:033119",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:033126",
+      "flags": [
+        "comment: length under 45% of source"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:033138",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:033411",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:033487",
+      "flags": [
+        "comment: length under 45% of source"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:033594",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:033668",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:033669",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:033672",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:033676",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:033708",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:033720",
+      "flags": [
+        "comment: length under 45% of source"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:033734",
+      "flags": [
+        "comment: length under 45% of source"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:033828",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:033902",
+      "flags": [
+        "comment: length under 45% of source"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:033911",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:034022",
+      "flags": [
+        "comment: length under 45% of source"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:034047",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:034200",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:034203",
+      "flags": [
+        "comment: length under 45% of source"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:034222",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:034282",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:034291",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:034432",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:034747",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:034767",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:034768",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:034828",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:035030",
+      "flags": [
+        "comment: length under 45% of source"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:035038",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:035311",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:035450",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:035533",
+      "flags": [
+        "Traducción (es): empty"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:035578",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:035603",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:035637",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:035756",
+      "flags": [
+        "comment: length under 45% of source"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:035778",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:035808",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:035870",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:035921",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:035964",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:035974",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:036006",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:036069",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:036070",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:036112",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:036164",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:036232",
+      "flags": [
+        "comment: length under 45% of source"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:036248",
+      "flags": [
+        "comment: length under 45% of source"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:036289",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:036290",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:036339",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:036345",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:036359",
+      "flags": [
+        "comment: length under 45% of source"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:036388",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:036663",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:036837",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:036903",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:036942",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:037009",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:037103",
+      "flags": [
+        "comment: length under 45% of source"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:037146",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:037166",
+      "flags": [
+        "comment: length under 45% of source"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:037176",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:037207",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:037367",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:037457",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:037482",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:037562",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:037661",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:037724",
+      "flags": [
+        "comment: length under 45% of source"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:037732",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:037797",
+      "flags": [
+        "comment: length under 45% of source"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:037802",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:037925",
+      "flags": [
+        "comment: length under 45% of source"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:037994",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:038243",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:038367",
+      "flags": [
+        "comment: length under 45% of source"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:038479",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:038622",
+      "flags": [
+        "comment: length under 45% of source"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:038674",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:038694",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:038706",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:038749",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:038842",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:038873",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:038906",
+      "flags": [
+        "comment: length under 45% of source"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:039201",
+      "flags": [
+        "comment: length under 45% of source"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:039328",
+      "flags": [
+        "comment: length under 45% of source"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:039473",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:039501",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:039502",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:039539",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:039669",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:039796",
+      "flags": [
+        "comment: length under 45% of source"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:039834",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:039876",
+      "flags": [
+        "Traducción (es): empty"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:039878",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:039930",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:039967",
+      "flags": [
+        "comment: length under 45% of source"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:040051",
+      "flags": [
+        "comment: length under 45% of source"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:040339",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:040502",
+      "flags": [
+        "comment: length under 45% of source"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:040516",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:040524",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:040585",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:040588",
+      "flags": [
+        "comment: length under 45% of source"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:040800",
+      "flags": [
+        "comment: length under 45% of source"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:040885",
+      "flags": [
+        "comment: length under 45% of source"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:041076",
+      "flags": [
+        "comment: length under 45% of source"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:041151",
+      "flags": [
+        "comment: length under 45% of source"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:041155",
+      "flags": [
+        "comment: length under 45% of source"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:041216",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:041255",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:041393",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:041669",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:041738",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:041976",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:042192",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:042195",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:042263",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    },
+    {
+      "record_id": "2021-wimmer:042402",
+      "flags": [
+        "comment: possible untranslated English or para-definition"
+      ]
+    }
+  ],
+  "all_flagged_unique_records": 1018,
+  "flagged_full_context_reviewed": 1018,
+  "flagged_pending_count": 0,
+  "flagged_pending_record_ids": [],
+  "unflagged_screened_only_count": 13045,
+  "review_cursor": {
+    "queue": "pending_shortest",
+    "next_index": 644,
+    "queue_length": 644
+  },
+  "disposition_file": "resources/wimmer_review_part3_dispositions.json",
+  "disposition_counts": {
+    "reviewed_with_proposals": 631,
+    "reviewed_no_change_proposed": 339,
+    "reviewed_with_explicit_reservations": 48
+  },
+  "source_ambiguity_records": 21,
+  "residual_text_or_alignment_records": 28
+}
