@@ -20,7 +20,7 @@
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="icon.svg" />
   <title data-i18n="title">Base de datos náhuatl</title>
-  <link rel="stylesheet" href="style.css?v=css-icons-review-5" />
+  <link rel="stylesheet" href="style.css?v=filter-control-match-condition-1" />
 </head>
 <body>
   <svg class="icon-sprite" aria-hidden="true" focusable="false">
@@ -57,9 +57,9 @@
       <path d="m14 16 3 3 3-3" />
     </symbol>
     <symbol id="icon-sort" viewBox="0 0 24 24">
-      <path d="M7 8h10" />
-      <path d="M9 12h6" />
-      <path d="M11 16h2" />
+      <path d="M5 7h14" />
+      <path d="M7 12h10" />
+      <path d="M9 17h6" />
     </symbol>
     <symbol id="icon-sort-up" viewBox="0 0 24 24">
       <path d="M7 17h10" />
@@ -295,13 +295,6 @@
       <circle cx="9" cy="12" r="5" />
       <circle cx="15" cy="12" r="5" />
     </symbol>
-    <symbol id="icon-isolate" viewBox="0 0 24 24">
-      <path d="M5 9V5h4" />
-      <path d="M19 9V5h-4" />
-      <path d="M5 15v4h4" />
-      <path d="M19 15v4h-4" />
-      <circle cx="12" cy="12" r="2.5" />
-    </symbol>
     <symbol id="icon-image" viewBox="0 0 24 24">
       <rect x="4" y="5" width="16" height="14" rx="2" />
       <path d="M7 16l4-4 3 3 2-2 3 3" />
@@ -389,11 +382,12 @@
           <div class="filter-card-head">
             <h2 data-i18n="filter.title">Filtro</h2>
             <div class="card-head-actions">
-            <button type="button" class="card-collapse-toggle" data-card-collapse="filter" data-i18n-aria-label="card.minimize" data-i18n-title="card.minimize" aria-expanded="true" aria-controls="realFilterEditor filterHelpText" aria-label="Minimizar filtro" title="Minimizar filtro">−</button>
-            <button type="button" class="filter-help-toggle mobile-icon-btn" data-filter-help-toggle aria-label="Guía de filtros" title="Guía de filtros">
-              <svg class="mobile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-question"></use></svg>
-              <span class="btn-label mobile-icon-label" data-i18n="filter.help">Ayuda</span>
-            </button>
+              <button type="button" class="filter-options-toggle" data-filter-options-toggle data-i18n="filter.options" aria-controls="filterOptions" aria-expanded="false">Opciones</button>
+              <button type="button" class="card-collapse-toggle" data-card-collapse="filter" data-i18n-aria-label="card.minimize" data-i18n-title="card.minimize" aria-expanded="true" aria-controls="realFilterEditor filterHelpText" aria-label="Minimizar filtro" title="Minimizar filtro">−</button>
+              <button type="button" class="filter-help-toggle mobile-icon-btn" data-filter-help-toggle aria-label="Guía de filtros" title="Guía de filtros">
+                <svg class="mobile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-question"></use></svg>
+                <span class="btn-label mobile-icon-label" data-i18n="filter.help">Ayuda</span>
+              </button>
             </div>
           </div>
           <div class="real-filter-editor" id="realFilterEditor">
@@ -408,6 +402,23 @@
               <button id="realApply" type="button">Buscar</button>
             </div>
             <select id="realInner" class="sr-only" tabindex="-1" aria-hidden="true"><option value="AND">Y</option><option value="OR">O</option></select>
+          </div>
+          <div class="filter-options" id="filterOptions">
+              <div class="search-layer-field" id="searchLayerOptions">
+              <span class="search-layer-label" data-i18n="search.layer.label">Buscar capa</span>
+              <div class="search-layer-toggle" role="group" aria-label="Buscar en capa de traducción/comentario: Ambas / Revisada / Transcrita" data-i18n-aria-label="search.layer.title">
+                <button type="button" class="search-layer-btn active mobile-icon-btn mobile-label-on" data-search-layer="both" aria-pressed="true" data-i18n="search.layer.both" data-i18n-title="search.layer.both"><svg class="mobile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-all"></use></svg><span class="btn-label mobile-icon-label">Ambas</span></button>
+                <button type="button" class="search-layer-btn mobile-icon-btn mobile-label-on" data-search-layer="normalized" aria-pressed="false" data-i18n="search.layer.normalized" data-i18n-title="search.layer.normalized"><svg class="mobile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-edition"></use></svg><span class="btn-label mobile-icon-label">Revisada</span></button>
+                <button type="button" class="search-layer-btn mobile-icon-btn mobile-label-on" data-search-layer="source" aria-pressed="false" data-i18n="search.layer.source" data-i18n-title="search.layer.source"><svg class="mobile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-original"></use></svg><span class="btn-label mobile-icon-label">Transcrita</span></button>
+              </div>
+            </div>
+            <div class="accent-field" id="diacriticOptions">
+              <span class="accent-field-label" data-i18n="label.accent">Marcas diacríticas</span>
+              <div class="accent-toggle" role="group" aria-label="Sensibilidad a las marcas diacríticas" data-i18n-aria-label="accent.group">
+                <button type="button" class="accent-btn mobile-icon-btn mobile-label-on" data-accent="loose" data-i18n="accent.loose" data-i18n-aria-label="accent.insensitive" data-i18n-title="accent.insensitive"><svg class="mobile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-accent-free"></use></svg><span class="btn-label mobile-icon-label">Libre</span></button>
+                <button type="button" class="accent-btn mobile-icon-btn mobile-label-on" data-accent="strict" data-i18n="accent.strict" data-i18n-aria-label="accent.sensitive" data-i18n-title="accent.sensitive"><svg class="mobile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-accent-strict"></use></svg><span class="btn-label mobile-icon-label">Exacto</span></button>
+              </div>
+            </div>
           </div>
           <p id="filterHelpText" class="site-tagline" data-i18n="site.tagline">Usa los filtros para encontrar palabras por escritura, traducción o fuente; los resultados aparecen en la tabla de abajo.</p>
         <div class="filter-row fields">
@@ -460,30 +471,6 @@
           </div>
         </div>
         <div class="filter-actions">
-          <div class="filter-options">
-            <div class="search-layer-field">
-              <span class="search-layer-label" data-i18n="search.layer.label">Buscar capa</span>
-              <div class="search-layer-toggle" role="group" aria-label="Buscar en capa de traducción/comentario: Ambas / Revisada / Transcrita" data-i18n-aria-label="search.layer.title">
-                <button type="button" class="search-layer-btn active mobile-icon-btn mobile-label-on" data-search-layer="both" aria-pressed="true" data-i18n="search.layer.both" data-i18n-title="search.layer.both"><svg class="mobile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-all"></use></svg><span class="btn-label mobile-icon-label">Ambas</span></button>
-                <button type="button" class="search-layer-btn mobile-icon-btn mobile-label-on" data-search-layer="normalized" aria-pressed="false" data-i18n="search.layer.normalized" data-i18n-title="search.layer.normalized"><svg class="mobile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-edition"></use></svg><span class="btn-label mobile-icon-label">Revisada</span></button>
-                <button type="button" class="search-layer-btn mobile-icon-btn mobile-label-on" data-search-layer="source" aria-pressed="false" data-i18n="search.layer.source" data-i18n-title="search.layer.source"><svg class="mobile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-original"></use></svg><span class="btn-label mobile-icon-label">Transcrita</span></button>
-              </div>
-            </div>
-            <div class="accent-field">
-              <span class="accent-field-label" data-i18n="label.accent">Acento</span>
-              <div class="accent-toggle" role="group" aria-label="Sensibilidad de acento">
-                <button type="button" class="accent-btn mobile-icon-btn mobile-label-on" data-accent="loose" data-i18n="accent.loose" data-i18n-aria-label="accent.insensitive" data-i18n-title="accent.insensitive"><svg class="mobile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-accent-free"></use></svg><span class="btn-label mobile-icon-label">Libre</span></button>
-                <button type="button" class="accent-btn mobile-icon-btn mobile-label-on" data-accent="strict" data-i18n="accent.strict" data-i18n-aria-label="accent.sensitive" data-i18n-title="accent.sensitive"><svg class="mobile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-accent-strict"></use></svg><span class="btn-label mobile-icon-label">Exacto</span></button>
-              </div>
-            </div>
-            <div class="logic-field">
-              <span class="logic-field-label" data-i18n="label.logic">Combinar</span>
-              <div class="logic-toggle" role="group" aria-label="Combinar filtros" data-i18n-aria-label="label.logic">
-                <button type="button" class="logic-btn active mobile-icon-btn mobile-label-on" data-logic="AND" data-i18n="logic.and"><svg class="mobile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-and"></use></svg><span class="btn-label mobile-icon-label">Y</span></button>
-                <button type="button" class="logic-btn mobile-icon-btn mobile-label-on" data-logic="OR" data-i18n="logic.or"><svg class="mobile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-or"></use></svg><span class="btn-label mobile-icon-label">O</span></button>
-              </div>
-            </div>
-          </div>
           <div class="filter-actions-btns">
             <button type="button" class="btn primary add-btn mobile-icon-btn mobile-label-on" data-i18n-aria-label="action.add" data-i18n-title="action.add">
               <svg class="mobile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-plus"></use></svg>
@@ -882,7 +869,6 @@
                   <span class="mobile-record-heading" data-i18n="table.header.entry">Entrada</span>
                   <div class="header-actions">
                     <button type="button" class="arrow-btn sort-btn" data-sort-field="Editado" aria-label="Ordenar por editado" title="Ordenar por editado"><svg class="sort-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-sort"></use></svg></button>
-                    <button type="button" class="arrow-btn table-toggle-all table-control-mobile-only" id="tableExpandAllMobile" data-i18n-title="list.expandAll" data-i18n-aria-label="list.expandAll" title="Expandir/Colapsar registros" aria-label="Expandir/Colapsar registros" hidden>+</button>
                   </div>
                 </div>
               </th>
@@ -977,7 +963,7 @@
   <script src="data/bootstrap.js?v=publish-ready-440"></script>
   <script src="study-sampler.js?v=publish-ready-187"></script>
   <script src="study-core.js?v=publish-ready-187"></script>
-  <script src="real-filter.js?v=search-condition-owner-2"></script>
-  <script src="script.js?v=page-size-25"></script>
+  <script src="real-filter.js?v=guided-filter-tour-2"></script>
+  <script src="script.js?v=filter-diacritic-language-2"></script>
 </body>
 </html>

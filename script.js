@@ -187,6 +187,7 @@ const I18N = {
     "tab.browse": "Relaciones",
     "filter.title": "Filtro",
     "filter.help": "Ayuda de filtros",
+    "filter.options": "Opciones",
     "label.column": "Columna",
     "label.scope": "Alcance",
     "scope.whole": "Casilla",
@@ -417,7 +418,6 @@ const I18N = {
     "browse.meta.translations": "Traducciones: {{translations}}",
     "browse.meta.entries": "{{rows}} entradas",
     "browse.meta.counts": "{{sources}} fuentes · {{rows}} filas · {{translations}} traducciones",
-    "browse.compare": "Aislar",
     "browse.pagesize.label": "Filas",
     "browse.page": "Pág. {{page}} de {{total}}",
     "site.tagline": "Usa los filtros para encontrar palabras por escritura, traducción o fuente; los resultados aparecen en la tabla de abajo.",
@@ -459,7 +459,7 @@ const I18N = {
     "table.status.detail.auto": "{{exact}} lemas exactos · {{phrase}} frases",
     "table.status.detail.manual": "{{exact}} lemas exactos · {{phrase}} frases · Manual",
     "table.empty": "No hay datos disponibles.",
-    "table.empty.filtered": "Ningún resultado coincide con los filtros activos. Prueba a quitar un filtro, ampliar las fuentes o usar acento libre.",
+    "table.empty.filtered": "Ningún resultado coincide con los filtros activos. Prueba a quitar un filtro, ampliar las fuentes o elegir Libre para ignorar marcas diacríticas.",
     "table.export.filename": "tabla.jpg",
     "table.export.png.filename": "tabla.png",
     "table.export.label": "Exportar",
@@ -502,10 +502,11 @@ const I18N = {
     "sort.by": "Ordenar por",
     "sort.asc": "ascendente",
     "sort.desc": "descendente",
-    "label.accent": "Acento",
+    "label.accent": "Marcas diacríticas",
     "label.logic": "Combinar",
-    "accent.sensitive": "Acento exacto",
-    "accent.insensitive": "Acento libre",
+    "accent.group": "Sensibilidad a las marcas diacríticas",
+    "accent.sensitive": "Distinguir marcas diacríticas",
+    "accent.insensitive": "Ignorar marcas diacríticas",
     "accent.loose": "Libre",
     "accent.strict": "Exacto",
     "logic.and": "Y",
@@ -547,7 +548,6 @@ const I18N = {
     "orth.layer.title": "Texto mostrado en traducción/comentario: Revisada / Transcrita",
     "orth.layer.normalized": "Revisada",
     "orth.layer.source": "Transcrita",
-    "list.expandAll": "Expandir/Colapsar registros",
     "lemma.expandAll": "Expandir/Colapsar lemas",
     "comentario.expandAll": "Expandir/Colapsar comentarios",
     "table.controls": "Controles de resultados",
@@ -730,6 +730,7 @@ const I18N = {
     "tab.browse": "Browse",
     "filter.title": "Filter",
     "filter.help": "Filter help",
+    "filter.options": "Options",
     "label.column": "Column",
     "label.scope": "Search in",
     "scope.whole": "Cell",
@@ -960,7 +961,6 @@ const I18N = {
     "browse.meta.translations": "Translations: {{translations}}",
     "browse.meta.entries": "{{rows}} entries",
     "browse.meta.counts": "{{sources}} sources · {{rows}} rows · {{translations}} translations",
-    "browse.compare": "Isolate",
     "browse.pagesize.label": "Rows",
     "browse.page": "Page {{page}} of {{total}}",
     "site.tagline": "Use the filters to find words by spelling, translation, or source; results appear in the table below.",
@@ -1002,7 +1002,7 @@ const I18N = {
     "table.status.detail.auto": "{{exact}} exact lemmas · {{phrase}} phrases",
     "table.status.detail.manual": "{{exact}} exact lemmas · {{phrase}} phrases · Manual",
     "table.empty": "No data available.",
-    "table.empty.filtered": "No rows match the current filters. Try removing a filter, broadening sources, or using free-accent matching.",
+    "table.empty.filtered": "No rows match the current filters. Try removing a filter, broadening sources, or choosing Free to ignore diacritic marks.",
     "table.export.filename": "table.jpg",
     "table.export.png.filename": "table.png",
     "table.export.label": "Export",
@@ -1045,10 +1045,11 @@ const I18N = {
     "sort.by": "Sort by",
     "sort.asc": "ascending",
     "sort.desc": "descending",
-    "label.accent": "Accent",
+    "label.accent": "Diacritic marks",
     "label.logic": "Combine",
-    "accent.sensitive": "Exact accent",
-    "accent.insensitive": "Free accent",
+    "accent.group": "Diacritic sensitivity",
+    "accent.sensitive": "Match diacritic marks",
+    "accent.insensitive": "Ignore diacritic marks",
     "accent.loose": "Free",
     "accent.strict": "Exact",
     "logic.and": "AND",
@@ -1089,7 +1090,6 @@ const I18N = {
     "orth.layer.title": "Displayed translation/comment text: Revised / Transcribed",
     "orth.layer.normalized": "Revised",
     "orth.layer.source": "Transcribed",
-    "list.expandAll": "Expand/Collapse records",
     "lemma.expandAll": "Expand/Collapse lemmas",
     "comentario.expandAll": "Expand/Collapse comments",
     "table.controls": "Result controls",
@@ -1234,7 +1234,6 @@ function escapeHtml(str) {
     .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 const FUENTE_OWNER = "fuentes";
-const COMPARE_OWNER = "compareOwner";
 const REVERSE_OWNER = "reverseOwner";
 const REVERSE_PRESETS = {
   translationToEdition: {
@@ -1551,6 +1550,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   setupLanguageToggle();
   setupFilterHelpToggle();
   setupCardCollapseControls();
+  setupFilterOptionsToggle();
   setupAboutHelp();
   setupAccentToggle();
   setupLogicToggle();
@@ -1586,7 +1586,6 @@ document.addEventListener("DOMContentLoaded", async () => {
   setupOrthographyLayerToggle();
   setupStickyHeaderTable();
   setupComentarioCard();
-  setupTableToggleAll();
   setupLemmaToggleAll();
   setupExportButtons();
   setupHorizontalScrollAreas();
@@ -3054,6 +3053,10 @@ function setupCardCollapseControls() {
         : button.closest(".active-filters-bar");
       if (!card) return;
       const collapsed = card.classList.toggle("is-collapsed");
+      if (collapsed && type === "filter") {
+        card.classList.remove("filter-options-open");
+        card.querySelector("[data-filter-options-toggle]")?.setAttribute("aria-expanded", "false");
+      }
       const key = collapsed ? "card.maximize" : "card.minimize";
       button.setAttribute("aria-expanded", String(!collapsed));
       button.setAttribute("aria-label", t(key));
@@ -3066,6 +3069,17 @@ function setupCardCollapseControls() {
   document.getElementById("activeFiltersBar")?.addEventListener("click", event => {
     const button = event.target.closest(".chips-collapse-toggle");
     if (button) setState(button);
+  });
+}
+
+function setupFilterOptionsToggle() {
+  document.querySelectorAll("[data-filter-options-toggle]").forEach(button => {
+    button.addEventListener("click", () => {
+      const card = button.closest(".filter-card");
+      if (!card) return;
+      const open = card.classList.toggle("filter-options-open");
+      button.setAttribute("aria-expanded", String(open));
+    });
   });
 }
 
@@ -3128,7 +3142,7 @@ function setupFilterHelpToggle() {
     { target: ".filter-input[data-mode='any'][data-negate='false']", mode: "any", es: ["Contiene", "Encuentra el texto en cualquier posición de la palabra o frase."], en: ["Contains", "Find the text anywhere within a word or phrase."] },
     { target: ".filter-input[data-mode='ends'][data-negate='false']", mode: "ends", es: ["Termina", "Encuentra palabras o frases que terminan con el texto escrito."], en: ["Ends with", "Find words or phrases that end with the entered text."] },
     { target: ".search-layer-toggle", field: "Comentario", layer: "both", es: ["Capa de texto", "En Traducción y Comentario, Ambas busca en las dos capas; Revisada usa el texto corregido y Transcrita el texto de la fuente."], en: ["Text layer", "For Translation and Comment, Both searches both layers; Revised uses corrected text and Transcribed uses source text."] },
-    { target: ".accent-toggle", field: "Editado", accent: "loose", mode: "exact", es: ["Acento", "Libre no exige los mismos acentos; Exacto sí los distingue. Volvemos a Editado → Exacto: nahuatl y usamos Libre."], en: ["Accent", "Free does not require matching accents; Exact distinguishes them. We return to Edition → Exact: nahuatl and use Free."] },
+    { target: ".accent-toggle", field: "Editado", accent: "loose", mode: "exact", es: ["Marcas diacríticas", "Libre ignora las marcas diacríticas, como los acentos y la tilde de ñ; Exacto las distingue. Volvemos a Editado → Exacto: nahuatl y usamos Libre."], en: ["Diacritic marks", "Free ignores diacritic marks, including the tilde in ñ; Exact matches them. We return to Edition → Exact: nahuatl and use Free."] },
     { target: ".logic-toggle", logic: "AND", es: ["Combinar", "Y exige que se cumplan todos los filtros; O acepta cualquiera. Usaremos Y para este ejemplo."], en: ["Combine", "AND requires every filter to match; OR accepts any. We use AND for this example."] },
     { target: ".filter-actions-btns .add-btn", add: true, es: ["Añadir", "Pulsamos Añadir para aplicar el filtro Exacto: nahuatl. Ahora aparecerá como etiqueta y se actualizarán los resultados."], en: ["Add", "We press Add to apply the Exact: nahuatl filter. It now appears as a label and the results update."] },
     { target: ".filter-actions-btns .clear-btn", mode: "exact", clear: true, es: ["Vaciar", "Vaciar limpia las casillas del formulario. Lo probamos después de Añadir: la etiqueta aplicada permanece."], en: ["Clear", "Clear empties the form boxes. We try it after Add: the applied label remains."] },
@@ -5038,7 +5052,6 @@ function renderTable(rows, totalCount) {
     renderLemmasIntoTbody(tbody, totalCount);
     updateTableStatusForLemmas(totalCount);
     updatePaginationControls(totalCount);
-    updateTableToggleButton();
     updateLemmaToggleButton();
     if (scroller) scroller.scrollTop = savedScroll;
     return;
@@ -5068,7 +5081,6 @@ function renderTable(rows, totalCount) {
   updateTableStatus(rows.length, totalCount);
   updatePaginationControls(totalCount);
   syncComentarioCard(rows);
-  updateTableToggleButton();
   updateLemmaToggleButton();
 
   if (scroller) scroller.scrollTop = savedScroll;
@@ -5486,7 +5498,6 @@ function toggleMobileRowDetail(rowTr) {
     existingDetail.remove();
     expandedMobileRows.delete(rowId);
     setMobileRowToggleState(rowTr, false);
-    updateTableToggleButton();
     return;
   }
 
@@ -5498,7 +5509,6 @@ function toggleMobileRowDetail(rowTr) {
   }
   rowTr.after(detailRow);
   setMobileRowToggleState(rowTr, true);
-  updateTableToggleButton();
 }
 
 function setTableStatusMessage(baseText, detailText = "") {
@@ -5988,7 +5998,7 @@ function syncColumnLayout() {
         th.classList.add("mobile-th-anchor");
       }
     }
-    syncTableHeaderActionSlots(headerTable, mobileAnchorTh, isPhone);
+    syncTableHeaderActionSlots(headerTable);
     syncRightmostSortButton();
     syncTableHeaderViewport();
   }
@@ -6060,23 +6070,17 @@ function getLayoutColumnWidths(layoutWidth, visibleWidth) {
   return widths;
 }
 
-function syncTableHeaderActionSlots(table, mobileAnchorTh, isPhone) {
+function syncTableHeaderActionSlots(table) {
   if (!table) return;
-  const mobileExpandAll = document.getElementById("tableExpandAllMobile");
   const lemmaExpandAll = document.getElementById("lemmaExpandAll");
 
-  // These controls are actions, not data columns. The lemma action stays
-  // in the fixed detail column; mobile has one global row expand action.
+  // The lemma action stays in the fixed detail column.
   placeHeaderAction(
     lemmaExpandAll,
     tableViewMode === "lemmas"
       ? getRightmostVisibleHeaderCell(table)
       : getHeaderCellForField(table, "Comentario"),
     { placement: "last" }
-  );
-  placeHeaderAction(
-    mobileExpandAll,
-    isPhone && mobileAnchorTh ? mobileAnchorTh : getHeaderCellForField(table, "Editado")
   );
 }
 
@@ -6124,7 +6128,6 @@ function setupStickyHeaderTable() {
       syncColumnLayout();
       syncDataPanelViewAttribute();
       renderColumnControls();
-      updateTableToggleButton();
       updateLemmaToggleButton();
     });
   });
@@ -6156,15 +6159,6 @@ function syncComentarioCell(meta) {
   return true;
 }
 
-function getVisibleListRows(rows = lastRenderRows) {
-  if (tableViewMode !== "rows") return [];
-  return rows.filter(row => getMobileRowId(row) && rowHasDetailContent(row));
-}
-
-function areAllVisibleListRowsExpanded(rows = getVisibleListRows()) {
-  return rows.length > 0 && rows.every(row => expandedMobileRows.has(getMobileRowId(row)));
-}
-
 function getRenderedLemmaNames() {
   const tbody = document.querySelector("#dataTable tbody");
   if (!tbody) return [];
@@ -6191,21 +6185,6 @@ function getVisibleLemmas() {
   return rendered.length ? rendered : getPagedLemmaNames();
 }
 
-function toggleVisibleListRows() {
-  const rows = getVisibleListRows();
-  if (!rows.length) return;
-  const y = getTableScrollTop();
-  if (areAllVisibleListRowsExpanded(rows)) {
-    rows.forEach(row => expandedMobileRows.delete(getMobileRowId(row)));
-  } else {
-    rows.forEach(row => expandedMobileRows.add(getMobileRowId(row)));
-  }
-  renderTable(lastRenderRows, lastRenderTotal);
-  requestAnimationFrame(() => {
-    setTableScroll(y);
-  });
-}
-
 function toggleVisibleLemmas() {
   const lemmas = getVisibleLemmas();
   if (!lemmas.length) return;
@@ -6223,43 +6202,10 @@ function toggleVisibleLemmas() {
   requestAnimationFrame(() => setTableScroll(y));
 }
 
-function setupTableToggleAll() {
-  const buttons = Array.from(document.querySelectorAll(".table-toggle-all"));
-  if (!buttons.length) return;
-  buttons.forEach(btn => {
-    btn.addEventListener("click", () => {
-      if (tableViewMode === "lemmas") toggleVisibleLemmas();
-      else toggleVisibleListRows();
-    });
-  });
-}
-
 function setupLemmaToggleAll() {
   const buttons = Array.from(document.querySelectorAll(".lemma-toggle-all"));
   if (!buttons.length) return;
   buttons.forEach(btn => btn.addEventListener("click", toggleVisibleLemmas));
-}
-
-function updateTableToggleButton() {
-  const buttons = Array.from(document.querySelectorAll(".table-toggle-all"));
-  if (!buttons.length) return;
-  const isLemmaMode = tableViewMode === "lemmas";
-  const items = isLemmaMode ? getVisibleLemmas() : getVisibleListRows();
-  const shouldShow = items.length > 0;
-  const allExpanded = shouldShow && (isLemmaMode
-    ? items.every(lemma => expandedLemmas.has(lemma))
-    : areAllVisibleListRowsExpanded(items));
-  const labelKey = isLemmaMode ? "lemma.expandAll" : "list.expandAll";
-  buttons.forEach(btn => {
-    btn.hidden = !shouldShow;
-    btn.disabled = !shouldShow;
-    btn.textContent = allExpanded ? "−" : "+";
-    btn.dataset.i18nTitle = labelKey;
-    btn.dataset.i18nAriaLabel = labelKey;
-    btn.title = t(labelKey);
-    btn.setAttribute("aria-label", t(labelKey));
-    btn.setAttribute("aria-pressed", allExpanded ? "true" : "false");
-  });
 }
 
 function updateLemmaToggleButton() {
@@ -8307,13 +8253,6 @@ function buildLemmaGroupRow(item) {
       count.title = t("browse.meta.entries", { rows: item.rowCount });
       wrap.appendChild(count);
 
-      const action = document.createElement("button");
-      action.type = "button";
-      action.className = "browse-compare-btn";
-      action.dataset.browseCompare = item.lemma;
-      action.innerHTML = `${spriteIconMarkup("icon-isolate", "inline-icon browse-compare-icon")}<span class="btn-label">${escapeHtml(t("browse.compare"))}</span>`;
-      wrap.appendChild(action);
-
       groupCell.appendChild(wrap);
       const translations = buildLemmaGroupTranslationList(item);
       if (translations) groupCell.appendChild(translations);
@@ -8394,7 +8333,6 @@ async function renderLemmaDetailRowsForExpandedGroup(groupRow, item, stripe) {
         toggleBtn.setAttribute("aria-expanded", "false");
       }
       setTableStatusMessage(t("table.status.error"));
-      updateTableToggleButton();
       updateLemmaToggleButton();
       return false;
     }
@@ -8439,7 +8377,6 @@ async function toggleLemmaExpansion(groupRow, lemma) {
     lastLemmaPageOffsets = computeLemmaPageOffsets(lastLemmaItems, maxDisplayRows);
   }
   updatePaginationControls(lastRenderTotal || lastLemmaItems.length);
-  updateTableToggleButton();
   updateLemmaToggleButton();
 }
 
@@ -8487,22 +8424,6 @@ function setupViewToggle() {
     });
   });
   updateViewToggleButtons();
-}
-
-// ── Compare chip (synthetic filter on Editado) ──────────
-
-function setCompareChip(lemma) {
-  const query = sanitizeInput(lemma).trim();
-  if (!query) return;
-  activeFilters = activeFilters.filter(f => f.owner !== COMPARE_OWNER);
-  appendFilter("Editado", "exact", query, "AND", false, "whole", {
-    owner: COMPARE_OWNER,
-    type: "compare",
-    strictCompare: true
-  });
-  displayOffset = 0;
-  renderActiveFilterChips();
-  applyFilters();
 }
 
 // ── Guided filters (intention shortcuts that create normal chips) ────
@@ -8718,12 +8639,6 @@ function setupEdicionCellClick() {
   const tbody = document.querySelector("#dataTable tbody");
   if (!tbody) return;
   tbody.addEventListener("click", e => {
-    const cmpBtn = e.target.closest(".browse-compare-btn[data-browse-compare]");
-    if (cmpBtn) {
-      e.stopPropagation();
-      setCompareChip(cmpBtn.dataset.browseCompare || "");
-      return;
-    }
     const mobileToggle = e.target.closest(".mobile-row-toggle");
     if (mobileToggle) {
       e.stopPropagation();
@@ -10486,20 +10401,20 @@ function buildHash() {
   const sel = selectedFuentes.size;
   const lema = tryCanonicalLemma(groups);
 
-  if (lema && defaultSources) {
+  if (tableViewMode === "rows" && lema && defaultSources) {
     return `#/lema/${encodeURIComponent(lema)}`;
   }
-  if (lema && sel === 1) {
+  if (tableViewMode === "rows" && lema && sel === 1) {
     const only = [...selectedFuentes][0];
     const slug = sourceToSlug.get(only);
     if (slug) return `#/lema/${encodeURIComponent(lema)}/${encodeURIComponent(slug)}`;
   }
-  if (!groups.length && sel === 1) {
+  if (tableViewMode === "rows" && !groups.length && sel === 1) {
     const only = [...selectedFuentes][0];
     const slug = sourceToSlug.get(only);
     if (slug) return `#/fuente/${encodeURIComponent(slug)}`;
   }
-  if (!groups.length && defaultSources) return "";
+  if (tableViewMode === "rows" && !groups.length && defaultSources) return "";
   return serializeQueryHash();
 }
 
@@ -10541,6 +10456,7 @@ function serializeQueryHash() {
   if (searchLayerMode !== "both") {
     params.push(`l=${searchLayerMode === "source" ? "o" : "e"}`);
   }
+  if (tableViewMode === "lemmas") params.push("v=l");
   return params.length ? `#/q?${params.join("&")}` : "";
 }
 
@@ -10590,6 +10506,7 @@ function parseHashRoute(hash) {
       oldSpanish: false,
       accent: false,
       layer: "both",
+      viewMode: "rows",
     };
   }
   if (head === "fuente" && parts.length >= 2) {
@@ -10597,13 +10514,13 @@ function parseHashRoute(hash) {
     try { slug = decodeURIComponent(parts[1]); } catch { return null; }
     const name = slugToSource.get(slug);
     if (!name) return { error: "share.invalidSource" };
-    return { groups: [], fuentes: [name], oldSpanish: false, accent: false, layer: "both" };
+    return { groups: [], fuentes: [name], oldSpanish: false, accent: false, layer: "both", viewMode: "rows" };
   }
   return null;
 }
 
 function parseQueryHash(qs) {
-  const state = { groups: [], fuentes: null, oldSpanish: false, accent: false, layer: "both" };
+  const state = { groups: [], fuentes: null, oldSpanish: false, accent: false, layer: "both", viewMode: "rows" };
   if (!qs) return state;
   const params = new Map();
   for (const part of qs.split("&")) {
@@ -10628,6 +10545,7 @@ function parseQueryHash(qs) {
   state.accent = params.get("a") === "s";
   const layerCode = params.get("l") || "";
   state.layer = layerCode === "o" ? "source" : layerCode === "e" ? "normalized" : "both";
+  state.viewMode = params.get("v") === "l" ? "lemmas" : "rows";
   return state;
 }
 
@@ -10706,6 +10624,18 @@ function applyParsedState(state) {
   suppressHashUpdate = true;
   try {
     cancelEdit();
+    const desiredViewMode = state.viewMode === "lemmas" ? "lemmas" : "rows";
+    if (tableViewMode !== desiredViewMode) {
+      tableViewMode = desiredViewMode;
+      displayOffset = 0;
+      if (desiredViewMode === "lemmas" && hiddenColumns.has("Editado")) {
+        hiddenColumns.delete("Editado");
+        syncColumnLayout();
+      }
+      updateViewToggleButtons();
+      updatePageSizeLabel();
+      renderColumnControls();
+    }
     const card = document.querySelector(".filter-card[data-owner='f1']");
     if (card) card.querySelectorAll(".filter-input").forEach(input => (input.value = ""));
     activeFilters = [];

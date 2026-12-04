@@ -142,25 +142,103 @@ function setupRealFilterTour() {
   const tour = realEl("filterTour");
   const opener = document.querySelector("[data-filter-help-toggle]");
   if (!tour || !opener) return;
+  const filterCard = document.querySelector(".filter-card");
+  const optionsToggle = document.querySelector("[data-filter-options-toggle]");
+  let optionsWereOpen = false;
+  let originalLayer = "both";
+  let originalAccent = false;
+  const setOptionsOpen = open => {
+    filterCard?.classList.toggle("filter-options-open", open);
+    optionsToggle?.setAttribute("aria-expanded", String(open));
+  };
+  const exactExample = () => realGroups().find(group => group.field === "Editado" && group.scope === "word" &&
+    group.conditions.some(condition => condition.mode === "exact" && !condition.negate && condition.value === "nahuatl"));
+  const hasSecondCondition = group => group?.conditions.some(condition => condition.mode === "any" && !condition.negate && condition.value === "tla");
+  const ensureConditionExample = () => {
+    let group = realGroups().find(candidate => exactExample() === candidate && hasSecondCondition(candidate));
+    if (!group) {
+      const base = exactExample();
+      if (!base) return null;
+      realLoadGroup(base);
+      realExpanded = true;
+      renderRealSearchLabels();
+      if (!realEl("realNewCondition").hidden) realEl("realNewCondition").click();
+      realEl("realMode").value = "any";
+      realEl("realNegate").value = "include";
+      realEl("realValue").value = "tla";
+      realSyncEditor();
+      realEl("realApply").click();
+      group = realGroups().find(candidate => exactExample() === candidate && hasSecondCondition(candidate));
+    }
+    if (!group) return null;
+    realLoadGroup(group);
+    if (realEl("realInner").value !== "OR") {
+      realEl("realInner").value = "OR";
+      realEl("realInner").dispatchEvent(new Event("change", { bubbles: true }));
+    }
+    realExpanded = true;
+    renderRealSearchLabels();
+    return realGroups().find(candidate => candidate.owner === realActiveId) || group;
+  };
+  const ensureSecondSearch = () => {
+    let group = realGroups().find(candidate => candidate.field === "Traducción" && candidate.scope === "word" &&
+      candidate.conditions.some(condition => condition.mode === "any" && !condition.negate && condition.value === "delgado"));
+    if (!group) {
+      realBeginNewSearch({ field: "Traducción", scope: "word", value: "delgado" });
+      realEl("realMode").value = "any";
+      realEl("realNegate").value = "include";
+      realSyncEditor();
+      realEl("realApply").click();
+      group = realGroups().find(candidate => candidate.field === "Traducción" && candidate.scope === "word" &&
+        candidate.conditions.some(condition => condition.mode === "any" && !condition.negate && condition.value === "delgado"));
+    } else realLoadGroup(group);
+    if (realEl("realOuter").value !== "OR") {
+      realEl("realOuter").value = "OR";
+      realEl("realOuter").dispatchEvent(new Event("change", { bubbles: true }));
+    }
+    realExpanded = true;
+    renderRealSearchLabels();
+    return group;
+  };
   const steps = [
     { target: "realFieldChoices", title: "Columna", body: "Elige dónde buscar: Editado, Original, Traducción, Comentario o Fuente.", enTitle: "Column", enBody: "Choose where to search: Revised, Original, Translation, Comment, or Source.", action: () => { realEl("realField").value = "Editado"; realEl("realField").dispatchEvent(new Event("change")); } },
     { target: "realScopeChoices", title: "Buscar en", body: "Palabra busca una palabra. Frase busca varias palabras en orden. Casilla busca en todo el contenido.", enTitle: "Search in", enBody: "Word finds one word. Phrase finds several words in order. Cell searches the full content.", action: () => { realEl("realScope").value = "word"; realEl("realScope").dispatchEvent(new Event("change")); } },
+    { target: "searchLayerOptions", showOptions: true, title: "Buscar capa", body: "En Traducción y Comentario, elige Ambas capas, solo Revisada o solo Transcrita. Elegimos Comentario para probar Transcrita.", enTitle: "Search layer", enBody: "For Translation and Comment, choose Both layers, Revised only, or Transcribed only. We choose Comment to try Transcribed.", action: () => {
+      realEl("realField").value = "Comentario";
+      realEl("realField").dispatchEvent(new Event("change", { bubbles: true }));
+      document.querySelector('[data-search-layer="source"]')?.click();
+    } },
+    { target: "diacriticOptions", showOptions: true, title: "Marcas diacríticas", body: "Libre ignora las marcas diacríticas, incluso la tilde de ñ; Exacto las distingue. Volvemos a Editado y probamos Exacto.", enTitle: "Diacritic marks", enBody: "Free ignores diacritic marks, including the tilde in ñ; Exact preserves them. We return to Revised and try Exact.", action: () => {
+      if (searchLayerMode !== originalLayer) document.querySelector(`[data-search-layer="${originalLayer}"]`)?.click();
+      realEl("realField").value = "Editado";
+      realEl("realField").dispatchEvent(new Event("change", { bubbles: true }));
+      document.querySelector('[data-accent="strict"]')?.click();
+    } },
     { target: "realMode", title: "Cómo coincide", body: "Elige si el texto debe ser exacto, empezar, contener o terminar con lo que escribas.", enTitle: "Match type", enBody: "Choose whether the text must match exactly, start with, contain, or end with what you type.", action: () => { realEl("realMode").value = "exact"; } },
     { target: "realNegate", title: "Incluir o excluir", body: "Incluye muestra coincidencias. Excluye las quita de los resultados.", enTitle: "Include or exclude", enBody: "Include shows matches. Exclude removes them from the results.", action: () => { realEl("realNegate").value = "include"; } },
     { target: "realValue", title: "Texto", body: "Escribe nahuatl para buscar esa palabra exacta en Editado.", enTitle: "Text", enBody: "Type nahuatl to find that exact word in Revised.", action: () => { realEl("realValue").value = "nahuatl"; realSyncEditor(); } },
-    { target: "realApply", title: "Buscar", body: "Guarda la condición y muestra los resultados.", enTitle: "Search", enBody: "Save the condition and show the results.", action: () => {
-      const example = realGroups().find(group => group.field === "Editado" && group.scope === "word" &&
-        group.conditions.some(condition => condition.mode === "exact" && !condition.negate && condition.value === "nahuatl"));
+    { target: "realApply", title: "Buscar", body: "Guarda la condición como una búsqueda y muestra los resultados.", enTitle: "Search", enBody: "Save the condition as a search and show the results.", action: () => {
+      const example = exactExample();
       if (example) realLoadGroup(example);
       else if (realEl("realValue").value.trim() || realDraft.conditions.length) realEl("realApply").click();
     } },
-    { target: "realSearchTabs", title: "Búsquedas", body: "Pulsa una búsqueda para ver sus condiciones. Pulsa una condición para editarla. Une varias búsquedas con Y u O.", enTitle: "Searches", enBody: "Select a search to see its conditions. Select a condition to edit it. Join searches with AND or OR.", action: () => { realExpanded = true; renderRealSearchLabels(); } }
+    { target: "realNewCondition", title: "Añadir condición", body: "Añade otra regla a esta búsqueda. Después de escribirla, pulsa Buscar para guardarla dentro de la misma búsqueda.", enTitle: "Add condition", enBody: "Add another rule to this search. After entering it, press Search to save it inside the same search.", action: () => {
+      const group = exactExample();
+      if (group) realLoadGroup(group);
+      realExpanded = true;
+      renderRealSearchLabels();
+      if (!hasSecondCondition(exactExample()) && !realEl("realNewCondition").hidden) realEl("realNewCondition").click();
+    } },
+    { target: "realSearchConditions", title: "Y/O entre condiciones", body: "Al añadir una segunda condición, aparece Y/O. Y exige que ambas coincidan; O acepta cualquiera. En este ejemplo usamos O.", enTitle: "AND/OR between conditions", enBody: "Adding a second condition reveals AND/OR. AND requires both to match; OR accepts either. This example uses OR.", action: () => { ensureConditionExample(); } },
+    { target: "realSearchTabs", title: "Búsquedas", body: "Cada búsqueda puede tener sus propias condiciones. Pulsa otra búsqueda para abrirla; pulsa una condición para editarla. Entre búsquedas, Y exige que coincidan ambas y O acepta cualquiera.", enTitle: "Searches", enBody: "Each search can have its own conditions. Select another search to open it; select a condition to edit it. Between searches, AND requires both to match and OR accepts either.", action: () => { ensureSecondSearch(); } }
   ];
   let step = 0;
   let highlighted = null;
   const start = () => {
-    const example = realGroups().find(group => group.field === "Editado" && group.scope === "word" &&
-      group.conditions.some(condition => condition.mode === "exact" && !condition.negate && condition.value === "nahuatl"));
+    optionsWereOpen = filterCard?.classList.contains("filter-options-open") || false;
+    originalLayer = searchLayerMode;
+    originalAccent = accentSensitiveMode;
+    const example = exactExample();
     if (example) realLoadGroup(example);
     else if (realActiveId) realBeginNewSearch({ field: "Editado", scope: "word" });
     step = 0;
@@ -169,6 +247,7 @@ function setupRealFilterTour() {
   };
   const render = () => {
     highlighted?.classList.remove("filter-tour-highlight");
+    setOptionsOpen(Boolean(optionsWereOpen || steps[step].showOptions));
     steps[step].action();
     highlighted = realEl(steps[step].target);
     highlighted?.classList.add("filter-tour-highlight");
@@ -183,6 +262,10 @@ function setupRealFilterTour() {
   };
   const finish = () => {
     highlighted?.classList.remove("filter-tour-highlight");
+    setOptionsOpen(true);
+    if (searchLayerMode !== originalLayer) document.querySelector(`[data-search-layer="${originalLayer}"]`)?.click();
+    if (accentSensitiveMode !== originalAccent) document.querySelector(`[data-accent="${originalAccent ? "strict" : "loose"}"]`)?.click();
+    setOptionsOpen(optionsWereOpen);
     tour.hidden = true;
     localStorage.setItem("nahuatl-filter-tour-seen", "1");
     opener.focus({ preventScroll: true });
