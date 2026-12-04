@@ -544,21 +544,32 @@ div.table-toolbar {
   background-size: 4px 4px, 4px 4px;
 }
 
-.table-toolbar .column-menu-btn::after,
-.table-toolbar .export-btn::after {
-  content: "";
-  flex: 0 0 auto;
-  width: 8px;
-  height: 6px;
-  margin-left: 2px;
+/* Keep every result selector on the filled-triangle indicator used by
+   "Records per page", including Pages/View/Columns/Order and sort menus. */
+.table-toolbar .results-controls select {
+  appearance: none;
+  padding-right: 24px;
   background-image:
     linear-gradient(45deg, transparent 50%, currentColor 50%),
     linear-gradient(135deg, currentColor 50%, transparent 50%);
   background-position:
-    0 50%,
-    4px 50%;
+    calc(100% - 12px) 50%,
+    calc(100% - 8px) 50%;
   background-repeat: no-repeat;
   background-size: 4px 4px, 4px 4px;
+}
+
+.table-toolbar .column-menu-btn::after,
+.table-toolbar .export-btn::after {
+  content: "";
+  flex: 0 0 auto;
+  width: 0;
+  height: 0;
+  margin-left: 4px;
+  border-top: 5px solid currentColor;
+  border-right: 4px solid transparent;
+  border-bottom: 0;
+  border-left: 4px solid transparent;
   opacity: 0.82;
 }
 
@@ -6568,10 +6579,21 @@ body.study-fullscreen-active .study-stage--fullscreen {
 .real-search-tab[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
 .real-search-tab:hover { color: #3151b6; background: #dfe7fb; }
 .real-search-tab.active { border-color: #d7e0f8; color: #244394; background: #fff; box-shadow: 0 1px 4px rgba(34, 59, 139, .13); }
-.real-search-tab::after { content: '⌄'; display: inline-block; margin-left: 8px; color: #8190b4; }
+.real-search-tab::after {
+  content: "";
+  display: block;
+  flex: 0 0 auto;
+  width: 6px;
+  height: 6px;
+  margin: -2px 1px 0 8px;
+  border-right: 1.5px solid #8190b4;
+  border-bottom: 1.5px solid #8190b4;
+  transform: rotate(45deg);
+  transition: transform .15s ease;
+}
 .real-search-tab::after { order: 2; }
 .real-search-tab > span { order: 1; }
-.real-search-tab[aria-expanded="true"]::after { transform: rotate(180deg); }
+.real-search-tab[aria-expanded="true"]::after { transform: rotate(225deg); }
 .real-search-conditions { display: flex; align-items: center; gap: 6px; padding: 9px 2px 0; white-space: nowrap; }
 .real-search-condition { display: inline-flex; align-items: center; gap: 3px; padding: 2px 6px; background: #edf2ff; border: 1px solid #dce5fc; border-radius: 999px; }
 .real-search-condition.editing { background: #dce6ff; }
@@ -6943,4 +6965,35 @@ body { font-size: var(--text-base); line-height: 1.45; }
   font-size: var(--control-font) !important;
   min-height: var(--control-h-sm) !important;
   height: var(--control-h-sm) !important;
+}
+
+/* These disclosure controls already carry +/− text in the DOM. Keep the
+   text visible after the legacy icon rules above, and center it uniformly. */
+.comentario-toggle,
+.comentario-toggle-all,
+.table-toggle-all,
+.lemma-toggle-all,
+.lemma-toggle,
+.mobile-row-toggle {
+  display: inline-grid !important;
+  place-items: center !important;
+  font-family: inherit !important;
+  font-size: var(--control-font) !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+}
+.comentario-toggle::before,
+.comentario-toggle::after,
+.comentario-toggle-all::before,
+.comentario-toggle-all::after,
+.table-toggle-all::before,
+.table-toggle-all::after,
+.lemma-toggle-all::before,
+.lemma-toggle-all::after,
+.lemma-toggle::before,
+.lemma-toggle::after,
+.mobile-row-toggle::before,
+.mobile-row-toggle::after {
+  content: none !important;
+  display: none !important;
 }
