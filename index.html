@@ -775,13 +775,19 @@
 <div class="results-dimension-picker"><label class="sr-only" for="resultsDimensionSelect" data-i18n="table.controls">Controles de resultados</label><select id="resultsDimensionSelect" aria-controls="resultsActiveControls"><option value="pagination" data-i18n="table.dimension.pagination">Páginas</option><option value="view" data-i18n="table.dimension.view">Vista</option><option value="display" data-i18n="table.dimension.display">Columnas</option><option value="sort" data-i18n="table.dimension.sort">Orden</option></select></div>
 <div id="resultsActiveControls" class="results-active-slot"><div id="resultsPanelpagination" class="results-dimension-panel" role="group" aria-label="pagination" data-i18n-aria-label="table.dimension.pagination"><div class="page-group results-pagination">
               <div class="page-size">
-                <label for="pageSizeSelect" data-i18n="table.pagesize.label">Registros por página:</label>
-                <select id="pageSizeSelect">
-                  <option value="25" selected>25</option>
-                  <option value="50">50</option>
-                  <option value="100">100</option>
-                  <option value="200">200</option>
-                </select>
+                <label for="pageSizeInput" data-i18n="table.pagesize.label">Registros por página:</label>
+                <div class="page-size-stepper">
+                  <input id="pageSizeInput" type="number" min="5" max="500" step="5" value="25" readonly aria-live="polite">
+                  <span class="page-size-step-buttons">
+                    <button type="button" class="page-size-step" id="pageSizeIncrease" data-i18n-title="table.pagesize.increase" data-i18n-aria-label="table.pagesize.increase" title="Aumentar en 5" aria-label="Aumentar en 5">
+                      <svg viewBox="0 0 12 8" aria-hidden="true"><path d="m2 6 4-4 4 4"/></svg>
+                    </button>
+                    <button type="button" class="page-size-step" id="pageSizeDecrease" data-i18n-title="table.pagesize.decrease" data-i18n-aria-label="table.pagesize.decrease" title="Reducir en 5" aria-label="Reducir en 5">
+                      <svg viewBox="0 0 12 8" aria-hidden="true"><path d="m2 2 4 4 4-4"/></svg>
+                    </button>
+                  </span>
+                </div>
+                <small id="pageSizeHint" class="page-size-hint" hidden></small>
               </div>
               <div class="pager">
                 <button type="button" class="arrow-btn page-skip" id="pageFirst" title="Primera página" data-i18n-aria-label="page.first" aria-label="Primera página"><svg class="page-skip-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="12,4 8,8 12,12"/><polyline points="8,4 4,8 8,12"/></svg></button>

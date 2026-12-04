@@ -556,6 +556,9 @@ const I18N = {
     "table.dimension.display": "Columnas",
     "table.pagesize.label": "Registros por página:",
     "table.pagesize.lemmasLabel": "Lemas por página:",
+    "table.pagesize.lemmasHint": "El límite cuenta lemas; al abrir uno, se muestran sus filas.",
+    "table.pagesize.increase": "Aumentar en 5",
+    "table.pagesize.decrease": "Reducir en 5",
     "table.columns": "Columnas",
     "columns.title": "Columnas",
     "columns.reset": "Restablecer",
@@ -569,7 +572,7 @@ const I18N = {
     "columns.wider": "Más ancha",
     "view.rows": "Filas",
     "view.lemmas": "Lemas",
-    "view.lemmas.summary": "Lemas: {{lemmas}} (de {{rows}} filas)",
+    "view.lemmas.summary": "{{lemmas}} lemas · {{rows}} filas coincidentes",
     "view.lemmas.empty": "Ningún lema coincide con los filtros.",
     "lemma.dossier.records": "Registros",
     "lemma.dossier.sources": "Fuentes",
@@ -1098,6 +1101,9 @@ const I18N = {
     "table.dimension.display": "Columns",
     "table.pagesize.label": "Records per page:",
     "table.pagesize.lemmasLabel": "Lemmas per page:",
+    "table.pagesize.lemmasHint": "The limit counts lemmas; opening one shows its rows.",
+    "table.pagesize.increase": "Increase by 5",
+    "table.pagesize.decrease": "Decrease by 5",
     "table.columns": "Columns",
     "columns.title": "Columns",
     "columns.reset": "Reset",
@@ -1111,7 +1117,7 @@ const I18N = {
     "columns.wider": "Wider",
     "view.rows": "Rows",
     "view.lemmas": "Lemmas",
-    "view.lemmas.summary": "Lemmas: {{lemmas}} (of {{rows}} rows)",
+    "view.lemmas.summary": "{{lemmas}} lemmas · {{rows}} matching rows",
     "view.lemmas.empty": "No lemmas match the current filters.",
     "lemma.dossier.records": "Records",
     "lemma.dossier.sources": "Sources",
@@ -1126,6 +1132,7 @@ const I18N = {
 };
 
 let maxDisplayRows = 25;
+const pageSizesByView = { rows: 25, lemmas: 25 };
 const FILTER_OWNERS = ["f1"];
 let groupCounter = 0;
 let editingGroupId = null;
@@ -8395,6 +8402,7 @@ function updateViewToggleButtons() {
   document.querySelectorAll(".view-btn[data-view]").forEach(btn => {
     btn.classList.toggle("active", btn.dataset.view === tableViewMode);
   });
+  updatePageSizeLabel();
 }
 
 function updateViewToggleLabels() {
@@ -10255,24 +10263,47 @@ function setupStudyMode() {
 
 // ── Page-size controls ──────────────────────────────────────────
 function updatePageSizeLabel() {
-  const label = document.querySelector('label[for="pageSizeSelect"]');
-  if (!label) return;
-  label.textContent = t(tableViewMode === "lemmas" ? "table.pagesize.lemmasLabel" : "table.pagesize.label");
+  const label = document.querySelector('label[for="pageSizeInput"]');
+  const input = document.getElementById("pageSizeInput");
+  const increase = document.getElementById("pageSizeIncrease");
+  const decrease = document.getElementById("pageSizeDecrease");
+  const hint = document.getElementById("pageSizeHint");
+  maxDisplayRows = pageSizesByView[tableViewMode];
+  if (label) label.textContent = t(tableViewMode === "lemmas" ? "table.pagesize.lemmasLabel" : "table.pagesize.label");
+  if (input) input.value = String(pageSizesByView[tableViewMode]);
+  if (increase) increase.disabled = maxDisplayRows >= 500;
+  if (decrease) decrease.disabled = maxDisplayRows <= 5;
+  if (hint) {
+    hint.textContent = t("table.pagesize.lemmasHint");
+    hint.hidden = tableViewMode !== "lemmas";
+    if (input) {
+      if (tableViewMode === "lemmas") input.setAttribute("aria-describedby", hint.id);
+      else input.removeAttribute("aria-describedby");
+      input.title = tableViewMode === "lemmas" ? hint.textContent : label?.textContent || "";
+    }
+  }
 }
 
 function setupPageSizeControls() {
-  const selects = [document.getElementById("pageSizeSelect")].filter(Boolean);
+  const input = document.getElementById("pageSizeInput");
+  const increase = document.getElementById("pageSizeIncrease");
+  const decrease = document.getElementById("pageSizeDecrease");
   updatePageSizeLabel();
-  selects.forEach(sel => {
-    sel.value = String(maxDisplayRows);
-    sel.addEventListener("change", () => {
-      maxDisplayRows = parseInt(sel.value, 10) || 25;
-      // Sync both selects
-      selects.forEach(s => { s.value = String(maxDisplayRows); });
-      displayOffset = 0;
-      applyFilters(false, getTableRestoreOptions(sel));
-    });
-  });
+  if (!input) return;
+  input.value = String(maxDisplayRows);
+  const changePageSize = delta => {
+    const nextValue = Math.min(500, Math.max(5, maxDisplayRows + delta));
+    if (nextValue === maxDisplayRows) return;
+    maxDisplayRows = nextValue;
+    pageSizesByView[tableViewMode] = nextValue;
+    input.value = String(nextValue);
+    if (increase) increase.disabled = nextValue >= 500;
+    if (decrease) decrease.disabled = nextValue <= 5;
+    displayOffset = 0;
+    applyFilters(false, getTableRestoreOptions());
+  };
+  increase?.addEventListener("click", () => changePageSize(5));
+  decrease?.addEventListener("click", () => changePageSize(-5));
 }
 
 // ── Column reorder (shared helper used by zone drag) ────────────
