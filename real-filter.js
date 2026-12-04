@@ -69,6 +69,57 @@ function realResetInput() {
   realEl("realNegate").value = "include";
   realEl("realValue").value = "";
   realEl("realValue").setCustomValidity("");
+  realSetEditorMessage("");
+}
+
+function realSetEditorMessage(message = "") {
+  const status = realEl("realEditorMessage");
+  if (!status) return;
+  status.textContent = message;
+  status.hidden = !message;
+}
+
+function realUpdateActiveSearchSettings(field, scope) {
+  const group = realGroups().find(item => item.owner === realActiveId);
+  if (!group) return false;
+  const modes = realConditionModes(field, scope);
+  const invalidMode = group.conditions.some(condition => !modes.includes(condition.mode));
+  const invalidWordCount = group.conditions.some(condition =>
+    (scope === "word" && /\s/.test(condition.value)) ||
+    (scope === "phrase" && !/\s/.test(condition.value))
+  );
+  if (invalidMode || invalidWordCount) {
+    realEl("realField").value = realDraft.field;
+    realEl("realScope").value = realDraft.scope;
+    const message = document.documentElement.lang === "en"
+      ? invalidMode
+        ? "Phrase supports Exact or Contains conditions."
+        : scope === "phrase"
+          ? "Phrase needs a condition with two or more words."
+          : "A multiword condition needs Phrase or Cell."
+      : invalidMode
+        ? "Frase permite condiciones Exacto o Contiene."
+        : scope === "phrase"
+          ? "Frase necesita una condición de dos o más palabras."
+          : "Una condición de varias palabras necesita Frase o Casilla.";
+    const legacyScope = realDraft.scope === "whole" ? "whole" : "wordPhrase";
+    document.querySelector(`.filter-card .scope-btn[data-scope="${legacyScope}"]`)?.click();
+    realSetEditorMessage(message);
+    realSyncEditor();
+    return false;
+  }
+  const index = activeFilters.findIndex(item => item.owner === group.owner && item.type === "conditionGroup");
+  if (index < 0) return false;
+  activeFilters[index] = { ...group, field, scope };
+  realDraft = { ...realDraft, field, scope };
+  const order = groupOrder.find(item => item.id === group.owner);
+  if (order) order.scopeChoice = scope;
+  realSetEditorMessage("");
+  realSyncEditor();
+  applyFilters();
+  refreshSessionLabel();
+  renderRealSearchLabels();
+  return true;
 }
 
 function realSyncEditor() {
@@ -82,7 +133,7 @@ function realSyncEditor() {
     button.classList.toggle("active", active);
     button.setAttribute("aria-pressed", String(active));
     button.disabled = realAddingCondition || realEditingCondition >= 0;
-    if (button.dataset.realField === "Fuente") button.title = button.disabled ? realLanguage().sourceNewSearch : "";
+    if (button.dataset.realField === "Fuente") button.title = button.disabled || realActiveId ? realLanguage().sourceNewSearch : "";
   });
   document.querySelectorAll("[data-real-scope]").forEach(button => {
     const active = button.dataset.realScope === realDraft.scope;
@@ -230,7 +281,7 @@ function setupRealFilterTour() {
       if (!hasSecondCondition(exactExample()) && !realEl("realNewCondition").hidden) realEl("realNewCondition").click();
     } },
     { target: "realSearchConditions", title: "Y/O entre condiciones", body: "Al añadir una segunda condición, aparece Y/O. Y exige que ambas coincidan; O acepta cualquiera. En este ejemplo usamos O.", enTitle: "AND/OR between conditions", enBody: "Adding a second condition reveals AND/OR. AND requires both to match; OR accepts either. This example uses OR.", action: () => { ensureConditionExample(); } },
-    { target: "realSearchTabs", title: "Búsquedas", body: "Cada búsqueda puede tener sus propias condiciones. Pulsa otra búsqueda para abrirla; pulsa una condición para editarla. Entre búsquedas, Y exige que coincidan ambas y O acepta cualquiera.", enTitle: "Searches", enBody: "Each search can have its own conditions. Select another search to open it; select a condition to edit it. Between searches, AND requires both to match and OR accepts either.", action: () => { ensureSecondSearch(); } }
+    { target: "realSearchTabs", title: "Búsquedas", body: "Abre una búsqueda: sus condiciones aparecen debajo. Cambia Columna o Buscar en para editarla; pulsa una condición para cambiar solo esa regla. Entre búsquedas, Y exige ambas y O acepta cualquiera.", enTitle: "Searches", enBody: "Open a search to see its conditions below. Change Column or Search in to edit it; select a condition to change only that rule. Between searches, AND requires both and OR accepts either.", action: () => { ensureSecondSearch(); } }
   ];
   let step = 0;
   let highlighted = null;
@@ -470,7 +521,11 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     if (realActiveId && !realAddingCondition && realEditingCondition < 0) {
       document.querySelector(`.filter-card .field-btn[data-field="${event.target.value}"]`)?.click();
-      realBeginNewSearch({ field: event.target.value, scope: realDraft.scope, value: realEl("realValue").value });
+      if (event.target.value === "Fuente") {
+        realBeginNewSearch({ field: event.target.value, scope: realDraft.scope });
+        return;
+      }
+      realUpdateActiveSearchSettings(event.target.value, realDraft.scope);
       return;
     }
     realDraft.field = event.target.value;
@@ -480,7 +535,9 @@ document.addEventListener("DOMContentLoaded", () => {
   };
   realEl("realScope").onchange = event => {
     if (realActiveId && !realAddingCondition && realEditingCondition < 0) {
-      realBeginNewSearch({ field: realDraft.field, scope: event.target.value, value: realEl("realValue").value });
+      const legacyScope = event.target.value === "whole" ? "whole" : "wordPhrase";
+      document.querySelector(`.filter-card .scope-btn[data-scope="${legacyScope}"]`)?.click();
+      realUpdateActiveSearchSettings(realDraft.field, event.target.value);
       return;
     }
     realDraft.scope = event.target.value;

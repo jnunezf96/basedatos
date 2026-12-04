@@ -20,7 +20,7 @@
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="icon.svg" />
   <title data-i18n="title">Base de datos náhuatl</title>
-  <link rel="stylesheet" href="style.css?v=filter-control-match-condition-1" />
+  <link rel="stylesheet" href="style.css?v=filter-control-match-condition-2" />
 </head>
 <body>
   <svg class="icon-sprite" aria-hidden="true" focusable="false">
@@ -395,6 +395,7 @@
               <div class="real-choice"><span data-real-text="column">Columna</span><div class="pill-group real-choice-group" id="realFieldChoices" role="group" aria-label="Columna"><button type="button" class="pill" data-real-field="Editado">Editado</button><button type="button" class="pill" data-real-field="Original">Original</button><button type="button" class="pill" data-real-field="Traducción">Traducción</button><button type="button" class="pill" data-real-field="Comentario">Comentario</button><button type="button" class="pill" data-real-field="Fuente">Fuente</button></div><select id="realField" class="sr-only" tabindex="-1" aria-hidden="true"><option>Editado</option><option>Original</option><option>Traducción</option><option>Comentario</option><option>Fuente</option></select></div>
               <div class="real-editor-main"><div class="real-choice"><span data-real-text="scope">Buscar en</span><div class="pill-group real-choice-group" id="realScopeChoices" role="group" aria-label="Buscar en"><button type="button" class="pill" data-real-scope="word">Palabra</button><button type="button" class="pill" data-real-scope="phrase">Frase</button><button type="button" class="pill" data-real-scope="whole">Casilla</button></div><select id="realScope" class="sr-only" tabindex="-1" aria-hidden="true"><option value="word">Palabra</option><option value="phrase">Frase</option><option value="whole">Casilla</option></select></div></div>
             </div>
+            <p id="realEditorMessage" class="real-editor-message" role="status" hidden></p>
             <div class="real-editor-main real-filter-build">
               <label><span data-real-text="match">Condición</span> <select id="realMode"><option value="exact">Exacto</option><option value="starts">Empieza</option><option value="any">Contiene</option><option value="ends">Termina</option></select></label>
               <select id="realNegate" aria-label="Incluye o excluye"><option value="include">Incluye</option><option value="exclude">Excluye</option></select>
@@ -963,7 +964,7 @@
   <script src="data/bootstrap.js?v=publish-ready-440"></script>
   <script src="study-sampler.js?v=publish-ready-187"></script>
   <script src="study-core.js?v=publish-ready-187"></script>
-  <script src="real-filter.js?v=guided-filter-tour-2"></script>
+  <script src="real-filter.js?v=guided-filter-tour-4"></script>
   <script src="script.js?v=filter-diacritic-language-2"></script>
 </body>
 </html>
