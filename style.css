@@ -6786,7 +6786,7 @@ body { font-size: var(--text-base); line-height: 1.45; }
 }
 .real-search-labels {
   display: grid;
-  grid-template-columns: max-content minmax(0, 1fr) max-content;
+  grid-template-columns: max-content minmax(0, 1fr);
   grid-template-rows: auto auto;
   align-items: center;
   column-gap: 8px;
@@ -6823,6 +6823,33 @@ body { font-size: var(--text-base); line-height: 1.45; }
 #realSearchConditions::-webkit-scrollbar { display: none; width: 0; height: 0; }
 #realSearchConditions[hidden] { display: none !important; }
 .real-search-conditions { padding: 0 !important; }
+.real-search-conditions > #realNewCondition {
+  flex: none;
+  width: var(--control-h-sm);
+  min-width: var(--control-h-sm);
+  height: var(--control-h-sm);
+  min-height: var(--control-h-sm) !important;
+  padding-inline: 0 !important;
+  padding-block: 0 !important;
+  display: inline-grid;
+  place-items: center;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+}
+.real-add-search {
+  flex: none;
+  width: var(--control-h-sm);
+  min-width: var(--control-h-sm);
+  height: var(--control-h-sm);
+  min-height: var(--control-h-sm) !important;
+  padding: 0 !important;
+  display: inline-grid;
+  place-items: center;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+}
 .real-search-condition button,
 .real-search-condition button:last-child,
 .real-search-actions button {
@@ -6832,17 +6859,7 @@ body { font-size: var(--text-base); line-height: 1.45; }
   font-size: var(--control-font) !important;
   line-height: var(--control-line) !important;
 }
-.real-search-actions {
-  grid-column: 3;
-  grid-row: 1 / span 2;
-  display: grid;
-  grid-template-rows: auto auto;
-  align-content: start;
-  justify-items: stretch;
-  gap: 0;
-  margin-left: 0;
-}
-#realNewCondition { grid-column: 1; grid-row: 2; }
+.real-search-actions { display: none; }
 .real-search-actions button[hidden] { display: none !important; }
 
 /* Keep the inner and outer Y/O segmented controls at the same compact size. */

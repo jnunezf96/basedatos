@@ -34,7 +34,9 @@ function realTranslateUI() {
   realEl("realValue").placeholder = words.value;
   realEl("realValue").setAttribute("aria-label", words.value);
   realEl("realApply").textContent = words.search;
-  realEl("realNewCondition").textContent = document.documentElement.lang === "en" ? "+ Add condition" : "+ Añadir condición";
+  realEl("realNewCondition").textContent = "+";
+  realEl("realNewCondition").setAttribute("aria-label", document.documentElement.lang === "en" ? "Add condition" : "Añadir condición");
+  realEl("realNewCondition").title = document.documentElement.lang === "en" ? "Add condition" : "Añadir condición";
   realEl("realFieldChoices").setAttribute("aria-label", words.column);
   realEl("realScopeChoices").setAttribute("aria-label", words.scope);
   realEl("realSearchLabels").setAttribute("aria-label", words.searchGroup);
@@ -466,10 +468,25 @@ function renderRealSearchLabels() {
         chip.append(label, edit, remove);
         list.append(chip);
       });
+      const addCondition = realEl("realNewCondition");
+      addCondition.hidden = false;
+      list.append(addCondition);
       conditionsRail.append(list);
     }
     rail.append(wrap);
   });
+  if (visible.length) {
+    const addSearch = document.createElement("button");
+    addSearch.type = "button";
+    addSearch.className = "real-add-search";
+    addSearch.textContent = "+";
+    const label = document.documentElement.lang === "en" ? "Add search" : "Añadir búsqueda";
+    addSearch.setAttribute("aria-label", label);
+    addSearch.title = label;
+    addSearch.disabled = realAddingCondition || realEditingCondition >= 0;
+    addSearch.onclick = () => realBeginNewSearch();
+    rail.append(addSearch);
+  }
   conditionsRail.hidden = !showConditions;
   realEl("realConditionsHeading").hidden = !showConditions;
   realEl("realNewCondition").hidden = !showConditions;

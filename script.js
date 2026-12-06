@@ -3006,6 +3006,29 @@ function setIconButtonState(btn, key, iconId) {
   use.setAttribute("xlink:href", `#${iconId}`);
 }
 
+function ensureOptionTooltips(root = document, { refresh = false } = {}) {
+  const selector = 'button, select, input[type="checkbox"], input[type="radio"], [role="option"], [role="switch"], [role="tab"]';
+  const controls = [];
+  if (root.matches?.(selector)) controls.push(root);
+  controls.push(...(root.querySelectorAll?.(selector) || []));
+  controls.forEach(control => {
+    const generated = control.dataset.autoOptionTooltip === "true";
+    if (control.title && !generated) return;
+    let label = control.getAttribute("aria-label") || "";
+    if (!label && control.labels?.length) label = [...control.labels].map(item => item.textContent.trim()).filter(Boolean).join(" ");
+    if (!label && control.dataset.i18n) label = t(control.dataset.i18n);
+    if (!label && control.matches("button, [role=option], [role=switch], [role=tab]")) {
+      const clone = control.cloneNode(true);
+      clone.querySelectorAll("svg, img, .mobile-icon").forEach(icon => icon.remove());
+      label = clone.textContent.trim().replace(/\s+/g, " ");
+    }
+    if (!label && control.matches("select")) label = control.selectedOptions?.[0]?.textContent.trim() || "";
+    if (!label) return;
+    control.title = label;
+    control.dataset.autoOptionTooltip = "true";
+  });
+}
+
 function applyTranslations() {
   document.documentElement.lang = currentLang;
 
@@ -3048,7 +3071,15 @@ function applyTranslations() {
   updateStudyThemeLabels();
   updatePageSizeLabel();
   syncMobileViewportMetrics();
+  ensureOptionTooltips(document, { refresh: true });
 }
+
+const optionTooltipObserver = new MutationObserver(records => {
+  records.forEach(record => record.addedNodes.forEach(node => {
+    if (node.nodeType === Node.ELEMENT_NODE) ensureOptionTooltips(node);
+  }));
+});
+optionTooltipObserver.observe(document.documentElement, { childList: true, subtree: true });
 
 function setupCardCollapseControls() {
   const setState = button => {
