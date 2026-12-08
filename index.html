@@ -20,7 +20,7 @@
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="icon.svg" />
   <title data-i18n="title">Base de datos náhuatl</title>
-  <link rel="stylesheet" href="style.css?v=chip-edit-actions-1" />
+  <link rel="stylesheet" href="style.css?v=session-tab-badge-2" />
 </head>
 <body>
   <svg class="icon-sprite" aria-hidden="true" focusable="false">
@@ -317,7 +317,7 @@
       <path d="M9 12h6" />
     </symbol>
   </svg>
-  <main class="app-shell" data-screen="filters">
+  <main class="app-shell">
     <h1 class="sr-only" data-i18n="title">Base de datos náhuatl</h1>
     <div id="filtersTopAnchor" class="scroll-anchor" aria-hidden="true"></div>
 
@@ -387,7 +387,6 @@
             <h2 data-i18n="filter.title">Filtro</h2>
             <div class="card-head-actions">
               <button type="button" class="filter-options-toggle" data-filter-options-toggle data-i18n="filter.options" aria-controls="filterOptions" aria-expanded="false">Opciones</button>
-              <button type="button" class="card-collapse-toggle" data-card-collapse="filter" data-i18n-aria-label="card.minimize" data-i18n-title="card.minimize" aria-expanded="true" aria-controls="realFilterEditor filterHelpText" aria-label="Minimizar filtro" title="Minimizar filtro">−</button>
               <button type="button" class="filter-help-toggle mobile-icon-btn" data-filter-help-toggle aria-label="Guía de filtros" title="Guía de filtros">
                 <svg class="mobile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-question"></use></svg>
                 <span class="btn-label mobile-icon-label" data-i18n="filter.help">Ayuda</span>
@@ -525,8 +524,10 @@
         <nav class="real-search-labels" id="realSearchLabels" aria-label="Búsquedas aplicadas">
           <span data-real-text="searches">Búsquedas</span>
           <span id="realConditionsHeading" data-real-text="conditions" hidden>Condiciones</span>
-          <div id="realSearchTabs"></div>
-          <div id="realSearchConditions" hidden></div>
+          <div id="realSearchRows">
+            <div id="realSearchTabs"></div>
+            <div id="realSearchConditions" hidden></div>
+          </div>
           <button id="realNewCondition" type="button" hidden>+ Añadir condición</button>
           <select id="realOuter" class="sr-only" tabindex="-1" aria-hidden="true"><option value="AND">Y</option><option value="OR">O</option></select>
         </nav>
@@ -927,36 +928,20 @@
           <tbody></tbody>
         </table>
       </div>
-      <section id="comentarioCard" class="comentario-card" aria-labelledby="comentarioCardHeading" hidden>
-        <div class="comentario-card-header">
-          <div>
-            <h3 id="comentarioCardHeading" data-i18n="field.comentario">Comentario</h3>
-            <p id="comentarioCardSource" class="comentario-card-source"></p>
-          </div>
-          <button type="button" id="comentarioCardClose" class="comentario-card-close" data-i18n-aria-label="comentario.collapseRow" aria-label="Cerrar comentario">×</button>
-        </div>
-        <div id="comentarioCardBody" class="comentario-card-body"></div>
-      </section>
     </section>
 
-    <!-- ── Sticky bottom nav: switch between filter/chips/results screens (phone only) ── -->
-    <nav class="scroll-nav" aria-label="Navegación rápida">
-      <button type="button" class="scroll-nav-btn active mobile-icon-btn mobile-label-on" data-scroll="filters" data-i18n-aria-label="nav.search" data-i18n-title="nav.search">
-        <svg class="mobile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-search"></use></svg>
-        <span class="btn-label mobile-icon-label" data-i18n="nav.search">Buscar</span>
-      </button>
-      <button type="button" class="scroll-nav-btn mobile-icon-btn mobile-label-on" data-scroll="chips" data-i18n-aria-label="nav.chips" data-i18n-title="nav.chips">
-        <svg class="mobile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-chips"></use></svg>
-        <span class="btn-label mobile-icon-label" data-i18n="nav.chips">Etiquetas</span>
-        <span class="scroll-nav-badge" data-scroll-badge="chips" hidden>0</span>
-      </button>
-      <button type="button" class="scroll-nav-btn mobile-icon-btn mobile-label-on" data-scroll="results" data-i18n-aria-label="nav.results" data-i18n-title="nav.results">
-        <svg class="mobile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-results"></use></svg>
-        <span class="btn-label mobile-icon-label" data-i18n="nav.results">Resultados</span>
-        <span class="scroll-nav-badge scroll-nav-badge--results" data-scroll-badge="results" hidden>0</span>
-      </button>
-    </nav>
   </main> <!-- .app-shell -->
+
+  <section id="comentarioCard" class="comentario-card" aria-labelledby="comentarioCardHeading" hidden>
+    <div class="comentario-card-header">
+      <div>
+        <h3 id="comentarioCardHeading" data-i18n="field.comentario">Comentario</h3>
+        <p id="comentarioCardSource" class="comentario-card-source"></p>
+      </div>
+      <button type="button" id="comentarioCardClose" class="comentario-card-close" data-i18n-aria-label="comentario.collapseRow" aria-label="Cerrar comentario">×</button>
+    </div>
+    <div id="comentarioCardBody" class="comentario-card-body"></div>
+  </section>
 
   <div id="filterTourSpotlight" class="filter-tour-spotlight" aria-hidden="true" hidden></div>
   <aside id="filterTour" class="filter-tour" role="dialog" aria-modal="false" aria-labelledby="filterTourTitle" aria-describedby="filterTourBody" hidden>
@@ -971,7 +956,7 @@
   <script src="data/bootstrap.js?v=publish-ready-440"></script>
   <script src="study-sampler.js?v=publish-ready-187"></script>
   <script src="study-core.js?v=publish-ready-187"></script>
-  <script src="real-filter.js?v=chip-edit-actions-1"></script>
-  <script src="script.js?v=lemma-gutter-pagesize-2"></script>
+  <script src="real-filter.js?v=compact-search-tabs-2"></script>
+  <script src="script.js?v=session-tab-badge-2"></script>
 </body>
 </html>

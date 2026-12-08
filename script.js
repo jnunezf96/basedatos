@@ -1609,7 +1609,6 @@ document.addEventListener("DOMContentLoaded", async () => {
   setupSwipeTabs();
   setupMobileViewportMetrics();
   setupKeyboardAvoidance();
-  setupScrollNav();
   if (shouldRequireBackendSearch()) {
     renderBackendRequiredState();
     hashRouteApplied = true;
@@ -2818,15 +2817,6 @@ function yieldToMainThread() {
   return new Promise(resolve => setTimeout(resolve, 0));
 }
 
-// Phone-only: scroll-nav buttons switch the app between three full-viewport
-// screens (filters / chips / results). Desktop ignores data-screen entirely —
-// all three sections are visible at once in the CSS layout.
-function setupScrollNav() {
-  document.querySelectorAll(".scroll-nav-btn").forEach(btn => {
-    btn.addEventListener("click", () => showScreen(btn.dataset.scroll));
-  });
-}
-
 function syncActiveFiltersScrollSpace() {
   const shell = document.querySelector(".app-shell");
   const bar = document.getElementById("activeFiltersBar");
@@ -3501,18 +3491,14 @@ function setSelectedChipLogic(nextLogic) {
   applyFilters();
 }
 
-// Phone-only screen switcher. Safe to call on desktop — the attribute
-// is simply ignored there (no CSS rules reference it outside the mobile
-// media query).
 function showScreen(key) {
-  const shell = document.querySelector(".app-shell");
-  if (!shell) return;
-  shell.dataset.screen = key;
+  const target = key === "chips"
+    ? document.getElementById("activeFiltersBar")
+    : key === "results"
+      ? document.getElementById("tableHeaderAnchor")
+      : document.getElementById("filtersPanel");
+  target?.scrollIntoView({ block: "start", behavior: "smooth" });
   if (key === "results") requestAnimationFrame(syncTableHeaderViewport);
-  document.querySelectorAll(".scroll-nav-btn").forEach(b => {
-    b.classList.toggle("active", b.dataset.scroll === key);
-  });
-  window.scrollTo({ top: 0, behavior: "auto" });
 }
 
 function countActiveFilterChips() {
@@ -3923,6 +3909,9 @@ function renderSessionBar() {
   bar.innerHTML = "";
 
   sessions.forEach(session => {
+    const tabWrap = document.createElement("div");
+    tabWrap.className = "session-tab-wrap";
+
     const tab = document.createElement("div");
     tab.setAttribute("role", "button");
     tab.tabIndex = session.id === currentSessionId ? 0 : -1;
@@ -3935,7 +3924,10 @@ function renderSessionBar() {
     label.textContent = sessionLabel(session);
     tab.appendChild(label);
 
-    if (sessions.length > 1) {
+    tabWrap.appendChild(tab);
+
+    if (sessions.length > 1 && session.id === currentSessionId) {
+      tabWrap.classList.add("session-tab-wrap--closable");
       const close = document.createElement("button");
       close.type = "button";
       close.className = "session-tab-close";
@@ -3943,10 +3935,10 @@ function renderSessionBar() {
       close.dataset.closeSession = session.id;
       close.setAttribute("aria-label", `${t("session.close")}: ${sessionLabel(session)}`);
       close.title = t("session.close");
-      tab.appendChild(close);
+      tabWrap.appendChild(close);
     }
 
-    bar.appendChild(tab);
+    bar.appendChild(tabWrap);
   });
 
   const addBtn = document.createElement("button");
@@ -4968,6 +4960,9 @@ function applyFilters(initial = false, options = {}) {
       if (applySearchApiResult(searchApiResult, options)) return;
     }
     renderActiveFilterChips();
+    // Keep the shareable route in sync while the backend request is pending.
+    // The result handler updates it again after rows arrive.
+    updateUrlHash();
     queueSearchApiQuery(querySignature, requestSignature, options);
     return;
   }
@@ -5350,19 +5345,12 @@ function toggleComentarioForRow(row, rowTr, content, btn, originEl = rowTr) {
     expandedComments.clear();
     expandedComments.add(row._rid);
     syncComentarioCard(lastRenderRows);
-    if (!isPhoneViewport()) {
-      requestAnimationFrame(() => {
-        // Keep the selected row visible in the now-shorter table viewport.
-        // The panel itself remains fixed; only the table's local scroller moves.
-        rowTr.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "auto" });
-      });
-    }
   }
   syncComentarioButtons();
 }
 
 function setupComentarioCard() {
-  document.getElementById("comentarioCardClose")?.addEventListener("click", () => {
+  const closeAndRestoreFocus = () => {
     const selectedId = expandedComments.values().next().value;
     const row = [...document.querySelectorAll("#dataTable tbody tr[data-mobile-row-id]")]
       .find(item => item.dataset.mobileRowId === String(selectedId));
@@ -5370,6 +5358,12 @@ function setupComentarioCard() {
       .find(button => button.getClientRects().length > 0);
     closeComentarioCard();
     requestAnimationFrame(() => returnButton?.focus({ preventScroll: true }));
+  };
+  document.getElementById("comentarioCardClose")?.addEventListener("click", closeAndRestoreFocus);
+  document.addEventListener("keydown", event => {
+    if (event.key !== "Escape" || document.getElementById("comentarioCard")?.hidden) return;
+    event.preventDefault();
+    closeAndRestoreFocus();
   });
 }
 

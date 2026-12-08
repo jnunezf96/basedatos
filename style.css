@@ -248,6 +248,19 @@ body {
   min-height: 30px;
 }
 
+.session-tab-wrap {
+  display: flex;
+  align-items: flex-end;
+  gap: 1px;
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+.session-tab-wrap--closable {
+  position: relative;
+  padding-right: 12px;
+}
+
 .session-tab {
   flex: 0 0 auto;
   gap: 4px;
@@ -287,25 +300,40 @@ body {
   z-index: 1;
 }
 
-.session-tab-close {
-  border: 0;
-  background: transparent;
-  color: inherit;
-  font-size: 12px;
+.session-tab-wrap--closable .session-tab-close {
+  position: absolute;
+  top: 3px;
+  right: 0;
+  z-index: 9;
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  min-height: 20px;
+  padding: 0;
+  border: 1px solid #d9def4;
+  border-radius: 50%;
+  background: #fff;
+  color: #7882a7;
+  font-size: 13px;
+  font-weight: 600;
   line-height: 1;
-  opacity: 0.4;
-  flex-shrink: 0;
-  border-radius: 3px;
-  padding: 0 1px;
   cursor: pointer;
-  transition: opacity 0.1s, background 0.1s;
-  position: relative;
-  z-index: 1;
+  box-shadow: 0 1px 3px rgba(37, 51, 105, 0.12);
+  transition: color 0.14s, background 0.14s, border-color 0.14s, transform 0.14s;
 }
 
-.session-tab--active .session-tab-close,
-.session-tab:hover .session-tab-close { opacity: 0.6; }
-.session-tab-close:hover { opacity: 1 !important; background: rgba(0,0,0,0.1); }
+.session-tab-close:hover {
+  color: #a33f56;
+  border-color: #e9bdc7;
+  background: #fff5f7;
+  transform: scale(1.06);
+}
+.session-tab-close:focus-visible {
+  outline: 2px solid #6879dc;
+  outline-offset: 2px;
+}
 
 .session-tab-add {
   display: inline-grid;
@@ -1327,6 +1355,38 @@ input[type="number"]:not(.sr-only):focus-visible {
 
   #dataTable tbody tr.comentario-row-pressable:hover > td {
     background: #f4f7ff;
+  }
+}
+
+/* Selected comments stay at the viewport bottom regardless of result count. */
+#comentarioCard:not([hidden]) {
+  position: fixed;
+  z-index: 1200;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  width: min(560px, calc(100vw - 32px));
+  max-height: min(46dvh, 440px);
+  min-height: 0;
+  margin: 0;
+  overflow: hidden;
+  box-shadow: 0 12px 36px rgba(20, 32, 78, .24), 0 2px 8px rgba(20, 32, 78, .12);
+}
+
+#comentarioCard .comentario-card-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 640px), (orientation: landscape) and (max-width: 980px) and (max-height: 520px) {
+  #comentarioCard:not([hidden]) {
+    left: max(8px, env(safe-area-inset-left));
+    right: max(8px, env(safe-area-inset-right));
+    bottom: max(8px, env(safe-area-inset-bottom));
+    width: auto;
+    max-height: min(56dvh, 600px);
   }
 }
 
@@ -4814,10 +4874,9 @@ tr.lemma-group-row .lemma-group-summary-cell {
     background-clip: padding-box;
   }
 
-  /* Bigger session tabs with breathing room between label and × so
-     thumbs don't close the tab when trying to activate it. */
+  /* Keep the touch target generous; the close control sits outside the tab. */
   .session-tab {
-    gap: 12px;
+    gap: 4px;
     min-height: 40px;
     min-width: 40px;
     padding: 8px 10px 9px 14px;
@@ -4830,14 +4889,24 @@ tr.lemma-group-row .lemma-group-summary-cell {
   }
 
   .session-tab-close {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+    top: 5px;
+    right: 0;
+    width: 24px;
+    height: 24px;
+    min-width: 24px;
+    min-height: 24px;
     font-size: 16px;
-    min-width: 26px;
-    min-height: 26px;
-    padding: 0;
-    opacity: 0.55;
+  }
+
+  .session-tab-wrap--closable {
+    padding-right: 14px;
+  }
+
+  .session-tab-wrap--closable .session-tab-close {
+    width: 24px;
+    height: 24px;
+    min-width: 24px;
+    min-height: 24px;
   }
 
   .session-tab-add {
@@ -6478,28 +6547,14 @@ body.study-fullscreen-active .study-stage--fullscreen {
 .real-search-labels>span { align-self: center; margin: 0; white-space: nowrap; }
 #realSearchTabs { display: flex; align-items: flex-start; gap: 5px; min-width: 0; max-width: 68%; overflow-x: auto; }
 .real-search-actions { display: flex; flex: 0 0 auto; flex-direction: column; align-items: stretch; gap: 5px; margin-left: auto; }
-.real-search-group { flex: none; min-width: 0; }
+.real-search-group { display: inline-flex; align-items: center; gap: 4px; flex: none; min-width: 0; }
 .real-search-tab { display: inline-flex; align-items: center; border: 1px solid transparent; border-radius: 999px; background: #eaeefc; padding: 0 4px 0 0; color: #64749f; font-size: 13px; font-weight: 650; white-space: nowrap; transition: color .15s, background .15s, box-shadow .15s; }
 .real-search-tab[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
 .real-search-tab:hover { color: #3151b6; background: #dfe7fb; }
 .real-search-tab.active { border-color: #d7e0f8; color: #244394; background: #fff; box-shadow: 0 1px 4px rgba(34, 59, 139, .13); }
 .real-search-open { display: inline-flex; align-items: center; min-width: 0; border: 0 !important; border-radius: 999px !important; background: transparent !important; color: inherit !important; padding: 8px 8px 8px 12px !important; font: inherit !important; font-size: inherit !important; font-weight: inherit !important; line-height: inherit; white-space: nowrap; cursor: pointer; }
 .real-search-open:disabled { cursor: not-allowed; }
-.real-search-open::after {
-  content: "";
-  display: block;
-  flex: 0 0 auto;
-  width: 7px;
-  height: 7px;
-  margin: -1px 1px 0 8px;
-  border-right: 1.75px solid #7181a5;
-  border-bottom: 1.75px solid #7181a5;
-  transform: rotate(45deg);
-  transition: transform .15s ease;
-}
-.real-search-open::after { order: 2; }
 .real-search-open > span { order: 1; }
-.real-search-open[aria-expanded="true"]::after { transform: rotate(225deg); }
 .real-search-conditions { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
 .real-search-condition { display: inline-flex; align-items: center; gap: 3px; padding: 2px 6px; background: #edf2ff; border: 1px solid #dce5fc; border-radius: 999px; }
 .real-search-condition.editing { background: #dce6ff; }
@@ -6511,6 +6566,14 @@ body.study-fullscreen-active .study-stage--fullscreen {
 .real-search-labels .real-search-remove:hover { background: #f2f5ff; color: #3151b6; }
 .real-search-labels .real-chip-edit[aria-pressed="true"] { background: #e5ebff; color: #3151b6; }
 .real-search-tab .real-search-remove { margin-left: 1px; }
+.real-search-group > .real-search-remove {
+  flex: 0 0 20px;
+  width: 20px !important;
+  min-width: 20px !important;
+  height: 20px !important;
+  min-height: 20px !important;
+  margin: 0 !important;
+}
 .real-search-condition .real-chip-edit { flex-basis: 16px; width: 16px; height: 16px; min-width: 16px; min-height: 16px; }
 .real-search-condition .real-search-remove { flex-basis: 16px; width: 16px; height: 16px; min-width: 16px; min-height: 16px; font-size: 15px; }
 .real-search-remove { order: 3; font: inherit; font-size: 15px; font-weight: 700; line-height: 1; text-align: center; }
@@ -6795,34 +6858,55 @@ body { font-size: var(--text-base); line-height: 1.45; }
 .real-search-labels > span:first-of-type { grid-column: 1; grid-row: 1; align-self: center; margin: 0; }
 #realConditionsHeading { grid-column: 1; grid-row: 2; align-self: center; margin: 0; }
 #realConditionsHeading[hidden] { display: none !important; }
-#realSearchTabs {
+#realSearchRows {
   grid-column: 2;
-  grid-row: 1;
+  grid-row: 1 / span 2;
+  display: grid;
+  grid-template-columns: max-content;
+  grid-template-rows: auto auto;
+  align-content: start;
   width: 100%;
   max-width: 100%;
   min-width: 0;
   overflow-x: auto;
+  overflow-y: hidden;
   scrollbar-width: none;
   -ms-overflow-style: none;
+  overscroll-behavior-inline: contain;
 }
-#realSearchTabs::-webkit-scrollbar { display: none; width: 0; height: 0; }
+#realSearchRows::-webkit-scrollbar { display: none; width: 0; height: 0; }
+#realSearchTabs {
+  grid-column: 1;
+  grid-row: 1;
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  width: max-content;
+  max-width: none;
+  min-width: 100%;
+  overflow: visible;
+}
 #realSearchConditions {
-  grid-column: 2;
+  grid-column: 1;
   grid-row: 2;
   display: flex;
   align-items: center;
+  width: max-content;
+  max-width: none;
   min-width: 0;
   box-sizing: border-box;
-  width: calc(100% - var(--real-condition-indent, 0px));
-  max-width: calc(100% - var(--real-condition-indent, 0px));
   margin-inline-start: var(--real-condition-indent, 0px);
-  overflow-x: auto;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
+  overflow: visible;
+  white-space: nowrap;
 }
-#realSearchConditions::-webkit-scrollbar { display: none; width: 0; height: 0; }
 #realSearchConditions[hidden] { display: none !important; }
 .real-search-conditions { padding: 0 !important; }
+.real-search-conditions {
+  flex-wrap: nowrap !important;
+  white-space: nowrap !important;
+  width: max-content;
+  min-width: max-content;
+}
 .real-search-conditions > #realNewCondition {
   flex: none;
   width: var(--control-h-sm);
@@ -7044,4 +7128,92 @@ body { font-size: var(--text-base); line-height: 1.45; }
   }
   #filtersPanel .filter-card .filter-options { gap: 6px 8px; }
   #filtersPanel .filter-card.real-fuente .filter-options-toggle { display: none; }
+}
+
+/* Phones use one continuous page from filters through results. */
+@media (max-width: 640px), (orientation: landscape) and (max-width: 980px) and (max-height: 520px) {
+  :root {
+    --mobile-nav-height: 0px;
+    --mobile-nav-space: 0px;
+    --mobile-screen-height: auto;
+  }
+
+  html,
+  body {
+    height: auto;
+    min-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .app-shell {
+    height: auto !important;
+    min-height: 100dvh !important;
+    padding: max(8px, env(safe-area-inset-top)) 8px max(12px, env(safe-area-inset-bottom));
+    gap: 8px;
+    overflow: visible !important;
+  }
+
+  .panel-shell {
+    flex: 0 0 auto !important;
+    height: auto !important;
+    min-height: 0;
+    overflow: visible !important;
+  }
+
+  .data-panel {
+    flex: 0 0 auto !important;
+    height: auto !important;
+    min-height: 0;
+    overflow: visible !important;
+    overscroll-behavior: auto;
+  }
+
+  .table-scroll {
+    flex: 0 0 auto !important;
+    height: auto !important;
+    min-height: 120px;
+    max-height: none !important;
+    overflow: visible !important;
+    overscroll-behavior: auto;
+  }
+
+  .comentario-card {
+    height: auto !important;
+    max-height: none;
+    overflow: visible;
+  }
+
+  /* Filter chips live inside the results card. Keep wide AND/OR groups
+     inside the card so changing searches cannot create a long x-scroll tail. */
+  .active-filters-bar {
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior-x: none;
+  }
+
+  .active-filters-bar > .chips-zone {
+    flex: 1 1 100%;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .chips-zone > .filter-chip {
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  #dataTable td.mobile-row-anchor-cell {
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+
+  .scroll-nav { display: none !important; }
+
+  .app-shell input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  .app-shell textarea,
+  .app-shell select {
+    font-size: 16px !important;
+  }
 }
