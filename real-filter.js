@@ -20,11 +20,40 @@ const realFieldName = field => realLanguage().fields[["Editado", "Original", "Tr
 const realScopeName = scope => realLanguage().scopes[["word", "phrase", "whole"].indexOf(scope)] || realLanguage().scopes[2];
 const realModeName = mode => realLanguage().modes[["exact", "starts", "any", "ends"].indexOf(mode)] || realLanguage().modes[2];
 const realConditionModes = (field, scope) => {
-  if (!["Editado", "Original", "Traducción", "Comentario"].includes(field)) return [];
+  if (!["Editado", "Original", "Traducción", "Comentario", "Fuente"].includes(field)) return [];
   if (scope === "phrase") return ["exact", "any"];
   if (scope === "word" || scope === "whole") return ["exact", "starts", "any", "ends"];
   return [];
 };
+
+function realResetForParsedState() {
+  realActiveId = null;
+  realDraft = { field: "Editado", scope: "word", innerLogic: "AND", conditions: [] };
+  realEditingSearch = false;
+  realEditingCondition = -1;
+  realAddingCondition = false;
+  realNewSearchRequested = false;
+}
+
+function realCreateRestoredGroup(parsedGroup, id, owner) {
+  if (!parsedGroup || !Array.isArray(parsedGroup.inputs) || !parsedGroup.inputs.length) return null;
+  const scopes = [...new Set(parsedGroup.inputs.map(input => input.scope || parsedGroup.scope))];
+  if (scopes.length !== 1 && !parsedGroup.grouped) return null;
+  const logic = parsedGroup.logic === "OR" ? "OR" : "AND";
+  return {
+    id,
+    owner,
+    type: "conditionGroup",
+    field: parsedGroup.field,
+    scope: parsedGroup.grouped ? parsedGroup.scope : scopes[0],
+    logic,
+    innerLogic: parsedGroup.grouped
+      ? (parsedGroup.innerLogic === "OR" ? "OR" : "AND")
+      : (parsedGroup.inputs.length > 1 ? logic : "AND"),
+    conditions: parsedGroup.inputs.map(({ mode, negate, value }) => ({ mode, negate: !!negate, value }))
+  };
+}
+
 function realTranslateUI() {
   const words = realLanguage();
   document.querySelectorAll("[data-real-text]").forEach(el => { el.textContent = words[el.dataset.realText]; });

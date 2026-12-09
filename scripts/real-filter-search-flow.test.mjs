@@ -6,7 +6,7 @@ import vm from "node:vm";
 const source = readFileSync(new URL("../real-filter.js", import.meta.url), "utf8");
 
 function stage({ activeId = null, conditions = [], adding = false, editing = -1 }, value) {
-  const context = vm.createContext({ document: { addEventListener() {} } });
+  const context = vm.createContext({ document: { addEventListener() {}, getElementById() { return null; } } });
   vm.runInContext(source, context);
   const result = vm.runInContext(`
     realActiveId = ${JSON.stringify(activeId)};
@@ -45,7 +45,44 @@ test("editing a completed condition replaces it without changing its search", ()
   assert.deepEqual(result, { activeId: "group_1", conditions: ["nahuatl-tlahtolli", "tlacatl"] });
 });
 
-test("a completed search closes its condition chips", () => {
+test("Fuente exposes its supported match modes in word and phrase searches", () => {
+  const context = vm.createContext({ document: { addEventListener() {}, getElementById() { return null; } } });
+  vm.runInContext(source, context);
+  const result = vm.runInContext(`JSON.stringify({
+    word: realConditionModes("Fuente", "word"),
+    phrase: realConditionModes("Fuente", "phrase"),
+    whole: realConditionModes("Fuente", "whole")
+  })`, context);
+  assert.deepEqual(JSON.parse(result), {
+    word: ["exact", "starts", "any", "ends"],
+    phrase: ["exact", "any"],
+    whole: ["exact", "starts", "any", "ends"]
+  });
+});
+
+test("restored simple searches become visible condition groups", () => {
+  const context = vm.createContext({ document: { addEventListener() {}, getElementById() { return null; } } });
+  vm.runInContext(source, context);
+  const result = vm.runInContext(`JSON.stringify(realCreateRestoredGroup({
+    grouped: false,
+    field: "Editado",
+    scope: "whole",
+    logic: "AND",
+    inputs: [{ mode: "exact", negate: false, value: "nahuatl", scope: "whole" }]
+  }, 7, "group_1"))`, context);
+  assert.deepEqual(JSON.parse(result), {
+    id: 7,
+    owner: "group_1",
+    type: "conditionGroup",
+    field: "Editado",
+    scope: "whole",
+    logic: "AND",
+    innerLogic: "AND",
+    conditions: [{ mode: "exact", negate: false, value: "nahuatl" }]
+  });
+});
+
+test("a completed search keeps its selected conditions in the current group", () => {
   const elements = { realOuter: { value: "AND" } };
   const context = vm.createContext({
     document: { addEventListener() {}, getElementById: id => elements[id] },
@@ -61,9 +98,8 @@ test("a completed search closes its condition chips", () => {
     realResetInput = () => {};
     renderRealSearchLabels = () => {};
     realDraft = { field: "Editado", scope: "word", innerLogic: "AND", conditions: [{ value: "nahuatl" }] };
-    realExpanded = true;
     realApplyDraft();
-    JSON.stringify({ expanded: realExpanded, conditionCount: activeFilters[0].conditions.length });
+    JSON.stringify({ activeId: realActiveId, newSearchRequested: realNewSearchRequested, conditionCount: activeFilters[0].conditions.length });
   `, context);
-  assert.deepEqual(JSON.parse(result), { expanded: false, conditionCount: 1 });
+  assert.deepEqual(JSON.parse(result), { activeId: "group_1", newSearchRequested: false, conditionCount: 1 });
 });

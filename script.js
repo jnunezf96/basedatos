@@ -10692,16 +10692,15 @@ function applyParsedState(state) {
     selectedChipGroupIds.clear();
     groupOrder = [];
     groupCounter = 0;
+    if (typeof realResetForParsedState === "function") realResetForParsedState();
 
     state.groups.forEach(g => {
       const groupId = `group_${++groupCounter}`;
-      if (g.grouped) {
-        activeFilters.push({
-          id: ++filterIdCounter, owner: groupId, type: "conditionGroup",
-          field: g.field, scope: g.scope, logic: g.logic,
-          innerLogic: g.innerLogic,
-          conditions: g.inputs.map(({ mode, negate, value }) => ({ mode, negate, value })),
-        });
+      const restoredGroup = typeof realCreateRestoredGroup === "function"
+        ? realCreateRestoredGroup(g, ++filterIdCounter, groupId)
+        : null;
+      if (restoredGroup) {
+        activeFilters.push(restoredGroup);
         groupOrder.push({ id: groupId, logic: g.logic, scopeChoice: g.scope });
         return;
       }

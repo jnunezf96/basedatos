@@ -45,6 +45,7 @@ def load_search_service() -> Any:
     spec = importlib.util.spec_from_file_location("nahuatl_search_service", path)
     require(spec is not None and spec.loader is not None, "could not load search_service.py")
     module = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = module
     spec.loader.exec_module(module)
     return module
 
