@@ -734,7 +734,7 @@ const I18N = {
     "filter.help": "Filter help",
     "filter.options": "Options",
     "label.column": "Column",
-    "label.scope": "Search in",
+    "label.scope": "Search as",
     "scope.whole": "Cell",
     "scope.word": "Word",
     "scope.phrase": "Phrase",

@@ -1746,6 +1746,9 @@ input[type="number"]:not(.sr-only):focus-visible {
 }
 
 .chip-label {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1753,13 +1756,20 @@ input[type="number"]:not(.sr-only):focus-visible {
 
 .chip-edit {
   border: 0;
-  padding: 0;
+  padding: 1px 3px;
+  margin: -1px -3px;
+  border-radius: 6px;
   background: transparent;
   color: inherit;
   font: inherit;
   text-align: left;
   cursor: pointer;
   min-width: 0;
+  transition: background-color 0.15s;
+}
+
+.chip-edit:hover {
+  background: rgba(255, 255, 255, 0.55);
 }
 
 .chip-edit:focus-visible {
@@ -6555,10 +6565,17 @@ body.study-fullscreen-active .study-stage--fullscreen {
 .real-search-open { display: inline-flex; align-items: center; min-width: 0; border: 0 !important; border-radius: 999px !important; background: transparent !important; color: inherit !important; padding: 8px 8px 8px 12px !important; font: inherit !important; font-size: inherit !important; font-weight: inherit !important; line-height: inherit; white-space: nowrap; cursor: pointer; }
 .real-search-open:disabled { cursor: not-allowed; }
 .real-search-open > span { order: 1; }
+.real-search-chevron { display:inline-block; margin-inline-start:1px; color:#93a0bc; font-size:12px; font-weight:500; line-height:1; transition:transform .15s ease; }
+.real-search-group.expanded .real-search-chevron { transform:rotate(180deg); }
+.real-search-group.expanded .real-search-tab { border-radius:12px 12px 7px 7px; }
 .real-search-conditions { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
 .real-search-condition { display: inline-flex; align-items: center; gap: 3px; padding: 2px 6px; background: #edf2ff; border: 1px solid #dce5fc; border-radius: 999px; }
 .real-search-condition.editing { background: #dce6ff; }
 .real-search-condition-label { white-space: nowrap; }
+.real-search-condition-open { display: inline-flex; align-items: center; min-width: 0; padding: 0 6px; border-radius: 7px 7px 13px 13px; background: #edf2ff; color: inherit; font: inherit; cursor: pointer; }
+.real-search-condition-open:hover { color: #244394; background: #e5ecff; }
+.real-search-condition-open:focus-visible { outline: 2px solid #5975db; outline-offset: 2px; }
+.real-condition-remove { order: 0 !important; flex: 0 0 18px; width: 18px; min-width: 18px; height: 18px; min-height: 18px; margin: 0 -4px; }
 .real-search-labels .real-chip-edit,
 .real-search-labels .real-search-remove { display: inline-grid; place-items: center; flex: 0 0 18px; width: 18px; height: 18px; min-width: 18px; min-height: 18px; margin: 0; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #7180a3; cursor: pointer; }
 .real-search-labels .real-chip-edit svg { display: block; width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
@@ -6567,15 +6584,14 @@ body.study-fullscreen-active .study-stage--fullscreen {
 .real-search-labels .real-chip-edit[aria-pressed="true"] { background: #e5ebff; color: #3151b6; }
 .real-search-tab .real-search-remove { margin-left: 1px; }
 .real-search-group > .real-search-remove {
-  flex: 0 0 20px;
-  width: 20px !important;
-  min-width: 20px !important;
-  height: 20px !important;
-  min-height: 20px !important;
+  flex: 0 0 18px;
+  width: 18px !important;
+  min-width: 18px !important;
+  height: 18px !important;
+  min-height: 18px !important;
   margin: 0 !important;
 }
 .real-search-condition .real-chip-edit { flex-basis: 16px; width: 16px; height: 16px; min-width: 16px; min-height: 16px; }
-.real-search-condition .real-search-remove { flex-basis: 16px; width: 16px; height: 16px; min-width: 16px; min-height: 16px; font-size: 15px; }
 .real-search-remove { order: 3; font: inherit; font-size: 15px; font-weight: 700; line-height: 1; text-align: center; }
 .real-search-remove:hover { background: #f2f5ff; color: #3151b6; }
 .real-search-join { font-size: 13px; font-weight: 700; color: #8190b4; }
@@ -6896,8 +6912,18 @@ body { font-size: var(--text-base); line-height: 1.45; }
   min-width: 0;
   box-sizing: border-box;
   margin-inline-start: var(--real-condition-indent, 0px);
+  position: relative;
+  padding-top: 6px;
   overflow: visible;
   white-space: nowrap;
+}
+#realSearchConditions::before {
+  content: "";
+  position: absolute;
+  left: 11px;
+  top: -1px;
+  height: 8px;
+  border-left: 1px solid #d5deef;
 }
 #realSearchConditions[hidden] { display: none !important; }
 .real-search-conditions { padding: 0 !important; }
@@ -6906,6 +6932,11 @@ body { font-size: var(--text-base); line-height: 1.45; }
   white-space: nowrap !important;
   width: max-content;
   min-width: max-content;
+  box-sizing: border-box;
+  padding: 2px 5px !important;
+  border: 1px solid #e1e7f3;
+  border-radius: 7px 7px 13px 13px;
+  background: #f8faff;
 }
 .real-search-conditions > #realNewCondition {
   flex: none;
@@ -6969,10 +7000,17 @@ body { font-size: var(--text-base); line-height: 1.45; }
   min-height: var(--control-h-sm) !important;
   height: var(--control-h-sm) !important;
 }
+#filtersPanel .real-search-condition-open {
+  border: 1px solid #dce5fc !important;
+  border-radius: 7px 7px 13px 13px !important;
+  padding-inline: 6px !important;
+  background: #edf2ff !important;
+}
+#filtersPanel .real-search-condition-open:hover { background: #e5ecff !important; }
 #filtersPanel .real-search-tab .real-chip-edit,
 #filtersPanel .real-search-tab .real-search-remove { min-height: 18px !important; height: 18px !important; }
-#filtersPanel .real-search-condition .real-chip-edit,
-#filtersPanel .real-search-condition .real-search-remove { min-height: 16px !important; height: 16px !important; }
+#filtersPanel .real-search-condition .real-chip-edit { min-height: 16px !important; height: 16px !important; }
+#filtersPanel .real-condition-remove { min-height: 18px !important; height: 18px !important; }
 
 /* Close the remaining visible-state outliers found by the rendered audit. */
 .search-layer-btn,

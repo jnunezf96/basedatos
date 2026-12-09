@@ -1,0 +1,52 @@
+<style>
+  .fresh { color:#24345f; }
+  .fresh h2 { margin:0 0 6px; }
+  .fresh .sub { margin:0 0 18px; color:#687795; }
+  .fresh-card { max-width:850px; margin:auto; padding:20px; border:1px solid #e0e6f5; border-radius:15px; background:#fff; }
+  .fresh-caption { margin:0 0 12px; color:#7783a0; font-size:13px; }
+  .fresh-rail { display:flex; align-items:flex-start; gap:8px; padding:10px; border:1px solid #e2e8f7; border-radius:10px; background:#f8f9fe; overflow:auto; }
+  .fresh-group { display:flex; flex-direction:column; align-items:flex-start; gap:6px; }
+  .fresh-chip { min-height:32px; display:inline-flex; align-items:center; gap:8px; padding:4px 10px 4px 12px; border:1px solid #d7e0f4; border-radius:999px; background:#edf1fc; color:#53658d; font:600 13px system-ui,sans-serif; white-space:nowrap; }
+  .fresh-group.active .fresh-chip { background:#fff; border-color:#cbd7f2; color:#244394; box-shadow:0 1px 4px rgba(34,59,139,.10); }
+  .fresh-dot { width:6px; height:6px; border-radius:50%; background:#9aabd2; }
+  .fresh-group.active .fresh-dot { background:#5572c4; }
+  .fresh-join { align-self:center; padding:0 3px; color:#8190b4; font-size:12px; font-weight:700; }
+  .fresh-conditions { display:flex; align-items:center; flex-wrap:wrap; gap:5px; margin-left:13px; padding:5px 0 0 12px; border-left:1px solid #cbd5eb; position:relative; }
+  .fresh-conditions:before { content:""; position:absolute; left:0; top:15px; width:8px; border-top:1px solid #cbd5eb; }
+  .fresh-condition { padding:4px 8px; border:1px solid #e1e7f3; border-radius:999px; background:#f3f5fb; color:#596987; font:500 11px system-ui,sans-serif; white-space:nowrap; }
+  .fresh-layer { display:inline-flex; align-items:center; gap:5px; min-height:22px; margin-left:9px; padding:2px 7px; border:1px solid #e0e6f2; border-radius:999px; background:#fff; color:#7785a1; font:500 10px system-ui,sans-serif; cursor:pointer; }
+  .fresh-layer:hover,.fresh-layer:focus-visible { border-color:#b9c8ea; color:#385599; background:#f8faff; }
+  .fresh-layer:focus-visible { outline:2px solid #718bd0; outline-offset:2px; }
+  .fresh-layer .mini-chevron { color:#8392af; transition:transform .15s; }
+  .fresh-layer[aria-expanded="true"] .mini-chevron { transform:rotate(180deg); }
+  .fresh-group.collapsed .fresh-conditions { display:none; }
+  .fresh-group.collapsed .fresh-chip { background:#f1f3f9; }
+  .fresh-note { max-width:850px; margin:12px auto 0; color:#687795; font-size:13px; }
+  .fresh-switch { display:flex; gap:8px; margin:16px 0 0; }
+  .fresh-switch button { padding:7px 11px; border:1px solid #dbe2f2; border-radius:8px; background:#fff; color:#465a84; cursor:pointer; }
+  .fresh-switch button[aria-pressed="true"] { background:#e9eeff; border-color:#c4d0ef; color:#2b438b; }
+</style>
+<div class="fresh">
+  <h2>Una búsqueda, dos capas visibles</h2>
+  <p class="sub">Cada búsqueda conserva su chip. Una pequeña pestaña “condiciones” revela que puedes abrir la segunda sin confundirla con otra condición.</p>
+  <section class="fresh-card">
+    <p class="fresh-caption">Búsquedas aplicadas</p>
+    <div class="fresh-rail">
+      <div class="fresh-group active" id="fresh-one">
+        <div class="fresh-chip"><span class="fresh-dot"></span><span>1 · Traducción / Palabra</span></div>
+        <div class="fresh-conditions"><span class="fresh-condition">Contiene “tortilla”</span><span class="fresh-condition">Y</span><span class="fresh-condition">Empieza por “maíz”</span></div>
+      </div>
+      <span class="fresh-join">Y</span>
+      <div class="fresh-group collapsed" id="fresh-two">
+        <div class="fresh-chip"><span class="fresh-dot"></span><span>2 · Original / Frase</span>
+          <button class="fresh-layer" type="button" aria-expanded="false" aria-controls="fresh-two-conditions" onclick="const g=document.getElementById('fresh-two'),open=g.classList.toggle('collapsed')===false;this.setAttribute('aria-expanded',String(open));this.querySelector('.layer-label').textContent=open?'Condiciones':'Condiciones';document.getElementById('fresh-two-conditions').hidden=!open;">
+            <span class="layer-label">Condiciones</span><span class="mini-chevron" aria-hidden="true">⌄</span>
+          </button>
+        </div>
+        <div class="fresh-conditions" id="fresh-two-conditions" hidden><span class="fresh-condition">Contiene “…”</span><span class="fresh-condition">Y</span><span class="fresh-condition">Es igual a “…”</span></div>
+      </div>
+      <button class="fresh-layer" type="button" aria-pressed="false" onclick="const b=this,expanded=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(expanded));document.getElementById('fresh-two').classList.toggle('collapsed',!expanded);document.getElementById('fresh-two-conditions').hidden=!expanded;document.querySelector('#fresh-two .fresh-layer').setAttribute('aria-expanded',String(expanded));">Comparar abierto / cerrado</button>
+    </div>
+  </section>
+  <p class="fresh-note">La señal es la palabra “Condiciones” dentro del chip: el usuario puede pulsar justo donde espera encontrar las reglas de esa búsqueda. La línea tenue mantiene cada condición conectada a su búsqueda.</p>
+</div>

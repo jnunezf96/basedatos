@@ -1,0 +1,57 @@
+<style>
+  .di { color:#24345f; }
+  .di h2 { margin:0 0 6px; }
+  .di .sub { margin:0 0 18px; color:#687795; }
+  .di-card { max-width:900px; margin:auto; padding:17px; border:1px solid #e0e6f5; border-radius:15px; background:#fff; }
+  .di-head { display:grid; grid-template-columns:92px 1fr; grid-template-rows:34px 34px; align-items:center; column-gap:10px; }
+  .di-label { align-self:center; color:#64749f; font:600 12px system-ui,sans-serif; letter-spacing:.03em; white-space:nowrap; }
+  .di-rows { min-width:0; }
+  .di-searches { grid-column:2; grid-row:1; display:flex; align-items:center; gap:5px; min-height:34px; }
+  .di-search { display:inline-flex; align-items:center; min-height:32px; border:1px solid transparent; border-radius:999px; background:#eaeefc; padding:0 5px 0 0; color:#64749f; font:650 13px system-ui,sans-serif; white-space:nowrap; }
+  .di-search.active { border-color:#d7e0f8; border-radius:12px 12px 7px 7px; color:#244394; background:#fff; box-shadow:0 1px 4px rgba(34,59,139,.13); }
+  .di-search button { display:inline-flex; align-items:center; gap:7px; min-height:30px; padding:0 8px 0 12px; border:0; border-radius:999px; background:transparent; color:inherit; font:inherit; white-space:nowrap; }
+  .di-dot { width:6px; height:6px; border-radius:50%; background:#9aabd2; }
+  .di-search.active .di-dot { background:#5572c4; }
+  .di-chevron { color:#93a0bc; font-size:11px; }
+  .di-search.active .di-chevron { transform:rotate(180deg); }
+  .di-logic { display:inline-flex; align-items:center; gap:2px; padding:3px; border-radius:999px; background:#eaeefc; white-space:nowrap; }
+  .di-logic span { display:grid; place-items:center; min-width:24px; height:23px; border-radius:999px; color:#64749f; font:700 12px system-ui,sans-serif; }
+  .di-logic span.active { color:#244394; background:#fff; box-shadow:0 1px 4px rgba(34,59,139,.13); }
+  .di-plus { display:grid; place-items:center; width:24px; height:24px; margin-left:3px; border:1px solid #dbe3f4; border-radius:50%; background:#fff; color:#5270b6; font:600 17px system-ui,sans-serif; }
+  .di-conditions-row { grid-column:2; grid-row:2; position:relative; display:flex; align-items:center; gap:6px; min-height:34px; margin-left:231px; padding-top:2px; }
+  .di-conditions-row:before { content:""; position:absolute; left:13px; top:-4px; height:10px; border-left:1px solid #d5deef; }
+  .di-conditions { display:inline-flex; align-items:center; gap:6px; margin-left:13px; padding-left:0; position:relative; }
+  .di-condition { display:inline-flex; align-items:center; min-height:28px; padding:0 8px; border:1px solid #dce5fc; border-radius:999px; background:#edf2ff; color:#596987; font:500 12px system-ui,sans-serif; white-space:nowrap; }
+  .di-condition button { padding:0; border:0; background:transparent; color:inherit; font:inherit; }
+  .di-condition .remove { margin-left:4px; color:#8a96ae; font-size:14px; }
+  .di-add { display:grid; place-items:center; width:25px; height:25px; border:1px solid #dbe3f4; border-radius:50%; background:#fff; color:#5270b6; font:600 17px system-ui,sans-serif; }
+  .di-note { max-width:900px; margin:12px auto 0; color:#687795; font-size:13px; }
+</style>
+<div class="di">
+  <h2>La misma interfaz, con una relación apenas sugerida</h2>
+  <p class="sub">Sin piezas nuevas: los chips actuales y el control Y/O conservan su forma y su peso.</p>
+  <section class="di-card">
+    <div class="di-head">
+      <span class="di-label" style="grid-column:1;grid-row:1">BÚSQUEDAS</span>
+      <span class="di-label" style="grid-column:1;grid-row:2">CONDICIONES</span>
+      <div class="di-rows" style="display:contents">
+        <div class="di-searches">
+          <div class="di-search"><button><span>1 · Editado / Palabra</span><span class="di-chevron">⌄</span></button></div>
+          <div class="di-logic"><span class="active">Y</span><span>O</span></div>
+          <div class="di-search active"><button><span>2 · Traducción / Palabra</span><span class="di-chevron">⌄</span></button></div>
+          <span style="color:#8a96ae;font-size:16px">×</span>
+          <span class="di-plus">+</span>
+        </div>
+        <div class="di-conditions-row">
+          <div class="di-conditions">
+            <span class="di-condition"><button>Contiene “tortilla”</button><span class="remove">×</span></span>
+            <div class="di-logic"><span class="active">Y</span><span>O</span></div>
+            <span class="di-condition"><button>Empieza por “maíz”</button><span class="remove">×</span></span>
+            <span class="di-add">+</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <p class="di-note">La pequeña línea nace justo bajo la búsqueda abierta y cae hacia su fila de condiciones. Las formas, los colores y el Y/O siguen siendo los tuyos.</p>
+</div>

@@ -1,0 +1,47 @@
+<style>
+  .implicit { color:#24345f; }
+  .implicit h2 { margin:0 0 6px; }
+  .implicit .sub { margin:0 0 18px; color:#687795; }
+  .implicit-card { max-width:850px; margin:auto; padding:20px; border:1px solid #e0e6f5; border-radius:15px; background:#fff; }
+  .implicit-caption { margin:0 0 12px; color:#7783a0; font-size:13px; }
+  .implicit-rail { display:flex; align-items:flex-start; gap:8px; padding:10px; border:1px solid #e2e8f7; border-radius:10px; background:#f8f9fe; overflow:auto; }
+  .implicit-group { display:flex; flex-direction:column; align-items:flex-start; gap:0; }
+  .implicit-chip { min-height:32px; display:inline-flex; align-items:center; gap:8px; padding:4px 12px; border:1px solid #d7e0f4; border-radius:999px; background:#edf1fc; color:#53658d; font:600 13px system-ui,sans-serif; white-space:nowrap; position:relative; cursor:pointer; }
+  .implicit-group.active .implicit-chip { background:#fff; border-color:#cbd7f2; color:#244394; box-shadow:0 1px 4px rgba(34,59,139,.10); }
+  .implicit-group:not(.active) .implicit-chip:hover { background:#f7f9ff; border-color:#c2cfe9; }
+  .implicit-chip:focus-visible { outline:2px solid #718bd0; outline-offset:2px; }
+  .implicit-dot { width:6px; height:6px; border-radius:50%; background:#9aabd2; }
+  .implicit-group.active .implicit-dot { background:#5572c4; }
+  .implicit-group.open .implicit-chip { border-radius:14px 14px 7px 7px; padding-bottom:7px; }
+  .implicit-group.open .implicit-chip:after { content:""; position:absolute; left:18px; bottom:-4px; width:7px; height:7px; border-right:1px solid #d5deef; border-bottom:1px solid #d5deef; background:#fff; transform:rotate(45deg); z-index:2; }
+  .implicit-join { align-self:center; padding:0 3px; color:#8190b4; font-size:12px; font-weight:700; }
+  .implicit-conditions { display:flex; align-items:center; flex-wrap:wrap; gap:5px; margin-left:13px; padding:7px 0 0 12px; border-left:1px solid #d5deef; position:relative; }
+  .implicit-conditions:before { content:""; position:absolute; left:-1px; top:0; height:8px; border-left:1px solid #d5deef; }
+  .implicit-condition { padding:4px 8px; border:1px solid #e1e7f3; border-radius:999px; background:#f3f5fb; color:#596987; font:500 11px system-ui,sans-serif; white-space:nowrap; }
+  .implicit-group.collapsed .implicit-conditions { display:none; }
+  .implicit-group.collapsed .implicit-chip { background:#f1f3f9; }
+  .implicit-note { max-width:850px; margin:12px auto 0; color:#687795; font-size:13px; }
+  .implicit-actions { display:flex; gap:8px; margin:16px 0 0; }
+  .implicit-actions button { padding:7px 11px; border:1px solid #dbe2f2; border-radius:8px; background:#fff; color:#465a84; cursor:pointer; }
+  .implicit-actions button[aria-pressed="true"] { background:#e9eeff; border-color:#c4d0ef; color:#2b438b; }
+</style>
+<div class="implicit">
+  <h2>Una pista en la forma, no en una etiqueta</h2>
+  <p class="sub">El segundo chip se abre hacia abajo y sus condiciones quedan conectadas justo debajo.</p>
+  <section class="implicit-card">
+    <p class="implicit-caption">Búsquedas aplicadas</p>
+    <div class="implicit-rail">
+      <div class="implicit-group active">
+        <button class="implicit-chip" type="button" aria-expanded="true"><span class="implicit-dot"></span><span>1 · Traducción / Palabra</span></button>
+        <div class="implicit-conditions"><span class="implicit-condition">Contiene “tortilla”</span><span class="implicit-condition">Y</span><span class="implicit-condition">Empieza por “maíz”</span></div>
+      </div>
+      <span class="implicit-join">Y</span>
+      <div class="implicit-group collapsed" id="implicit-two">
+        <button class="implicit-chip" type="button" aria-expanded="false" onclick="const g=document.getElementById('implicit-two'),open=g.classList.toggle('collapsed')===false;g.classList.toggle('open',open);this.setAttribute('aria-expanded',String(open));document.getElementById('implicit-two-conditions').hidden=!open;"><span class="implicit-dot"></span><span>2 · Original / Frase</span></button>
+        <div class="implicit-conditions" id="implicit-two-conditions" hidden><span class="implicit-condition">Contiene “…”</span><span class="implicit-condition">Y</span><span class="implicit-condition">Es igual a “…”</span></div>
+      </div>
+    </div>
+    <div class="implicit-actions"><button type="button" aria-pressed="false" onclick="const g=document.getElementById('implicit-two'),b=g.querySelector('.implicit-chip'),open=this.getAttribute('aria-pressed')!=='true';this.setAttribute('aria-pressed',String(open));g.classList.toggle('collapsed',!open);g.classList.toggle('open',open);b.setAttribute('aria-expanded',String(open));document.getElementById('implicit-two-conditions').hidden=!open;">Comparar abierto / cerrado</button></div>
+  </section>
+  <p class="implicit-note">La pista aparece al cerrar el segundo chip: su forma deja un pequeño “hueco” visual hacia abajo. Al pulsarlo, las condiciones se despliegan desde ese mismo punto.</p>
+</div>

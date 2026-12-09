@@ -1,0 +1,57 @@
+<style>
+  .cue-demo { color:#24345f; }
+  .cue-demo h2 { margin:0 0 6px; }
+  .cue-demo .subtitle { margin:0 0 18px; }
+  .cue-card { max-width:790px; margin:0 auto; padding:18px; border:1px solid #e0e6f5; border-radius:15px; background:#fff; }
+  .cue-caption { margin:0 0 12px; color:#7783a0; font-size:13px; }
+  .cue-rail { display:flex; flex-direction:column; align-items:flex-start; gap:8px; padding:9px 11px; border:1px solid #e2e8f7; border-radius:10px; background:#f8f9fe; }
+  .cue-search { display:inline-flex; align-items:center; gap:8px; min-height:31px; padding:5px 9px 5px 11px; border:1px solid #c4d0ef; border-radius:999px; background:#e9eeff; color:#2b438b; font-size:12px; font-weight:700; white-space:nowrap; box-shadow:0 1px 3px rgba(36,59,127,.08); }
+  .cue-group { display:flex; flex-direction:column; align-items:flex-start; }
+  .cue-rules { position:relative; display:flex; align-items:center; flex-wrap:wrap; gap:5px; margin:2px 0 0 13px; padding:7px 0 0 13px; }
+  .cue-rules:before { content:""; position:absolute; left:0; top:-6px; bottom:10px; width:1px; background:#cbd5eb; }
+  .cue-rules:after { content:""; position:absolute; left:0; top:15px; width:9px; height:1px; background:#cbd5eb; }
+  .cue-condition { min-height:25px; padding:4px 8px; border:1px solid #e1e7f3; border-radius:999px; background:#f3f5fb; color:#596987; font-size:11px; font-weight:500; white-space:nowrap; }
+  .cue-join { color:#8b96af; font-size:11px; font-weight:700; }
+  .cue-collapsed { display:flex; align-items:center; gap:9px; padding:7px 10px; border:1px solid #d8e0f2; border-radius:10px; background:#fff; color:#43577f; text-align:left; box-shadow:0 1px 2px rgba(36,59,127,.04); }
+  .cue-collapsed:hover { border-color:#b8c6e8; background:#fbfcff; }
+  .cue-collapsed:focus-visible { outline:2px solid #718bd0; outline-offset:2px; }
+  .cue-collapsed .cue-search-name { font-size:12px; font-weight:700; white-space:nowrap; }
+  .cue-collapsed .cue-sub { display:flex; align-items:center; gap:5px; color:#7c89a3; font-size:10px; }
+  .cue-chevron { margin-left:auto; color:#7182a5; font-size:12px; }
+  .cue-hidden-rules { display:none; margin:4px 0 1px 12px; padding-left:12px; border-left:1px solid #cbd5eb; }
+  .cue-hidden-rules .cue-condition { display:inline-block; margin:3px 3px 0 0; }
+  .cue-collapsed[aria-expanded="true"] { border-color:#bdcbed; background:#f5f7ff; }
+  .cue-collapsed[aria-expanded="true"] .cue-chevron { transform:rotate(180deg); }
+  .cue-explain { max-width:790px; margin:12px auto 0; color:#687795; font-size:13px; }
+</style>
+<div class="cue-demo">
+  <h2>La segunda búsqueda deja ver que tiene reglas</h2>
+  <p class="subtitle">Una vista previa tenue de sus condiciones hace que la búsqueda parezca desplegable antes de pulsarla.</p>
+  <section class="cue-card">
+    <p class="cue-caption">Búsquedas aplicadas</p>
+    <div class="cue-rail">
+      <div class="cue-group">
+        <span class="cue-search">1 · Traducción / Palabra</span>
+        <div class="cue-rules">
+          <span class="cue-condition">Contiene “tortilla”</span>
+          <span class="cue-join">Y</span>
+          <span class="cue-condition">Empieza por “maíz”</span>
+        </div>
+      </div>
+      <div>
+        <button type="button" class="cue-collapsed" aria-expanded="false" aria-controls="cue-hidden-rules" onclick="const open=this.getAttribute('aria-expanded')!=='true';this.setAttribute('aria-expanded',open);document.getElementById('cue-hidden-rules').style.display=open?'block':'none';document.getElementById('cue-action').textContent=open?'Ocultar condiciones':'Ver condiciones';">
+          <span class="cue-search-name">2 · Original / Frase</span>
+          <span class="cue-sub"><span>Contiene “…”</span><span>·</span><span>y 1 más</span></span>
+          <span class="cue-chevron" aria-hidden="true">⌄</span>
+          <span id="cue-action" style="position:absolute;left:-9999px">Ver condiciones</span>
+        </button>
+        <div class="cue-hidden-rules" id="cue-hidden-rules">
+          <span class="cue-condition">Contiene “…”</span>
+          <span class="cue-join">Y</span>
+          <span class="cue-condition">Es igual a “…”</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <p class="cue-explain">La segunda búsqueda ya insinúa sus condiciones (“Contiene … y 1 más”). Pulsa el renglón para desplegarlas y volver a pulsarlo para plegarlas.</p>
+</div>

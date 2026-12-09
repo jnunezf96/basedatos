@@ -1,0 +1,59 @@
+<style>
+  .hierarchy-board { color: #22315e; }
+  .hierarchy-board h2 { margin: 0 0 6px; }
+  .hierarchy-board .subtitle { margin: 0 0 20px; }
+  .hierarchy-options { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+  .hierarchy-choice { border: 1px solid #d8e0f6; border-radius: 15px; padding: 16px; background: #fff; cursor: pointer; box-shadow: 0 4px 14px rgba(39,61,131,.06); }
+  .hierarchy-choice:hover { border-color: #8199df; box-shadow: 0 6px 20px rgba(39,61,131,.12); }
+  .hierarchy-choice.selected { border: 2px solid #4565ca; padding: 15px; background: #f5f7ff; }
+  .hierarchy-choice h3 { margin: 0 0 5px; color: #2c438f; }
+  .hierarchy-choice > p { margin: 0 0 15px; color: #68779d; font-size: 14px; }
+  .mock-search { border: 2px solid #b9c8f1; border-radius: 14px; background: #f1f4ff; padding: 12px; }
+  .mock-search-head { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; }
+  .mock-search-title { font-weight:750; color:#263f8d; }
+  .mock-search-meta { font-size:12px; color:#65749c; }
+  .mock-rules { margin-left:18px; border-left:3px solid #cdd7f1; padding:0 0 0 12px; }
+  .mock-rules-label { margin:0 0 7px; color:#7a86a5; text-transform:uppercase; letter-spacing:.08em; font-size:10px; font-weight:750; }
+  .mock-rule { display:inline-flex; align-items:center; border:1px solid #cbd7f4; border-radius:9px; background:white; padding:7px 10px; color:#344875; font-size:13px; font-weight:600; }
+  .mock-rule em { margin-right:5px; color:#6679ae; font-style:normal; font-weight:500; }
+  .mock-join { display:inline-flex; margin:0 6px; border-radius:99px; padding:3px 7px; background:#e5eaf8; color:#68779c; font-size:10px; font-weight:750; }
+  .sentence-shell { padding:13px; border-radius:12px; background:#f5f7fc; border:1px solid #e1e6f2; }
+  .sentence-line { margin:0 0 11px; color:#516184; font-size:14px; }
+  .sentence-line strong { color:#29428d; }
+  .sentence-rules { display:grid; gap:7px; margin-left:13px; padding-left:13px; border-left:2px solid #cdd7f1; }
+  .sentence-rule { display:flex; align-items:center; gap:9px; color:#3c4e76; font-size:13px; }
+  .sentence-rule b { display:grid; place-items:center; width:20px; height:20px; border-radius:50%; background:#e1e8fb; color:#3655ae; font-size:11px; }
+  .sentence-rule code { padding:4px 8px; border-radius:7px; background:white; border:1px solid #dbe2f3; color:#344875; font:600 12px inherit; }
+  @media(max-width:700px) { .hierarchy-options { grid-template-columns:1fr; } }
+</style>
+<div class="hierarchy-board">
+  <h2>Que se entienda de un vistazo</h2>
+  <p class="subtitle">Una búsqueda decide dónde y cómo mirar. Sus condiciones dicen qué debe coincidir dentro de esa búsqueda. ¿Qué forma lo deja más claro?</p>
+  <div class="hierarchy-options">
+    <article class="hierarchy-choice" data-choice="nested" onclick="toggleSelect(this)">
+      <h3>A · La búsqueda contiene reglas</h3>
+      <p>La búsqueda es una tarjeta principal; las condiciones quedan anidadas debajo.</p>
+      <div class="mock-search">
+        <div class="mock-search-head"><span class="mock-search-title">Búsqueda 1</span><span class="mock-search-meta">Traducción · Palabra</span></div>
+        <div class="mock-rules">
+          <p class="mock-rules-label">Coincidencias</p>
+          <span class="mock-rule"><em>Contiene</em> “tortilla”</span>
+          <span class="mock-join">Y</span>
+          <span class="mock-rule"><em>Empieza por</em> “maíz”</span>
+        </div>
+      </div>
+    </article>
+    <article class="hierarchy-choice" data-choice="sentence" onclick="toggleSelect(this)">
+      <h3>B · La búsqueda es una instrucción</h3>
+      <p>La búsqueda se lee como una frase; debajo aparecen sus reglas numeradas.</p>
+      <div class="sentence-shell">
+        <p class="sentence-line">Busca en <strong>Traducción</strong>, como <strong>Palabra</strong>, donde:</p>
+        <div class="sentence-rules">
+          <div class="sentence-rule"><b>1</b><code>contiene “tortilla”</code></div>
+          <span class="mock-join" style="justify-self:start;margin:0 0 0 2px">Y</span>
+          <div class="sentence-rule"><b>2</b><code>empieza por “maíz”</code></div>
+        </div>
+      </div>
+    </article>
+  </div>
+</div>

@@ -1,0 +1,43 @@
+<style>
+  .match-shape { color:#24345f; }
+  .match-shape h2 { margin:0 0 6px; }
+  .match-shape .sub { margin:0 0 18px; color:#687795; }
+  .match-card { max-width:850px; margin:auto; padding:20px; border:1px solid #e0e6f5; border-radius:15px; background:#fff; }
+  .match-caption { margin:0 0 12px; color:#7783a0; font-size:13px; }
+  .match-rail { display:flex; align-items:flex-start; gap:8px; padding:10px; border:1px solid #e2e8f7; border-radius:10px; background:#f8f9fe; overflow:auto; }
+  .match-group { display:flex; flex-direction:column; align-items:flex-start; gap:0; }
+  .match-search { min-height:32px; display:inline-flex; align-items:center; gap:8px; padding:4px 12px; border:1px solid #d7e0f4; border-radius:999px; background:#edf1fc; color:#53658d; font:600 13px system-ui,sans-serif; white-space:nowrap; position:relative; }
+  .match-group.active .match-search { border-color:#cbd7f2; background:#fff; color:#244394; box-shadow:0 1px 4px rgba(34,59,139,.10); }
+  .match-dot { width:6px; height:6px; border-radius:50%; background:#9aabd2; }
+  .match-group.active .match-dot { background:#5572c4; }
+  .match-arrow { margin-left:1px; color:#8392af; font-size:11px; }
+  .match-link { position:relative; height:9px; margin-left:18px; border-left:1px solid #cbd6e8; }
+  .match-link:after { content:""; position:absolute; left:0; bottom:0; width:9px; border-top:1px solid #cbd6e8; }
+  .match-condition-bubble { display:flex; align-items:center; gap:4px; margin-left:9px; padding:3px; border:1px solid #cbd7f2; border-radius:999px; background:#edf1fc; box-shadow:0 1px 3px rgba(34,59,139,.06); }
+  .match-condition { display:inline-flex; align-items:center; min-height:26px; padding:3px 9px; border:1px solid #dfe6f3; border-radius:999px; background:#fff; color:#566682; font:500 11px system-ui,sans-serif; white-space:nowrap; }
+  .match-logic { padding:0 3px; color:#8491a8; font:700 10px system-ui,sans-serif; }
+  .match-note { max-width:850px; margin:12px auto 0; color:#687795; font-size:13px; }
+</style>
+<div class="match-shape">
+  <h2>La búsqueda y sus condiciones, en la misma familia de formas</h2>
+  <p class="sub">El chip de búsqueda conserva su silueta actual; sus reglas forman debajo una burbuja compañera, unida por el mismo trazo fino.</p>
+  <section class="match-card">
+    <p class="match-caption">Búsquedas aplicadas</p>
+    <div class="match-rail">
+      <div class="match-group">
+        <span class="match-search"><span class="match-dot"></span><span>1 · Traducción / Palabra</span><span class="match-arrow">⌄</span></span>
+      </div>
+      <span class="match-logic" style="align-self:center">Y</span>
+      <div class="match-group active">
+        <span class="match-search"><span class="match-dot"></span><span>2 · Original / Frase</span><span class="match-arrow">⌃</span></span>
+        <span class="match-link" aria-hidden="true"></span>
+        <div class="match-condition-bubble">
+          <span class="match-condition">Contiene “…”</span>
+          <span class="match-logic">Y</span>
+          <span class="match-condition">Es igual a “…”</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <p class="match-note">La burbuja exterior repite la forma redondeada del chip de búsqueda. Las condiciones más pequeñas comparten esa misma curva y el borde común; “Y” queda dentro del grupo, entre reglas hermanas.</p>
+</div>

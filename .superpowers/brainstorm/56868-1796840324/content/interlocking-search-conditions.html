@@ -1,0 +1,41 @@
+<style>
+  .interlock { color:#24345f; }
+  .interlock h2 { margin:0 0 6px; }
+  .interlock .sub { margin:0 0 18px; color:#687795; }
+  .interlock-card { max-width:850px; margin:auto; padding:20px; border:1px solid #e0e6f5; border-radius:15px; background:#fff; }
+  .interlock-caption { margin:0 0 12px; color:#7783a0; font-size:13px; }
+  .interlock-rail { padding:16px; border:1px solid #e2e8f7; border-radius:12px; background:#f8f9fe; text-align:center; }
+  .interlock-rail svg { display:block; width:min(100%,760px); height:auto; margin:auto; overflow:visible; }
+  .interlock-note { max-width:850px; margin:12px auto 0; color:#687795; font-size:13px; }
+  .parent-piece { fill:#e9eeff; stroke:#cbd7f2; stroke-width:2; stroke-linejoin:round; }
+  .condition-piece { fill:#f3f5fb; stroke:#d6dfef; stroke-width:2; stroke-linejoin:round; }
+  .logic-piece { fill:#fff; stroke:#c6d2ed; stroke-width:2; stroke-linejoin:round; }
+  .piece-label { font:600 17px system-ui,sans-serif; fill:#294791; text-anchor:middle; }
+  .condition-label { font:500 14px system-ui,sans-serif; fill:#566682; text-anchor:middle; }
+  .logic-label { font:700 12px system-ui,sans-serif; fill:#3151a0; text-anchor:middle; }
+  .stem { stroke:#cbd6e8; stroke-width:1.5; stroke-linecap:round; }
+</style>
+<div class="interlock">
+  <h2>Y/O une las condiciones</h2>
+  <p class="sub">El control queda entre las dos piezas de condición; sus extremos encajan en cada una y un trazo fino lo vincula a la búsqueda.</p>
+  <section class="interlock-card">
+    <p class="interlock-caption">Búsquedas aplicadas</p>
+    <div class="interlock-rail">
+      <svg viewBox="0 0 760 330" role="img" aria-label="Una búsqueda conectada a dos condiciones por medio del control Y/O">
+        <line class="stem" x1="380" y1="145" x2="380" y2="226" />
+        <path class="condition-piece" d="M97 190 H330 Q350 190 350 211 V228 Q330 228 330 245 Q330 262 350 262 V279 Q350 300 330 300 H97 Q76 300 76 279 V211 Q76 190 97 190 Z" />
+        <path class="condition-piece" d="M430 190 H663 Q684 190 684 211 V279 Q684 300 663 300 H430 Q410 300 410 279 V262 Q430 262 430 245 Q430 228 410 228 V211 Q410 190 430 190 Z" />
+        <path class="parent-piece" d="M145 40 Q145 20 170 20 H590 Q615 20 615 45 V112 Q615 132 590 132 H405 Q380 152 355 132 H170 Q145 132 145 112 Z" />
+        <path class="logic-piece" d="M350 226 H410 Q430 226 430 245 Q430 264 410 264 H350 Q330 264 330 245 Q330 226 350 226 Z" />
+        <text class="piece-label" x="380" y="88">2 · Original / Frase</text>
+        <text class="condition-label" x="210" y="251">Contiene “…”</text>
+        <text class="condition-label" x="550" y="251">Es igual a “…”</text>
+        <rect x="350" y="233" width="28" height="24" rx="12" fill="#e9eeff" stroke="#d4def2" />
+        <rect x="382" y="233" width="28" height="24" rx="12" fill="#f7f8fc" stroke="#d4def2" />
+        <text class="logic-label" x="364" y="249">Y</text>
+        <text class="logic-label" x="396" y="249">O</text>
+      </svg>
+    </div>
+  </section>
+  <p class="interlock-note">Y/O is the join between sibling conditions. Its small tabs fit into the conditions’ inner edges, while the stem keeps the pair visually attached to its search.</p>
+</div>

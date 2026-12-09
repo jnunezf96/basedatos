@@ -1,0 +1,48 @@
+<style>
+  .compare-board { color:#24345f; }
+  .compare-board h2 { margin:0 0 5px; }
+  .compare-board .subtitle { margin:0 0 16px; }
+  .compare-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+  .compare-option { border:1px solid #dbe3f5; border-radius:14px; padding:14px; background:white; }
+  .compare-option:hover { border-color:#95a9df; }
+  .compare-option.selected { border:2px solid #4565ca; padding:13px; background:#f8faff; }
+  .compare-option h3 { margin:0 0 4px; font-size:16px; color:#2d458f; }
+  .compare-option > p { margin:0 0 13px; font-size:13px; color:#6c7897; }
+  .mini-rail { display:flex; align-items:flex-start; flex-wrap:wrap; gap:5px; padding:9px; border:1px solid #e1e7f7; border-radius:10px; background:#f8f9fe; min-height:72px; }
+  .mini-search { display:inline-flex; align-items:center; min-height:30px; padding:5px 10px; border:1px solid #d0daf3; border-radius:999px; background:white; color:#304982; font-size:12px; font-weight:700; box-shadow:0 1px 3px rgba(36,59,127,.08); white-space:nowrap; }
+  .mini-conditions { display:flex; align-items:center; flex-wrap:wrap; gap:4px; }
+  .mini-condition { padding:4px 8px; border:1px solid #dce5fc; border-radius:999px; background:#edf2ff; color:#465986; font-size:11px; white-space:nowrap; }
+  .mini-join { color:#8894b1; font-size:11px; font-weight:700; }
+  .connector .mini-conditions { position:relative; margin:4px 0 0 11px; padding-left:13px; }
+  .connector .mini-conditions:before { content:""; position:absolute; left:0; top:-9px; bottom:9px; width:1px; background:#cbd5ed; }
+  .connector .mini-conditions:after { content:""; position:absolute; left:0; top:12px; width:9px; height:1px; background:#cbd5ed; }
+  .connector .mini-condition { background:#f1f4fc; border-color:#e1e7f5; }
+  .tint .mini-search { background:#e9eeff; border-color:#bac8ef; color:#273f88; }
+  .tint .mini-condition { background:#f5f7fd; border-color:#e7ebf5; color:#687695; font-weight:500; }
+  .note { margin:9px 0 0; color:#7180a0; font-size:12px; }
+  @media(max-width:720px) { .compare-grid { grid-template-columns:1fr; } }
+</style>
+<div class="compare-board">
+  <h2>La misma búsqueda, dos pistas visuales</h2>
+  <p class="subtitle">Mismo diseño compacto y mismas palabras; solo cambia una señal tenue para mostrar que las condiciones pertenecen a la búsqueda.</p>
+  <div class="compare-grid">
+    <article class="compare-option" data-choice="connector" onclick="toggleSelect(this)">
+      <h3>A · Conector y sangría suave</h3>
+      <p>Una línea fina baja desde la búsqueda y agrupa sus condiciones.</p>
+      <div class="mini-rail connector">
+        <span class="mini-search">1 · Traducción / Palabra</span>
+        <div class="mini-conditions"><span class="mini-condition">Contiene “tortilla”</span><span class="mini-join">Y</span><span class="mini-condition">Empieza por “maíz”</span></div>
+      </div>
+      <p class="note">La relación se entiende por posición y continuidad.</p>
+    </article>
+    <article class="compare-option" data-choice="tint" onclick="toggleSelect(this)">
+      <h3>B · Contraste de tono y peso</h3>
+      <p>La búsqueda gana un poco de presencia; sus condiciones quedan más suaves.</p>
+      <div class="mini-rail tint">
+        <span class="mini-search">1 · Traducción / Palabra</span>
+        <div class="mini-conditions"><span class="mini-condition">Contiene “tortilla”</span><span class="mini-join">Y</span><span class="mini-condition">Empieza por “maíz”</span></div>
+      </div>
+      <p class="note">La relación se entiende por jerarquía de color y tipografía.</p>
+    </article>
+  </div>
+</div>

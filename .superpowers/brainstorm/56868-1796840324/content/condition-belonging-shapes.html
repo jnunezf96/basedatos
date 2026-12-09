@@ -1,0 +1,62 @@
+<style>
+  .belonging { color:#24345f; }
+  .belonging h2 { margin:0 0 6px; }
+  .belonging .sub { margin:0 0 18px; color:#687795; }
+  .belonging-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; max-width:1000px; margin:auto; }
+  .belonging-card { padding:18px; border:1px solid #e0e6f5; border-radius:15px; background:#fff; }
+  .belonging-card h3 { margin:0 0 4px; font-size:15px; }
+  .belonging-card p { min-height:34px; margin:0 0 15px; color:#76829d; font-size:12px; }
+  .belonging-rail { min-height:120px; padding:12px; border:1px solid #e5eaf5; border-radius:11px; background:#fafbfe; }
+  .belonging-search { display:inline-flex; align-items:center; gap:7px; min-height:30px; padding:4px 11px; border:1px solid #cbd7f2; border-radius:999px; background:#fff; color:#294791; box-shadow:0 1px 3px rgba(34,59,139,.08); font:650 12px system-ui,sans-serif; white-space:nowrap; }
+  .belonging-search .dot { width:6px; height:6px; border-radius:50%; background:#5572c4; }
+  .belonging-open { margin-left:3px; color:#8291b0; font-size:11px; }
+  .belonging-stem { height:8px; margin-left:17px; border-left:1px solid #ccd6e9; }
+  .belonging-tray { position:relative; display:flex; align-items:center; flex-wrap:wrap; gap:5px; margin-left:10px; padding:7px 8px; border:1px solid #e3e9f4; border-radius:10px; background:#f7f9fd; width:max-content; max-width:calc(100% - 12px); }
+  .belonging-tray:before { content:""; position:absolute; left:-11px; top:-9px; height:22px; border-left:1px solid #ccd6e9; }
+  .belonging-tray:after { content:""; position:absolute; left:-11px; top:12px; width:11px; border-top:1px solid #ccd6e9; }
+  .belonging-cond { padding:4px 8px; border:1px solid #e0e6f1; border-radius:7px; background:#fff; color:#566682; font:500 11px system-ui,sans-serif; white-space:nowrap; }
+  .belonging-logic { padding:0 2px; color:#8491a8; font:700 10px system-ui,sans-serif; }
+  .belonging-chain { display:inline-flex; align-items:stretch; overflow:hidden; border:1px solid #dce4f1; border-radius:9px; background:#f7f9fd; }
+  .belonging-chain .belonging-cond { display:flex; align-items:center; border:0; border-radius:0; background:transparent; }
+  .belonging-chain .belonging-cond + .belonging-logic { display:flex; align-items:center; border-inline-start:1px solid #e2e8f2; border-inline-end:1px solid #e2e8f2; background:#f0f3f9; }
+  .belonging-combined { grid-column:1 / -1; }
+  .belonging-combined .belonging-tray { padding:6px; background:#f6f8fc; }
+  .belonging-note { max-width:1000px; margin:13px auto 0; color:#687795; font-size:13px; }
+  @media(max-width:700px) { .belonging-grid { grid-template-columns:1fr; } }
+</style>
+<div class="belonging">
+  <h2>La forma de las condiciones también puede agruparlas</h2>
+  <p class="sub">Dos tratamientos discretos: un mismo contenedor para las condiciones, o una cadena de condiciones hermanas conectadas.</p>
+  <div class="belonging-grid">
+    <section class="belonging-card">
+      <h3>A · Grupo anidado</h3>
+      <p>La bandeja compartida reúne las condiciones; el pequeño tallo las vincula a la búsqueda.</p>
+      <div class="belonging-rail">
+        <div class="belonging-search"><span class="dot"></span><span>1 · Traducción / Palabra</span><span class="belonging-open">⌃</span></div>
+        <div class="belonging-stem"></div>
+        <div class="belonging-tray"><span class="belonging-cond">Contiene “tortilla”</span><span class="belonging-logic">Y</span><span class="belonging-cond">Empieza por “maíz”</span></div>
+      </div>
+    </section>
+    <section class="belonging-card">
+      <h3>B · Condiciones enlazadas</h3>
+      <p>Las reglas comparten un borde exterior; el separador hace que se lean como hermanas.</p>
+      <div class="belonging-rail">
+        <div class="belonging-search"><span class="dot"></span><span>1 · Traducción / Palabra</span><span class="belonging-open">⌃</span></div>
+        <div class="belonging-stem"></div>
+        <div class="belonging-tray" style="padding:0;border:0;background:transparent">
+          <div class="belonging-chain"><span class="belonging-cond">Contiene “tortilla”</span><span class="belonging-logic">Y</span><span class="belonging-cond">Empieza por “maíz”</span></div>
+        </div>
+      </div>
+    </section>
+    <section class="belonging-card belonging-combined">
+      <h3>C · Contenedor y cadena</h3>
+      <p>Un borde suave enlaza el grupo con la búsqueda; los segmentos unidos muestran qué condiciones van juntas.</p>
+      <div class="belonging-rail">
+        <div class="belonging-search"><span class="dot"></span><span>1 · Traducción / Palabra</span><span class="belonging-open">⌃</span></div>
+        <div class="belonging-stem"></div>
+        <div class="belonging-tray"><div class="belonging-chain"><span class="belonging-cond">Contiene “tortilla”</span><span class="belonging-logic">Y</span><span class="belonging-cond">Empieza por “maíz”</span></div></div>
+      </div>
+    </section>
+  </div>
+  <p class="belonging-note">C combina ambas relaciones: la bandeja liga las reglas a su búsqueda y los segmentos las muestran como hermanas. En todos los casos, el color y la escala siguen siendo muy cercanos a los chips actuales.</p>
+</div>
