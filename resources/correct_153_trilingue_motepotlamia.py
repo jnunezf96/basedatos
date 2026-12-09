@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Correct the over-segmented Editado form in two Trilingüe records."""
+"""Correct confirmed duplicated ``te`` in Trilingüe Editado forms."""
 
 from __future__ import annotations
 
@@ -27,6 +27,13 @@ EXPECTED = {
     "153-trilingue:009360": "ninotepiltzintia",
     "153-trilingue:009361": "ninotepiltzintia",
     "153-trilingue:009557": "ninotequipachoa",
+    "153-trilingue:008789": "ninoteixpauia",
+    "153-trilingue:008829": "ninotelchíua",
+    "153-trilingue:008832": "ninotelchiua",
+    "153-trilingue:009004": "ninotencauallámaca",
+    "153-trilingue:009024": "ninotenquahutilia",
+    "153-trilingue:009555": "ninotequi ozcóa",
+    "153-trilingue:010100": "ninoteucluitlate tzontía",
 }
 CORRECTIONS = {
     "153-trilingue:009395": ("motetepotlamia", "motepotlamia"),
@@ -44,6 +51,13 @@ CORRECTIONS = {
     "153-trilingue:009360": ("motetepiltzintia", "motepiltzintia"),
     "153-trilingue:009361": ("motetepiltzintia", "motepiltzintia"),
     "153-trilingue:009557": ("motetequipachoa", "motequipachoa"),
+    "153-trilingue:008789": ("moteteixpahuia", "moteixpahuia"),
+    "153-trilingue:008829": ("motetelchihua", "motelchihua"),
+    "153-trilingue:008832": ("motetelchihua", "motelchihua"),
+    "153-trilingue:009004": ("motetencahuallamaca", "motencahuallamaca"),
+    "153-trilingue:009024": ("motetencuauhtilia", "motencuauhtilia"),
+    "153-trilingue:009555": ("motetequiozcoa", "motequiozcoa"),
+    "153-trilingue:010100": ("moteteuchuitlatetzontia", "moteuchuitlatetzontia"),
 }
 
 
