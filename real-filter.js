@@ -397,6 +397,10 @@ function renderRealSearchLabels() {
     ? { ...group, ...realDraft, owner: group.owner }
     : group);
   if (!realActiveId && realDraft.conditions.length) visible.push({ ...realDraft, owner: "draft" });
+  // Keep the most recently applied search's conditions visible while a new
+  // search is being composed. They remain display-only until that search is
+  // explicitly selected, so condition actions cannot mutate the new draft.
+  const displayOwnerId = realActiveId || (realNewSearchRequested ? groups[0]?.owner : null);
   const searchRail = realEl("realSearchLabels");
   if (searchRail) searchRail.hidden = visible.length === 0;
   let showConditions = false;
@@ -410,7 +414,8 @@ function renderRealSearchLabels() {
         rail.append(join);
       }
     }
-    const selected = realActiveId ? group.owner === realActiveId : group.owner === "draft";
+    const selected = displayOwnerId ? group.owner === displayOwnerId : group.owner === "draft";
+    const editingSelected = realActiveId ? group.owner === realActiveId : group.owner === "draft";
     const wrap = document.createElement("div");
     wrap.className = "real-search-group";
     const tab = document.createElement("div");
@@ -427,11 +432,11 @@ function renderRealSearchLabels() {
     tabToggle.disabled = tabDisabled;
     tabToggle.onclick = () => {
       if (tabDisabled) return;
-      if (selected) { realEditingSearch = false; realResetInput(); renderRealSearchLabels(); }
+      if (selected && !realNewSearchRequested) { realEditingSearch = false; realResetInput(); renderRealSearchLabels(); }
       else if (group.owner !== "draft") realLoadGroup(group);
     };
     tab.append(tabToggle);
-    if (group.owner !== "draft" && selected) {
+    if (group.owner !== "draft" && editingSelected) {
       const editSearch = realEditIconButton(`${realLanguage().editSearch}: ${realLanguage().searches} ${index + 1}`);
       editSearch.classList.add("real-search-edit");
       editSearch.disabled = tabDisabled;
@@ -474,6 +479,7 @@ function renderRealSearchLabels() {
         const edit = realEditIconButton(`${realLanguage().edit}: ${label.textContent}`);
         edit.setAttribute("aria-pressed", String(realEditingCondition === conditionIndex));
         edit.onclick = () => {
+          if (realActiveId !== group.owner) realLoadGroup(group);
           realAddingCondition = false;
           realEditingSearch = false;
           realEditingCondition = conditionIndex;
@@ -490,6 +496,7 @@ function renderRealSearchLabels() {
         remove.textContent = "×";
         remove.setAttribute("aria-label", `${realLanguage().remove} ${conditionIndex + 1}`);
         remove.onclick = () => {
+          if (realActiveId !== group.owner) realLoadGroup(group);
           realAddingCondition = false;
           realDraft.conditions.splice(conditionIndex, 1);
           realResetInput();
@@ -508,7 +515,7 @@ function renderRealSearchLabels() {
         chip.append(label, edit, remove);
         list.append(chip);
       });
-      if (addCondition) {
+      if (addCondition && editingSelected) {
         addCondition.hidden = false;
         list.append(addCondition);
       }
@@ -516,7 +523,7 @@ function renderRealSearchLabels() {
     }
     rail.append(wrap);
   });
-  if (!showConditions && addCondition && realNewConditionHome) {
+  if (addCondition && realNewConditionHome && (!showConditions || realNewSearchRequested)) {
     addCondition.hidden = true;
     realNewConditionHome.append(addCondition);
   }
@@ -534,7 +541,7 @@ function renderRealSearchLabels() {
   }
   conditionsRail.hidden = !showConditions;
   realEl("realConditionsHeading").hidden = !showConditions;
-  realEl("realNewCondition").hidden = !showConditions;
+  realEl("realNewCondition").hidden = !showConditions || realNewSearchRequested;
   const alignConditionsWithOwner = () => {
     const activeTab = rail.querySelector(".real-search-tab.active");
     const activeSearch = activeTab?.parentElement;
