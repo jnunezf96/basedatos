@@ -1967,6 +1967,8 @@ function getLazyQuerySignature() {
       expression: filter.expression || null,
       conditions: filter.conditions || null,
       innerLogic: filter.innerLogic || null,
+      groupLogic: filter.groupLogic || null,
+      modeLogic: filter.modeLogic || null,
     })),
     fuentes: [...selectedFuentes].sort(),
     searchLayerMode,
@@ -2255,6 +2257,8 @@ function getApiFilterPayload(filters = activeFilters) {
       expression: filter.expression || null,
       conditions: filter.conditions || null,
       innerLogic: filter.innerLogic || null,
+      groupLogic: filter.groupLogic || null,
+      modeLogic: filter.modeLogic || null,
     }));
 }
 
@@ -7524,6 +7528,14 @@ function getHighlightFiltersForField(fieldKey) {
   const highlightFilters = [];
   activeFilters.forEach(filter => {
     if (filter.type === "conditionGroup" && Array.isArray(filter.conditions)) {
+      if (normalizeScope(filter.scope) === "word") {
+        const expression = buildWordConditionHighlightExpression(filter);
+        highlightFilters.push({
+          ...filter,
+          _highlightExpression: expression,
+        });
+        return;
+      }
       filter.conditions.forEach(condition => {
         if (!condition?.value) return;
         highlightFilters.push({
@@ -7542,6 +7554,31 @@ function getHighlightFiltersForField(fieldKey) {
   return highlightFilters
     .filter(filter => highlightFilterAppliesToField(filter, fieldKey))
     .map(filter => filter.field === fieldKey ? filter : { ...filter, field: fieldKey });
+}
+
+function buildWordConditionHighlightExpression(group) {
+  const conditions = (group.conditions || []).map(condition => ({
+    ...condition,
+    field: group.field,
+    scope: group.scope,
+    type: "condition",
+    _query: buildFilterQuery({ ...condition, field: group.field, scope: group.scope }),
+  }));
+  const legacyLogic = group.innerLogic === "OR" ? "OR" : "AND";
+  const modeLogic = group.modeLogic || {};
+  const modeGroups = ["exact", "starts", "any", "ends"].flatMap(mode => {
+    const children = conditions.filter(condition => condition.mode === mode);
+    return children.length ? [{
+      type: "group",
+      logic: (modeLogic[mode] || legacyLogic) === "OR" ? "OR" : "AND",
+      children,
+    }] : [];
+  });
+  return {
+    type: "group",
+    logic: (group.groupLogic || legacyLogic) === "OR" ? "OR" : "AND",
+    children: modeGroups,
+  };
 }
 
 function highlightFilterAppliesToField(filter, fieldKey) {
@@ -7914,11 +7951,29 @@ function tokenMatchesWordFilters(token, filters) {
     }
     return candidateMatchesQuery(candidate, query, filter.mode, query.allowLoose);
   };
-  const { groups, singles } = partitionWordFiltersByGroup(filters);
+  const conditionGroups = filters.filter(filter => filter.type === "conditionGroup");
+  for (const group of conditionGroups) {
+    const expression = group._highlightExpression;
+    if (group.conditions?.some(condition => !condition.negate) && wordConditionExpressionMatchesForHighlight(expression, testFilter)) return true;
+  }
+  const { groups, singles } = partitionWordFiltersByGroup(filters.filter(filter => filter.type !== "conditionGroup"));
   for (const group of groups.values()) {
     if (wordFilterGroupMatchesForHighlight(group, testFilter)) return true;
   }
   return singles.some(filter => !filter.negate && testFilter(filter));
+}
+
+function wordConditionExpressionMatchesForHighlight(node, testFilter) {
+  if (!node) return false;
+  if (node.type === "condition") {
+    const matched = testFilter(node);
+    return node.negate ? !matched : matched;
+  }
+  const children = Array.isArray(node.children) ? node.children : [];
+  if (!children.length) return false;
+  return String(node.logic || "AND").toUpperCase() === "OR"
+    ? children.some(child => wordConditionExpressionMatchesForHighlight(child, testFilter))
+    : children.every(child => wordConditionExpressionMatchesForHighlight(child, testFilter));
 }
 
 function tokenMatchesWordFiltersOS(token, filters) {
@@ -7930,7 +7985,12 @@ function tokenMatchesWordFiltersOS(token, filters) {
       : normalizedToken;
     return candidateMatchesQuery(candidate, query, filter.mode, query.allowLoose);
   };
-  const { groups, singles } = partitionWordFiltersByGroup(filters);
+  const conditionGroups = filters.filter(filter => filter.type === "conditionGroup");
+  for (const group of conditionGroups) {
+    const expression = group._highlightExpression;
+    if (group.conditions?.some(condition => !condition.negate) && wordConditionExpressionMatchesForHighlight(expression, testFilter)) return true;
+  }
+  const { groups, singles } = partitionWordFiltersByGroup(filters.filter(filter => filter.type !== "conditionGroup"));
   for (const group of groups.values()) {
     if (wordFilterGroupMatchesForHighlight(group, testFilter)) return true;
   }
@@ -10488,6 +10548,14 @@ function serializeQueryHash() {
       const raw = typeof f.value === "string" ? f.value : "";
       return `${m}:${n}:${inputScopePrefix}${encodeURIComponent(raw)}`;
     }).join("|");
+    if (isConditionGroup) {
+      const legacyLogic = f0.innerLogic === "OR" ? "OR" : "AND";
+      const groupLogicCode = (f0.groupLogic || legacyLogic) === "OR" ? "O" : "A";
+      const modeLogic = f0.modeLogic || {};
+      const modeJoinCodes = ["exact", "starts", "any", "ends"]
+        .map(mode => (modeLogic[mode] || legacyLogic) === "OR" ? "O" : "A").join("");
+      return `M:${logicCode}:${fieldCode}:${scopeCode}:${groupLogicCode}:${modeJoinCodes}:${inputs}`;
+    }
     return isConditionGroup
       ? `C:${logicCode}:${fieldCode}:${scopeCode}:${f0.innerLogic === "OR" ? "O" : "A"}:${inputs}`
       : `${logicCode}:${fieldCode}:${scopeCode}:${inputs}`;
@@ -10602,6 +10670,23 @@ function parseQueryHash(qs) {
 function parseGroupSpec(spec) {
   if (!spec) return null;
   const parts = spec.split(":");
+  if (parts[0] === "M") {
+    if (parts.length < 7) return null;
+    const field = FIELD_CODE_IN[parts[2]];
+    const scope = SCOPE_CODE_IN[parts[3]];
+    if (!field || !scope) return null;
+    const inputs = parts.slice(6).join(":").split("|").map(item => parseInputSpec(item, scope)).filter(Boolean);
+    if (!inputs.length) return null;
+    const joinCodes = parts[5];
+    const modeLogic = Object.fromEntries(["exact", "starts", "any", "ends"].map((mode, index) => [
+      mode, joinCodes[index] === "O" ? "OR" : "AND",
+    ]));
+    return {
+      grouped: true, modeGrouped: true,
+      logic: parts[1] === "O" ? "OR" : "AND", field, scope,
+      groupLogic: parts[4] === "O" ? "OR" : "AND", modeLogic, inputs,
+    };
+  }
   if (parts[0] === "C") {
     if (parts.length < 6) return null;
     const field = FIELD_CODE_IN[parts[2]];

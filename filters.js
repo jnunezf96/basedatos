@@ -245,26 +245,54 @@ function compileConditionGroup(group) {
     scope: group.scope,
   }));
   const sameWord = normalizeScope(group.scope) === "word";
-  return { group, conditions, sameWord };
+  const legacyLogic = group.innerLogic === "OR" ? "OR" : "AND";
+  const modeLogic = group.modeLogic || {};
+  const modeChildren = ["exact", "starts", "any", "ends"].flatMap(mode => {
+    const children = conditions.flatMap((condition, conditionIndex) => condition.filter.mode === mode ? [{
+      ...condition.filter, type: "condition", _query: condition.query, _conditionIndex: conditionIndex,
+    }] : []);
+    return children.length ? [{
+      type: "group",
+      logic: (modeLogic[mode] || legacyLogic) === "OR" ? "OR" : "AND",
+      children,
+    }] : [];
+  });
+  const expression = {
+    type: "group",
+    logic: (group.groupLogic || legacyLogic) === "OR" ? "OR" : "AND",
+    children: modeChildren,
+  };
+  return { group, conditions, sameWord, expression };
 }
 
 function matchesConditionGroup(row, compiled) {
-  const { group, conditions, sameWord } = compiled;
+  const { group, conditions, sameWord, expression } = compiled;
   if (!conditions.length) return false;
-  const combine = results => group.innerLogic === "OR" ? results.some(Boolean) : results.every(Boolean);
   if (sameWord) {
-    const hasMatch = subset => normalizedWordEntryExists(row, group.field, { accentSensitive: accentSensitiveMode }, wordEntry =>
-      subset.every(({ filter, query }) => wordEntryMatchesFilterQuery(wordEntry, filter, query))
+    const excludedMatches = conditions.map(condition => condition.filter.negate
+      ? matchCompiledFilter(row, { ...condition, filter: { ...condition.filter, negate: false } })
+      : false);
+    const evaluateSameWord = (wordEntry, node) => {
+      if (node.type === "condition") {
+        if (node.negate) return !excludedMatches[node._conditionIndex];
+        const condition = conditions[node._conditionIndex];
+        return wordEntryMatchesFilterQuery(wordEntry, condition.filter, condition.query);
+      }
+      return node.logic === "OR"
+        ? node.children.some(child => evaluateSameWord(wordEntry, child))
+        : node.children.every(child => evaluateSameWord(wordEntry, child));
+    };
+    return normalizedWordEntryExists(row, group.field, { accentSensitive: accentSensitiveMode }, wordEntry =>
+      evaluateSameWord(wordEntry, expression)
     );
-    if (group.innerLogic === "OR") {
-      return conditions.some(condition => condition.filter.negate
-        ? !hasMatch([condition]) : hasMatch([condition]));
-    }
-    const include = conditions.filter(condition => !condition.filter.negate);
-    const exclude = conditions.filter(condition => condition.filter.negate);
-    return (!include.length || hasMatch(include)) && exclude.every(condition => !hasMatch([condition]));
   }
-  return combine(conditions.map(condition => matchCompiledFilter(row, condition)));
+  const results = conditions.map(condition => matchCompiledFilter(row, condition));
+  const evaluate = node => node.type === "condition"
+    ? results[node._conditionIndex] || false
+    : node.logic === "OR"
+      ? node.children.some(evaluate)
+      : node.children.every(evaluate);
+  return evaluate(expression);
 }
 
 // Pre-compile all conditions in a wordGroup expression tree (mutates node in place).

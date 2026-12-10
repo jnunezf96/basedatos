@@ -1548,6 +1548,28 @@ def compile_filter_items(filters: list[dict[str, Any]], accent_sensitive: bool =
                 }], cloned["accentSensitive"], cloned["oldSpanish"])[0]
                 for condition in cloned.get("conditions") or []
             ]
+            legacy_logic = "OR" if str(cloned.get("innerLogic", "AND")).upper() == "OR" else "AND"
+            mode_logic = cloned.get("modeLogic") if isinstance(cloned.get("modeLogic"), dict) else {}
+            mode_groups = []
+            for mode in ("exact", "starts", "any", "ends"):
+                children = [
+                    {**condition, "type": "condition", "_conditionIndex": index}
+                    for index, condition in enumerate(cloned["_conditions"])
+                    if str(condition.get("mode", "any")) == mode
+                ]
+                if children:
+                    logic = mode_logic.get(mode, legacy_logic)
+                    mode_groups.append({
+                        "type": "group",
+                        "logic": "OR" if str(logic).upper() == "OR" else "AND",
+                        "children": children,
+                    })
+            group_logic = cloned.get("groupLogic", legacy_logic)
+            cloned["_expression"] = {
+                "type": "group",
+                "logic": "OR" if str(group_logic).upper() == "OR" else "AND",
+                "children": mode_groups,
+            }
         else:
             cloned["_query"] = build_filter_query(cloned)
         compiled.append(cloned)
@@ -1575,7 +1597,9 @@ def fts_columns_for_filter(field: str, layer: str) -> list[str]:
 def fts_match_for_filter(filter_item: dict[str, Any], layer: str) -> str:
     if filter_item.get("negate"):
         return ""
-    if filter_item.get("type") in {"reversePreset", "wordGroup", "conditionGroup"}:
+    if filter_item.get("type") == "conditionGroup":
+        return fts_match_for_expression(filter_item.get("_expression") or {}, layer)
+    if filter_item.get("type") in {"reversePreset", "wordGroup"}:
         return ""
     query = filter_item.get("_query") or build_filter_query(filter_item)
     if query.get("kind") == "unsupported":
@@ -1595,6 +1619,27 @@ def fts_match_for_filter(filter_item: dict[str, Any], layer: str) -> str:
         return ""
     column_expr = " ".join(columns) if len(columns) > 1 else columns[0]
     return f"{{{column_expr}}} : {value}"
+
+
+def fts_match_for_expression(expression: dict[str, Any], layer: str) -> str:
+    """Return a safe FTS superset constraint for a boolean condition expression.
+
+    AND needs only one constrained child to narrow candidates. OR is safe only
+    when every branch has a constraint; otherwise an unconstrained branch could
+    match rows omitted by FTS.
+    """
+    if expression.get("type") == "condition":
+        return fts_match_for_filter(expression, layer)
+    if expression.get("type") != "group":
+        return ""
+    children = expression.get("children") or []
+    matches = [fts_match_for_expression(child, layer) for child in children]
+    logic = str(expression.get("logic", "AND")).upper()
+    if logic == "OR":
+        if not matches or any(not match for match in matches):
+            return ""
+        return " OR ".join(f"({match})" for match in matches)
+    return next((match for match in matches if match), "")
 
 
 def candidate_sql(filters: list[dict[str, Any]], fuentes: list[str], layer: str) -> tuple[str, list[Any], bool]:
@@ -1941,26 +1986,19 @@ def row_matches_filter(row: dict[str, Any], filter_item: dict[str, Any], layer: 
             return False
         inner_or = str(filter_item.get("innerLogic", "AND")).upper() == "OR"
         if normalize_scope(str(filter_item.get("scope", "whole"))) == "word":
-            def same_token_matches(subset: list[dict[str, Any]]) -> bool:
-                expression = {
-                    "type": "group", "logic": "AND",
-                    "children": [{**condition, "type": "condition", "negate": False} for condition in subset],
-                }
-                word_filter = {**filter_item, "type": "wordGroup", "expression": expression}
-                return row_matches_word_group_expression(row, word_filter, layer, projection)
-
-            if inner_or:
-                return any(
-                    (not same_token_matches([condition])) if condition.get("negate")
-                    else same_token_matches([condition])
-                    for condition in conditions
-                )
-            include = [condition for condition in conditions if not condition.get("negate")]
-            exclude = [condition for condition in conditions if condition.get("negate")]
-            return (not include or same_token_matches(include)) and all(
-                not same_token_matches([condition]) for condition in exclude
-            )
+            word_filter = {**filter_item, "type": "wordGroup", "expression": filter_item.get("_expression")}
+            return row_matches_word_group_expression(row, word_filter, layer, projection)
         results = [row_matches_filter(row, condition, layer, projection) for condition in conditions]
+        expression = filter_item.get("_expression")
+        if isinstance(expression, dict):
+            def evaluate(node: dict[str, Any]) -> bool:
+                if node.get("type") == "condition":
+                    index = int(node.get("_conditionIndex", -1))
+                    return results[index] if 0 <= index < len(results) else False
+                children = node.get("children") if isinstance(node.get("children"), list) else []
+                logic = str(node.get("logic", "AND")).upper()
+                return any(evaluate(child) for child in children) if logic == "OR" else all(evaluate(child) for child in children)
+            return evaluate(expression)
         return any(results) if inner_or else all(results)
     if filter_type == "reversePreset":
         return row_matches_reverse_preset(row, filter_item, layer)
