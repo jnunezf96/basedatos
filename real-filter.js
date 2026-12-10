@@ -13,8 +13,8 @@ const realCopy = value => JSON.parse(JSON.stringify(value));
 const realNewConditionButton = realEl("realNewCondition");
 const realNewConditionHome = realNewConditionButton?.parentElement || null;
 const realWords = {
-  es: { column: "Columna", scope: "Buscar como", match: "Condición", searches: "Búsquedas", conditions: "Condiciones", showConditions: "Mostrar condiciones", hideConditions: "Ocultar condiciones", fields: ["Editado", "Original", "Traducción", "Comentario", "Fuente"], scopes: ["Palabra", "Frase", "Casilla"], modes: ["Exacto", "Empieza por", "Contiene", "Termina en"], negativeModes: ["No es exacto", "No empieza por", "No contiene", "No termina en"], include: "Incluye", exclude: "Excluye", value: "Escribe aquí", search: "Buscar", removeSearch: "Quitar búsqueda", editSearch: "Editar búsqueda", and: "Y", or: "O", edit: "Editar condición", remove: "Quitar condición", conditionGroup: "Condiciones de esta búsqueda", searchGroup: "Búsquedas aplicadas", innerGroup: "Combinar condiciones", outerGroup: "Combinar búsquedas", oneWord: "Escribe una palabra o elige Frase.", severalWords: "Escribe dos o más palabras para Frase.", sourceNewSearch: "Para buscar en Fuente, crea una búsqueda nueva." },
-  en: { column: "Column", scope: "Search as", match: "Condition", searches: "Searches", conditions: "Conditions", showConditions: "Show conditions", hideConditions: "Hide conditions", fields: ["Revised", "Original", "Translation", "Comment", "Source"], scopes: ["Word", "Phrase", "Cell"], modes: ["Exact", "Starts with", "Contains", "Ends with"], negativeModes: ["Not exact", "Does not start with", "Does not contain", "Does not end with"], include: "Include", exclude: "Exclude", value: "Type here", search: "Search", removeSearch: "Remove search", editSearch: "Edit search", and: "AND", or: "OR", edit: "Edit condition", remove: "Remove condition", conditionGroup: "Conditions in this search", searchGroup: "Applied searches", innerGroup: "Combine conditions", outerGroup: "Combine searches", oneWord: "Enter one word or choose Phrase.", severalWords: "Enter two or more words for Phrase.", sourceNewSearch: "To search Source, start a new search." }
+  es: { column: "Columna", scope: "Buscar como", match: "Condición", searches: "Búsquedas", conditions: "Condiciones", showConditions: "Mostrar condiciones", hideConditions: "Ocultar condiciones", fields: ["Editado", "Original", "Traducción", "Comentario", "Fuente"], scopes: ["Palabra", "Frase", "Casilla"], modes: ["Exacto", "Empieza por", "Contiene", "Termina en"], negativeModes: ["No es exacto", "No empieza por", "No contiene", "No termina en"], include: "Incluye", exclude: "Excluye", value: "Escribe aquí", search: "Buscar", addCondition: "Añadir condición", saveChanges: "Guardar cambios", removeSearch: "Quitar búsqueda", editSearch: "Editar búsqueda", and: "Y", or: "O", edit: "Editar condición", remove: "Quitar condición", conditionGroup: "Condiciones de esta búsqueda", searchGroup: "Búsquedas aplicadas", innerGroup: "Combinar condiciones", outerGroup: "Combinar búsquedas", oneWord: "Escribe una palabra o elige Frase.", severalWords: "Escribe dos o más palabras para Frase.", sourceNewSearch: "Para buscar en Fuente, crea una búsqueda nueva." },
+  en: { column: "Column", scope: "Search as", match: "Condition", searches: "Searches", conditions: "Conditions", showConditions: "Show conditions", hideConditions: "Hide conditions", fields: ["Revised", "Original", "Translation", "Comment", "Source"], scopes: ["Word", "Phrase", "Cell"], modes: ["Exact", "Starts with", "Contains", "Ends with"], negativeModes: ["Not exact", "Does not start with", "Does not contain", "Does not end with"], include: "Include", exclude: "Exclude", value: "Type here", search: "Search", addCondition: "Add condition", saveChanges: "Save changes", removeSearch: "Remove search", editSearch: "Edit search", and: "AND", or: "OR", edit: "Edit condition", remove: "Remove condition", conditionGroup: "Conditions in this search", searchGroup: "Applied searches", innerGroup: "Combine conditions", outerGroup: "Combine searches", oneWord: "Enter one word or choose Phrase.", severalWords: "Enter two or more words for Phrase.", sourceNewSearch: "To search Source, start a new search." }
 };
 const realLanguage = () => realWords[document.documentElement.lang] || realWords.es;
 const realFieldName = field => realLanguage().fields[["Editado", "Original", "Traducción", "Comentario", "Fuente"].indexOf(field)] || field;
@@ -66,7 +66,6 @@ function realTranslateUI() {
   realEl("realNegate").options[1].textContent = words.exclude;
   realEl("realValue").placeholder = words.value;
   realEl("realValue").setAttribute("aria-label", words.value);
-  realEl("realApply").textContent = words.search;
   realEl("realNewCondition").textContent = "+";
   realEl("realNewCondition").setAttribute("aria-label", document.documentElement.lang === "en" ? "Add condition" : "Añadir condición");
   realEl("realNewCondition").title = document.documentElement.lang === "en" ? "Add condition" : "Añadir condición";
@@ -191,7 +190,13 @@ function realSyncEditor() {
   realEl("realInner").disabled = realDraft.conditions.length < 2;
   realEl("realOuter").disabled = realGroups().length < 2;
   const hasValue = Boolean(realEl("realValue").value.trim());
-  realEl("realApply").disabled = !allowedModes.length || (!hasValue && realEditingCondition < 0 && !realActiveId);
+  const workingCondition = realAddingCondition || realEditingCondition >= 0;
+  const action = realEl("realApply");
+  action.textContent = realEditingCondition >= 0 || (realEditingSearch && !hasValue)
+    ? realLanguage().saveChanges
+    : realAddingCondition ? realLanguage().addCondition : realLanguage().search;
+  action.title = action.textContent;
+  action.disabled = !allowedModes.length || (!hasValue && (workingCondition || !realActiveId));
   if (realNewConditionButton) realNewConditionButton.disabled = !realActiveId || realAddingCondition || realEditingCondition >= 0;
   [...realEl("realMode").options].forEach(option => {
     option.disabled = !allowedModes.includes(option.value);
@@ -238,6 +243,38 @@ function realRemoveGroup(owner) {
   realDraft = { field: "Editado", scope: "word", innerLogic: "AND", conditions: [] };
   realResetInput();
   applyFilters();
+  renderRealSearchLabels();
+}
+
+function realRemoveCondition(owner, index) {
+  const group = realGroups().find(item => item.owner === owner);
+  if (!group || index < 0 || index >= group.conditions.length) return;
+  if (group.conditions.length === 1) {
+    realRemoveGroup(owner);
+    return;
+  }
+  group.conditions.splice(index, 1);
+  if (realActiveId === owner) {
+    realDraft.conditions.splice(index, 1);
+    if (!realDraft.conditions.length) {
+      realDraft.conditions = realCopy(group.conditions.slice(0, realDraft.field === "Fuente" ? 1 : group.conditions.length));
+    }
+    if (realEditingCondition === index) realResetInput();
+    else if (realEditingCondition > index) realEditingCondition--;
+  }
+  applyFilters();
+  refreshSessionLabel();
+  renderRealSearchLabels();
+}
+
+function realSetInnerLogic(logic) {
+  realDraft.innerLogic = logic;
+  const group = realGroups().find(item => item.owner === realActiveId);
+  if (group) {
+    group.innerLogic = logic;
+    applyFilters();
+    refreshSessionLabel();
+  }
   renderRealSearchLabels();
 }
 
@@ -441,7 +478,7 @@ function renderRealSearchLabels() {
     const wrap = document.createElement("div");
     wrap.className = "real-search-group" + (expanded ? " expanded" : "");
     const tab = document.createElement("div");
-    tab.className = "real-search-tab" + (selected ? " active" : "") + (group.owner === "draft" ? " draft" : "");
+    tab.className = "real-search-tab" + (selected ? " active" : "") + (group.owner === "draft" ? " draft" : editingSelected && (realEditingSearch || realAddingCondition || realEditingCondition >= 0) ? " editing" : "");
     let removeSearch = null;
     const tabLabel = document.createElement("span");
     tabLabel.textContent = `${index + 1} · ${realFieldName(group.field)} / ${realScopeName(group.scope)}`;
@@ -500,6 +537,7 @@ function renderRealSearchLabels() {
       showConditions = true;
       group.conditions.forEach((condition, conditionIndex) => {
         const ordinal = realConditionOrdinal(index, conditionIndex);
+        const previewingEdit = editingSelected && realEditingCondition === conditionIndex;
         if (conditionIndex) {
           if (conditionIndex === 1) list.append(realLogicControl("inner", group.innerLogic || "AND"));
           else {
@@ -511,12 +549,16 @@ function renderRealSearchLabels() {
         }
         const label = document.createElement("span");
         label.className = "real-search-condition-label";
-        label.textContent = realConditionSummary(ordinal, condition);
+        label.textContent = realConditionSummary(ordinal, previewingEdit ? {
+          mode: realEl("realMode").value,
+          negate: realEl("realNegate").value === "exclude",
+          value: realEl("realValue").value.trim() || "…",
+        } : condition);
         const edit = document.createElement("button");
         edit.type = "button";
-        edit.className = "real-search-condition real-search-condition-open" + (realEditingCondition === conditionIndex ? " editing" : "");
+        edit.className = "real-search-condition real-search-condition-open" + (previewingEdit ? " editing" : "");
         edit.setAttribute("aria-label", `${realLanguage().edit}: ${label.textContent}`);
-        edit.setAttribute("aria-pressed", String(realEditingCondition === conditionIndex));
+        edit.setAttribute("aria-pressed", String(previewingEdit));
         edit.onclick = () => {
           if (realActiveId !== group.owner) realLoadGroup(group);
           realAddingCondition = false;
@@ -534,23 +576,7 @@ function renderRealSearchLabels() {
         remove.type = "button";
         remove.textContent = "×";
         remove.setAttribute("aria-label", `${realLanguage().remove} ${ordinal}`);
-        remove.onclick = () => {
-          if (realActiveId !== group.owner) realLoadGroup(group);
-          realAddingCondition = false;
-          realDraft.conditions.splice(conditionIndex, 1);
-          realResetInput();
-        if (realActiveId && realDraft.conditions.length) { realEditingSearch = true; realSyncEditor(); renderRealSearchLabels(); }
-          else if (realActiveId) {
-            const owner = realActiveId;
-            activeFilters = activeFilters.filter(filter => filter.owner !== owner);
-            groupOrder = groupOrder.filter(item => item.id !== owner);
-            realActiveId = null;
-            realDraft = { field: "Editado", scope: "word", innerLogic: "AND", conditions: [] };
-            applyFilters();
-            renderRealSearchLabels();
-          }
-          else { realSyncEditor(); renderRealSearchLabels(); }
-        };
+        remove.onclick = () => realRemoveCondition(group.owner, conditionIndex);
         edit.append(label);
         edit.title = edit.getAttribute("aria-label");
         remove.className = "real-search-remove real-condition-remove";
@@ -687,8 +713,7 @@ document.addEventListener("DOMContentLoaded", () => {
     renderRealSearchLabels();
   };
   realEl("realInner").onchange = event => {
-    realDraft.innerLogic = event.target.value;
-    renderRealSearchLabels();
+    realSetInnerLogic(event.target.value);
   };
   realEl("realOuter").onchange = event => {
     const logic = event.target.value;
@@ -728,10 +753,10 @@ document.addEventListener("DOMContentLoaded", () => {
   realEl("realValue").oninput = () => {
     realEl("realValue").setCustomValidity("");
     realSyncEditor();
-    if (realAddingCondition || realNewSearchRequested) renderRealSearchLabels();
+    if (realAddingCondition || realNewSearchRequested || realEditingCondition >= 0) renderRealSearchLabels();
   };
   ["realMode", "realNegate"].forEach(id => {
-    realEl(id).addEventListener("change", () => { if (realAddingCondition || realNewSearchRequested) renderRealSearchLabels(); });
+    realEl(id).addEventListener("change", () => { if (realAddingCondition || realNewSearchRequested || realEditingCondition >= 0) renderRealSearchLabels(); });
   });
   realEl("realValue").onkeydown = event => {
     if (event.key === "Enter") { event.preventDefault(); if (!realEl("realApply").disabled) realEl("realApply").click(); }

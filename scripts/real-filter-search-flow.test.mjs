@@ -103,3 +103,63 @@ test("a completed search keeps its selected conditions in the current group", ()
   `, context);
   assert.deepEqual(JSON.parse(result), { activeId: "group_1", newSearchRequested: false, conditionCount: 1 });
 });
+
+test("removing a condition updates applied results without saving other draft edits", () => {
+  const context = vm.createContext({
+    document: { addEventListener() {}, getElementById() { return null; } },
+    activeFilters: [{ id: 1, owner: "group_1", type: "conditionGroup", field: "Editado", scope: "word", logic: "AND", innerLogic: "AND", conditions: [{ mode: "exact", negate: false, value: "nahuatl" }, { mode: "exact", negate: false, value: "nemi" }] }],
+    groupOrder: [{ id: "group_1", logic: "AND", scopeChoice: "word" }],
+    appliedValues: [],
+    applyFilters() { context.appliedValues = context.activeFilters[0]?.conditions.map(condition => condition.value) || []; },
+    refreshSessionLabel() {},
+  });
+  vm.runInContext(source, context);
+  const result = vm.runInContext(`
+    realSyncEditor = () => {};
+    renderRealSearchLabels = () => {};
+    realActiveId = "group_1";
+    realDraft = { field: "Original", scope: "word", innerLogic: "AND", conditions: [{ mode: "exact", negate: false, value: "nahuatl" }, { mode: "exact", negate: false, value: "nemi" }] };
+    realRemoveCondition("group_1", 1);
+    JSON.stringify({ appliedField: activeFilters[0].field, appliedValues, draftField: realDraft.field, draftValues: realDraft.conditions.map(condition => condition.value) });
+  `, context);
+  assert.deepEqual(JSON.parse(result), { appliedField: "Editado", appliedValues: ["nahuatl"], draftField: "Original", draftValues: ["nahuatl"] });
+});
+
+test("inner Y/O updates applied results immediately while preserving other draft edits", () => {
+  const context = vm.createContext({
+    document: { addEventListener() {}, getElementById() { return null; } },
+    activeFilters: [{ id: 1, owner: "group_1", type: "conditionGroup", field: "Editado", scope: "word", logic: "AND", innerLogic: "AND", conditions: [{ mode: "exact", negate: false, value: "nahuatl" }, { mode: "exact", negate: false, value: "nemi" }] }],
+    groupOrder: [{ id: "group_1", logic: "AND", scopeChoice: "word" }],
+    appliedLogic: null,
+    applyFilters() { context.appliedLogic = context.activeFilters[0].innerLogic; },
+    refreshSessionLabel() {},
+  });
+  vm.runInContext(source, context);
+  const result = vm.runInContext(`
+    renderRealSearchLabels = () => {};
+    realActiveId = "group_1";
+    realDraft = { field: "Original", scope: "word", innerLogic: "AND", conditions: realCopy(activeFilters[0].conditions) };
+    realSetInnerLogic("OR");
+    JSON.stringify({ appliedField: activeFilters[0].field, appliedLogic, draftField: realDraft.field, draftLogic: realDraft.innerLogic });
+  `, context);
+  assert.deepEqual(JSON.parse(result), { appliedField: "Editado", appliedLogic: "OR", draftField: "Original", draftLogic: "OR" });
+});
+
+test("removing a condition keeps a source draft populated when it had fewer conditions", () => {
+  const context = vm.createContext({
+    document: { addEventListener() {}, getElementById() { return null; } },
+    activeFilters: [{ id: 1, owner: "group_1", type: "conditionGroup", field: "Traducción", scope: "word", logic: "AND", innerLogic: "AND", conditions: [{ mode: "exact", negate: false, value: "uno" }, { mode: "exact", negate: false, value: "dos" }, { mode: "exact", negate: false, value: "tres" }] }],
+    groupOrder: [{ id: "group_1", logic: "AND", scopeChoice: "word" }],
+    applyFilters() {},
+    refreshSessionLabel() {},
+  });
+  vm.runInContext(source, context);
+  const result = vm.runInContext(`
+    renderRealSearchLabels = () => {};
+    realActiveId = "group_1";
+    realDraft = { field: "Fuente", scope: "word", innerLogic: "AND", conditions: [{ mode: "exact", negate: false, value: "uno" }] };
+    realRemoveCondition("group_1", 0);
+    JSON.stringify({ saved: activeFilters[0].conditions.map(condition => condition.value), draft: realDraft.conditions.map(condition => condition.value) });
+  `, context);
+  assert.deepEqual(JSON.parse(result), { saved: ["dos", "tres"], draft: ["dos"] });
+});
